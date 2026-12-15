@@ -4,6 +4,10 @@ I document how I reproduce bugs in open source, what I change and how I test eac
 
 [Read the archive](https://teavamc.github.io/bugfix-reports/) · [GitHub Wiki](https://github.com/teavamc/bugfix-reports/wiki) · [https://github.com/teavamc/bugfix-reports](https://github.com/teavamc/bugfix-reports)
 
+## [Apache Dubbo](https://teavamc.github.io/bugfix-reports/dubbo/)
+
+- 2026-12-15 · [#16716 — When one failed registry export breaks another registry's listener](https://github.com/teavamc/bugfix-reports/wiki/dubbo-PR-16716)
+
 ## [OpenSandbox](https://teavamc.github.io/bugfix-reports/opensandbox/)
 
 - 2026-12-15 · [#3730 — Why the snapshot repository only imported in a warm interpreter](https://github.com/teavamc/bugfix-reports/wiki/opensandbox-PR-3730)

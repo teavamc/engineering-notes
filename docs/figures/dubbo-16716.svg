@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="430" viewBox="0 0 1000 430" role="img" aria-labelledby="title desc">
+<title id="title">The same registry callback before and after the listener rollback fix</title>
+<desc id="desc">B fails in both cases. Previously its cleanup removed A's listener and A's callback threw. With the local patch A keeps its listener and the callback succeeds.</desc>
+<rect width="1000" height="430" rx="26" fill="#101924"/>
+<g font-family="system-ui, sans-serif">
+<text x="42" y="55" font-size="16" font-weight="700" letter-spacing="2.3" fill="#a9c6ee">APACHE DUBBO / REGISTRY ROLLBACK</text>
+<text x="42" y="96" font-size="29" font-weight="700" fill="#ffffff">Registry B fails. What happens to A?</text>
+<rect x="40" y="126" width="449" height="247" rx="19" fill="#192533" stroke="#475166"/>
+<rect x="511" y="126" width="449" height="247" rx="19" fill="#192533" stroke="#475166"/>
+<g font-size="17" font-weight="700">
+<text x="64" y="160" fill="#ffb6ba">01 / BEFORE</text><text x="535" y="160" fill="#9fe7c5">02 / LOCAL FIX</text></g>
+<g fill="#f4f7fc" font-size="20">
+<text x="99" y="212">B rejects registration</text><text x="570" y="212">B rejects registration</text>
+<text x="99" y="267">Cleanup removes A’s listener</text><text x="570" y="267">Rollback restores A’s listener</text>
+<text x="99" y="323">A’s callback throws</text><text x="570" y="323">A’s callback still works</text></g>
+<g fill="none" stroke-width="2"><path d="M78 218v28m0 27v28M549 218v28m0 27v28" stroke="#8192ab"/>
+<circle cx="78" cy="205" r="8" stroke="#a9c6ee"/><circle cx="549" cy="205" r="8" stroke="#a9c6ee"/>
+<circle cx="78" cy="260" r="8" stroke="#a9c6ee"/><circle cx="549" cy="260" r="8" stroke="#a9c6ee"/>
+<circle cx="78" cy="316" r="10" stroke="#ffb6ba"/><path d="m74 312 8 8m0-8-8 8" stroke="#ffb6ba"/>
+<circle cx="549" cy="316" r="10" stroke="#9fe7c5"/><path d="m544 316 3 3 6-6" stroke="#9fe7c5"/></g>
+<text x="42" y="404" font-size="15" fill="#b8c7dc">Controlled comparison: same live callback, same injected registration failure.</text>
+</g></svg>
