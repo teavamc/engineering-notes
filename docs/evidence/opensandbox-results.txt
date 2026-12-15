@@ -1,0 +1,21 @@
+3726 before
+FAILED tests/test_snapshot_service.py::test_recovery_keeps_snapshot_retryable_when_write_is_locked[False]
+FAILED tests/test_snapshot_service.py::test_recovery_keeps_snapshot_retryable_when_write_is_locked[True]
+FAILED tests/test_snapshot_service.py::test_recovery_does_not_repeat_runtime_delete_on_metadata_error
+3 failed, 65 deselected, 15 warnings in 0.58s
+scan=1 inspections=1 writes=Ready:busy,Failed:saved state=Failed reason=snapshot_recovery_failed image=None
+scan=2 inspections=0 writes=- state=Failed reason=snapshot_recovery_failed image=None
+control=Failed reason=snapshot_recovery_missing_image
+3726 merged
+3 passed, 65 deselected, 15 warnings in 0.21s
+scan=1 inspections=1 writes=Ready:busy state=Creating reason=None image=None
+scan=2 inspections=1 writes=Ready:saved state=Ready reason=None image=registry/test:snap-a
+control=Failed reason=snapshot_recovery_missing_image
+3730 before
+FAILED tests/test_module_imports.py::test_module_imports_in_a_fresh_interpreter[opensandbox_server.repositories.snapshots.sqlite]
+FAILED tests/test_module_imports.py::test_module_imports_in_a_fresh_interpreter[opensandbox_server.repositories.snapshots.postgresql]
+FAILED tests/test_module_imports.py::test_module_imports_in_a_fresh_interpreter[opensandbox_server.repositories.snapshots.factory]
+3 failed, 6 deselected, 5 warnings in 3.19s
+3730 merged
+3 passed, 6 deselected, 5 warnings in 3.30s
+77 passed, 113 warnings in 9.92s

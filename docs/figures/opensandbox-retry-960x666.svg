@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="666" viewBox="0 0 960 666" role="img" aria-labelledby="title desc">
+<title id="title">One blocked write, two recovery paths</title><desc id="desc">A Ready write is blocked. The old handler saves Failed and the next scan skips the row. The merged handler leaves Creating intact, so the next scan can observe Ready again.</desc>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#333"/></marker></defs>
+<rect width="960" height="666" fill="white"/>
+<g font-family="Arial, Helvetica, sans-serif" text-anchor="middle" fill="#191919">
+<text x="36" y="44" font-size="18" font-weight="700" fill="#555" text-anchor="start">01   /   SNAPSHOT RECOVERY</text>
+<text x="924" y="44" font-size="18" font-weight="700" fill="#555" text-anchor="end">PR #3726</text>
+<path d="M36 62H924" stroke="#bbb" stroke-width="1" fill="none"/>
+<rect x="217" y="88" width="526" height="82" rx="7" fill="#f6f6f6" stroke="#333" stroke-width="1.6"/>
+<text x="480" y="121" font-size="24" font-weight="700" fill="#161616" text-anchor="middle">Creating</text>
+<text x="480" y="150" font-size="19" font-weight="400" fill="#444" text-anchor="middle">The runtime reports Ready with an image.</text>
+<path d="M480 170V235" stroke="#333" stroke-width="2" fill="none" marker-end="url(#arrow)"/>
+<text x="498" y="205" font-size="20" font-weight="400" fill="#333" text-anchor="start">Write Ready → SQLITE_BUSY</text>
+<rect x="217" y="238" width="526" height="82" rx="7" fill="#f6f6f6" stroke="#333" stroke-width="1.6"/>
+<text x="480" y="271" font-size="24" font-weight="700" fill="#161616" text-anchor="middle">Creating</text>
+<text x="480" y="300" font-size="19" font-weight="400" fill="#444" text-anchor="middle">The lock clears. The row has not changed.</text>
+<path d="M480 320V349H244V414" stroke="#333" stroke-width="2" fill="none" marker-end="url(#arrow)"/>
+<path d="M480 349H716V414" stroke="#333" stroke-width="2" fill="none" marker-end="url(#arrow)"/>
+<rect x="46" y="368" width="396" height="31" fill="white"/>
+<text x="244" y="390" font-size="20" font-weight="700" fill="#171717" text-anchor="middle">Before   /   Save a synthetic failure</text>
+<rect x="518" y="368" width="396" height="31" fill="white"/>
+<text x="716" y="390" font-size="20" font-weight="700" fill="#171717" text-anchor="middle">Merged   /   Log and continue</text>
+<rect x="39" y="417" width="410" height="82" rx="7" fill="#202020" stroke="#333" stroke-width="1.6"/>
+<text x="244" y="450" font-size="24" font-weight="700" fill="white" text-anchor="middle">Failed</text>
+<text x="244" y="479" font-size="19" font-weight="400" fill="#eee" text-anchor="middle">Reason: snapshot_recovery_failed</text>
+<rect x="511" y="417" width="410" height="82" rx="7" fill="#f6f6f6" stroke="#333" stroke-width="1.6"/>
+<text x="716" y="450" font-size="24" font-weight="700" fill="#161616" text-anchor="middle">Creating</text>
+<text x="716" y="479" font-size="19" font-weight="400" fill="#444" text-anchor="middle">Still eligible for recovery</text>
+<path d="M244 499V568" stroke="#333" stroke-width="2" fill="none" marker-end="url(#arrow)"/>
+<path d="M716 499V568" stroke="#333" stroke-width="2" fill="none" marker-end="url(#arrow)"/>
+<rect x="54" y="520" width="380" height="29" fill="white"/>
+<text x="244" y="542" font-size="20" font-weight="400" fill="#171717" text-anchor="middle">Next scan skips this row</text>
+<rect x="526" y="520" width="380" height="29" fill="white"/>
+<text x="716" y="542" font-size="20" font-weight="400" fill="#171717" text-anchor="middle">Next scan inspects and saves</text>
+<rect x="39" y="571" width="410" height="58" rx="7" fill="#f6f6f6" stroke="#333" stroke-width="1.6"/>
+<text x="244" y="608" font-size="24" font-weight="700" fill="#161616" text-anchor="middle">Failed  ·  0 inspections</text>
+<rect x="511" y="571" width="410" height="58" rx="7" fill="#202020" stroke="#333" stroke-width="1.6"/>
+<text x="716" y="608" font-size="24" font-weight="700" fill="white" text-anchor="middle">Ready  ·  1 inspection</text>
+</g></svg>

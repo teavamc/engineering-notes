@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="488" viewBox="0 0 960 488" role="img" aria-labelledby="title desc">
+<title id="title">When the factory imports SQLite</title><desc id="desc">A direct import of SQLite returns through service initialization to the factory. Eager imports close a cycle. Deferred imports wait until a backend is requested.</desc>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#333"/></marker></defs>
+<rect width="960" height="488" fill="white"/>
+<g font-family="Arial, Helvetica, sans-serif" text-anchor="middle" fill="#191919">
+<text x="36" y="44" font-size="18" font-weight="700" fill="#555" text-anchor="start">02   /   FRESH INTERPRETER</text>
+<text x="924" y="44" font-size="18" font-weight="700" fill="#555" text-anchor="end">PR #3730</text>
+<path d="M36 62H924" stroke="#bbb" stroke-width="1" fill="none"/>
+<text x="36" y="102" font-size="23" font-weight="700" fill="#171717" text-anchor="start">Before   /   Importing the module</text>
+<rect x="37" y="130" width="220" height="82" rx="7" fill="#f6f6f6" stroke="#333" stroke-width="1.6"/>
+<text x="147" y="163" font-size="24" font-weight="700" fill="#161616" text-anchor="middle">SQLite backend</text>
+<text x="147" y="192" font-size="19" font-weight="400" fill="#444" text-anchor="middle">Still initializing</text>
+<rect x="324" y="130" width="312" height="82" rx="7" fill="#f6f6f6" stroke="#333" stroke-width="1.6"/>
+<text x="480" y="163" font-size="24" font-weight="700" fill="#161616" text-anchor="middle">Services</text>
+<text x="480" y="192" font-size="19" font-weight="400" fill="#444" text-anchor="middle">Through snapshot restore</text>
+<rect x="703" y="130" width="220" height="82" rx="7" fill="#f6f6f6" stroke="#333" stroke-width="1.6"/>
+<text x="813" y="163" font-size="24" font-weight="700" fill="#161616" text-anchor="middle">Factory</text>
+<text x="813" y="192" font-size="19" font-weight="400" fill="#444" text-anchor="middle">Eager import</text>
+<path d="M257 171H321" stroke="#333" stroke-width="2" fill="none" marker-end="url(#arrow)"/>
+<path d="M636 171H700" stroke="#333" stroke-width="2" fill="none" marker-end="url(#arrow)"/>
+<path d="M813 212V265H147V215" stroke="#333" stroke-width="2" fill="none" marker-end="url(#arrow)"/>
+<rect x="236" y="248" width="488" height="31" fill="white"/>
+<text x="480" y="272" font-size="21" font-weight="700" fill="#171717" text-anchor="middle">Requests the SQLite class before it exists</text>
+<path d="M36 309H924" stroke="#bbb" stroke-width="1" fill="none"/>
+<text x="36" y="351" font-size="23" font-weight="700" fill="#171717" text-anchor="start">Merged   /   Constructing a repository</text>
+<rect x="38" y="377" width="346" height="82" rx="7" fill="#f6f6f6" stroke="#333" stroke-width="1.6"/>
+<text x="211" y="410" font-size="24" font-weight="700" fill="#161616" text-anchor="middle">Factory function</text>
+<text x="211" y="439" font-size="19" font-weight="400" fill="#444" text-anchor="middle">Reads the store type</text>
+<path d="M384 418H573" stroke="#333" stroke-width="2" fill="none" marker-end="url(#arrow)"/>
+<text x="480" y="405" font-size="18" font-weight="400" fill="#171717" text-anchor="middle">sqlite selected</text>
+<rect x="576" y="377" width="346" height="82" rx="7" fill="#202020" stroke="#333" stroke-width="1.6"/>
+<text x="749" y="410" font-size="24" font-weight="700" fill="white" text-anchor="middle">SQLite backend</text>
+<text x="749" y="439" font-size="19" font-weight="400" fill="#eee" text-anchor="middle">Import and construct</text>
+</g></svg>
