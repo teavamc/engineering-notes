@@ -18,6 +18,7 @@ A runtime for running AI agent code in isolated environments.
 
 [Upstream repository](https://github.com/opensandbox-group/OpenSandbox)
 
+- 2026-12-15 · [#3752 — A sandbox state the CLI could display but could not filter](https://github.com/teavamc/bugfix-reports/wiki/opensandbox-PR-3752)
 - 2026-12-15 · [#3751 — A metrics warning broke JSON lines and quietly changed a YAML sample](https://github.com/teavamc/bugfix-reports/wiki/opensandbox-PR-3751)
 - 2026-12-15 · [#3730 — Why the snapshot repository only imported in a warm interpreter](https://github.com/teavamc/bugfix-reports/wiki/opensandbox-PR-3730)
 - 2026-12-15 · [#3729 — A third request after the wake deadline](https://github.com/teavamc/bugfix-reports/wiki/opensandbox-PR-3729)
