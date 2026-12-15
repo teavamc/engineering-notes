@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="744" viewBox="0 0 960 744" role="img" aria-labelledby="title desc">
+<title id="title">Spring AI integration  /  Who chooses the next action?</title><desc id="desc">Two proposed integrations. Spring AI can select each sandbox operation or hand a task to a harness that owns its own loop.</desc>
+<defs><marker id="tip" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#333"/></marker></defs>
+<rect width="960" height="744" fill="white"/>
+<g font-family="Arial, Liberation Sans, sans-serif">
+<rect x="24" y="22" width="54" height="38" fill="#181818" stroke="none"/>
+<text x="51" y="49" font-size="20" font-weight="700" fill="white" text-anchor="middle">04</text>
+<text x="97" y="51" font-size="27" font-weight="700" fill="#191919" text-anchor="start">Spring AI integration  /  Who chooses the next action?</text>
+<path d="M24 81L936 81" fill="none" stroke="#333" stroke-width="1.6"/>
+<rect x="24" y="100" width="912" height="38" fill="#eee" stroke="none"/>
+<text x="39" y="125" font-size="19" font-weight="700" fill="#191919" text-anchor="start">A    Sandbox tools</text>
+<text x="920" y="124" font-size="16" font-weight="400" fill="#444" text-anchor="end">Integration design</text>
+<rect x="24" y="158" width="411" height="188" fill="#f6f6f6" stroke="#aaa"/>
+<text x="42" y="186" font-size="16" font-weight="700" fill="#191919" text-anchor="start">SPRING APPLICATION</text>
+<rect x="525" y="158" width="411" height="188" fill="#f6f6f6" stroke="#aaa"/>
+<text x="543" y="186" font-size="16" font-weight="700" fill="#191919" text-anchor="start">SANDBOX</text>
+<rect x="46" y="206" width="366" height="80" fill="white" stroke="#555"/>
+<text x="229.0" y="237" font-size="20" font-weight="700" fill="#191919" text-anchor="middle">Spring AI tool loop</text>
+<text x="229.0" y="267" font-size="17" font-weight="400" fill="#444" text-anchor="middle">ChatClient, model, @Tool</text>
+<rect x="547" y="206" width="366" height="80" fill="white" stroke="#555"/>
+<text x="730.0" y="237" font-size="20" font-weight="700" fill="#191919" text-anchor="middle">execd</text>
+<text x="730.0" y="267" font-size="17" font-weight="400" fill="#444" text-anchor="middle">Commands, files, shell sessions</text>
+<text x="229" y="322" font-size="18" font-weight="700" fill="#191919" text-anchor="middle">Decides what to do next</text>
+<text x="730" y="322" font-size="18" font-weight="400" fill="#191919" text-anchor="middle">Executes one operation</text>
+<path d="M413 237L546 237" fill="none" stroke="#333" stroke-width="1.6" marker-end="url(#tip)"/>
+<text x="480" y="222" font-size="16" font-weight="700" fill="#191919" text-anchor="middle">Action</text>
+<path d="M546 278L413 278" fill="none" stroke="#333" stroke-width="1.6" marker-end="url(#tip)" stroke-dasharray="6 5"/>
+<text x="480" y="265" font-size="16" font-weight="700" fill="#191919" text-anchor="middle">Result</text>
+<rect x="24" y="390" width="912" height="38" fill="#eee" stroke="none"/>
+<text x="39" y="415" font-size="19" font-weight="700" fill="#191919" text-anchor="start">B    Harness delegation</text>
+<text x="920" y="414" font-size="16" font-weight="400" fill="#444" text-anchor="end">Integration design</text>
+<rect x="24" y="448" width="411" height="188" fill="#f6f6f6" stroke="#aaa"/>
+<text x="42" y="476" font-size="16" font-weight="700" fill="#191919" text-anchor="start">SPRING APPLICATION</text>
+<rect x="525" y="448" width="411" height="188" fill="#f6f6f6" stroke="#aaa"/>
+<text x="543" y="476" font-size="16" font-weight="700" fill="#191919" text-anchor="start">SANDBOX</text>
+<rect x="46" y="496" width="366" height="80" fill="white" stroke="#555"/>
+<text x="229.0" y="527" font-size="20" font-weight="700" fill="#191919" text-anchor="middle">Spring AI application</text>
+<text x="229.0" y="557" font-size="17" font-weight="400" fill="#444" text-anchor="middle">Task scope, routing, run record</text>
+<rect x="547" y="496" width="366" height="80" fill="white" stroke="#555"/>
+<text x="730.0" y="527" font-size="20" font-weight="700" fill="#191919" text-anchor="middle">Codex CLI via execd</text>
+<text x="730.0" y="557" font-size="17" font-weight="400" fill="#444" text-anchor="middle">Model, tools, files, commands</text>
+<text x="229" y="612" font-size="18" font-weight="400" fill="#191919" text-anchor="middle">Owns the business run</text>
+<text x="730" y="612" font-size="18" font-weight="700" fill="#191919" text-anchor="middle">Decides what to do next</text>
+<path d="M413 527L546 527" fill="none" stroke="#333" stroke-width="1.6" marker-end="url(#tip)"/>
+<text x="480" y="512" font-size="16" font-weight="700" fill="#191919" text-anchor="middle">Task</text>
+<path d="M546 568L413 568" fill="none" stroke="#333" stroke-width="1.6" marker-end="url(#tip)" stroke-dasharray="6 5"/>
+<text x="480" y="555" font-size="16" font-weight="700" fill="#191919" text-anchor="middle">Events</text>
+<text x="480" y="702" font-size="20" font-weight="700" fill="#191919" text-anchor="middle">Both designs can use the same sandbox and workspace management service.</text>
+</g></svg>

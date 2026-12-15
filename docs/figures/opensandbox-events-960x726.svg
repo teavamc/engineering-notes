@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="726" viewBox="0 0 960 726" role="img" aria-labelledby="title desc">
+<title id="title">A foreground command is a stream of events</title><desc id="desc">The SDK receives output before a completion or error. A stream ending without either leaves the outcome unknown.</desc>
+<defs><marker id="tip" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#333"/></marker></defs>
+<rect width="960" height="726" fill="white"/>
+<g font-family="Arial, Liberation Sans, sans-serif">
+<rect x="24" y="22" width="54" height="38" fill="#181818" stroke="none"/>
+<text x="51" y="49" font-size="20" font-weight="700" fill="white" text-anchor="middle">03</text>
+<text x="97" y="51" font-size="27" font-weight="700" fill="#191919" text-anchor="start">A foreground command is a stream of events</text>
+<path d="M24 81L936 81" fill="none" stroke="#333" stroke-width="1.6"/>
+<text x="105" y="122" font-size="19" font-weight="700" fill="#191919" text-anchor="middle">JVM SDK</text>
+<path d="M105 141L105 590" fill="none" stroke="#aaa" stroke-width="1" stroke-dasharray="6 5"/>
+<text x="350" y="122" font-size="19" font-weight="700" fill="#191919" text-anchor="middle">execd controller</text>
+<path d="M350 141L350 590" fill="none" stroke="#aaa" stroke-width="1" stroke-dasharray="6 5"/>
+<text x="601" y="122" font-size="19" font-weight="700" fill="#191919" text-anchor="middle">Code runner</text>
+<path d="M601 141L601 590" fill="none" stroke="#aaa" stroke-width="1" stroke-dasharray="6 5"/>
+<text x="851" y="122" font-size="19" font-weight="700" fill="#191919" text-anchor="middle">Process</text>
+<path d="M851 141L851 590" fill="none" stroke="#aaa" stroke-width="1" stroke-dasharray="6 5"/>
+<path d="M105 178L350 178" fill="none" stroke="#333" stroke-width="1.6" marker-end="url(#tip)"/>
+<rect x="164.0" y="151" width="127" height="23" fill="white" stroke="none"/>
+<text x="227.5" y="168" font-size="17" font-weight="400" fill="#191919" text-anchor="middle">POST /command</text>
+<path d="M350 222L601 222" fill="none" stroke="#333" stroke-width="1.6" marker-end="url(#tip)"/>
+<rect x="389.5" y="195" width="172" height="23" fill="white" stroke="none"/>
+<text x="475.5" y="212" font-size="17" font-weight="400" fill="#191919" text-anchor="middle">Execute with hooks</text>
+<path d="M601 266L851 266" fill="none" stroke="#333" stroke-width="1.6" marker-end="url(#tip)"/>
+<rect x="698.5" y="239" width="55" height="23" fill="white" stroke="none"/>
+<text x="726.0" y="256" font-size="17" font-weight="400" fill="#191919" text-anchor="middle">Start</text>
+<rect x="24" y="289" width="912" height="38" fill="#eee" stroke="none"/>
+<text x="39" y="314" font-size="19" font-weight="700" fill="#191919" text-anchor="start">Output</text>
+<text x="920" y="313" font-size="16" font-weight="400" fill="#444" text-anchor="end">Zero or more events</text>
+<path d="M851 371L601 371" fill="none" stroke="#333" stroke-width="1.6" marker-end="url(#tip)" stroke-dasharray="6 5"/>
+<rect x="653.5" y="344" width="145" height="23" fill="white" stroke="none"/>
+<text x="726.0" y="361" font-size="17" font-weight="400" fill="#191919" text-anchor="middle">stdout / stderr</text>
+<path d="M601 411L350 411" fill="none" stroke="#333" stroke-width="1.6" marker-end="url(#tip)" stroke-dasharray="6 5"/>
+<rect x="421.0" y="384" width="109" height="23" fill="white" stroke="none"/>
+<text x="475.5" y="401" font-size="17" font-weight="400" fill="#191919" text-anchor="middle">Output hook</text>
+<path d="M350 451L105 451" fill="none" stroke="#333" stroke-width="1.6" marker-end="url(#tip)" stroke-dasharray="6 5"/>
+<rect x="182.0" y="424" width="91" height="23" fill="white" stroke="none"/>
+<text x="227.5" y="441" font-size="17" font-weight="400" fill="#191919" text-anchor="middle">SSE event</text>
+<path d="M851 497L601 497" fill="none" stroke="#333" stroke-width="1.6" marker-end="url(#tip)" stroke-dasharray="6 5"/>
+<rect x="703.0" y="470" width="46" height="23" fill="white" stroke="none"/>
+<text x="726.0" y="487" font-size="17" font-weight="400" fill="#191919" text-anchor="middle">Exit</text>
+<path d="M601 541L350 541" fill="none" stroke="#333" stroke-width="1.6" marker-end="url(#tip)" stroke-dasharray="6 5"/>
+<rect x="412.0" y="514" width="127" height="23" fill="white" stroke="none"/>
+<text x="475.5" y="531" font-size="17" font-weight="400" fill="#191919" text-anchor="middle">Terminal hook</text>
+<path d="M350 580L105 580" fill="none" stroke="#333" stroke-width="1.6" marker-end="url(#tip)" stroke-dasharray="6 5"/>
+<rect x="137.0" y="553" width="181" height="23" fill="white" stroke="none"/>
+<text x="227.5" y="570" font-size="17" font-weight="400" fill="#191919" text-anchor="middle">Completion or error</text>
+<rect x="24" y="613" width="912" height="85" fill="#f2f2f2" stroke="none"/>
+<text x="480" y="645" font-size="21" font-weight="700" fill="#191919" text-anchor="middle">If the stream ends without a terminal event</text>
+<text x="480" y="678" font-size="19" font-weight="400" fill="#191919" text-anchor="middle">The JVM SDK reports COMMAND_STREAM_INCOMPLETE. Partial output may already exist.</text>
+</g></svg>

@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="593" viewBox="0 0 960 593" role="img" aria-labelledby="title desc">
+<title id="title">What survives the end of a run?</title><desc id="desc">Proposed design. Two runs share a workspace and a versioned runtime specification. Expiring compute does not erase the workspace or run records.</desc>
+<defs><marker id="tip" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#333"/></marker></defs>
+<rect width="960" height="593" fill="white"/>
+<g font-family="Arial, Liberation Sans, sans-serif">
+<rect x="24" y="22" width="54" height="38" fill="#181818" stroke="none"/>
+<text x="51" y="49" font-size="20" font-weight="700" fill="white" text-anchor="middle">05</text>
+<text x="97" y="51" font-size="27" font-weight="700" fill="#191919" text-anchor="start">What survives the end of a run?</text>
+<path d="M24 81L936 81" fill="none" stroke="#333" stroke-width="1.6"/>
+<text x="33" y="122" font-size="17" font-weight="700" fill="#191919" text-anchor="start">PROPOSED LIFETIMES</text>
+<path d="M269 116L910 116" fill="none" stroke="#333" stroke-width="1.6" marker-end="url(#tip)"/>
+<rect x="489" y="101" width="205" height="32" fill="white" stroke="none"/>
+<text x="592" y="122" font-size="17" font-weight="400" fill="#191919" text-anchor="middle">Time</text>
+<rect x="239" y="154" width="249" height="48" fill="#222" stroke="none"/>
+<text x="363" y="184" font-size="19" font-weight="700" fill="white" text-anchor="middle">First run</text>
+<rect x="665" y="154" width="249" height="48" fill="#222" stroke="none"/>
+<text x="789" y="184" font-size="19" font-weight="700" fill="white" text-anchor="middle">Later run</text>
+<text x="36" y="243" font-size="19" font-weight="700" fill="#191919" text-anchor="start">Run record</text>
+<rect x="239" y="215" width="249" height="44" fill="#eee" stroke="none"/>
+<text x="363" y="243" font-size="18" font-weight="400" fill="#191919" text-anchor="middle">Run A</text>
+<rect x="665" y="215" width="249" height="44" fill="#eee" stroke="none"/>
+<text x="789" y="243" font-size="18" font-weight="400" fill="#191919" text-anchor="middle">Run B</text>
+<text x="36" y="299" font-size="19" font-weight="700" fill="#191919" text-anchor="start">SDK handle</text>
+<rect x="239" y="271" width="249" height="44" fill="#eee" stroke="none"/>
+<text x="363" y="299" font-size="18" font-weight="400" fill="#191919" text-anchor="middle">Open and close A</text>
+<rect x="665" y="271" width="249" height="44" fill="#eee" stroke="none"/>
+<text x="789" y="299" font-size="18" font-weight="400" fill="#191919" text-anchor="middle">Open and close B</text>
+<text x="36" y="355" font-size="19" font-weight="700" fill="#191919" text-anchor="start">Compute</text>
+<rect x="239" y="327" width="249" height="44" fill="#eee" stroke="none"/>
+<text x="363" y="355" font-size="18" font-weight="400" fill="#191919" text-anchor="middle">Sandbox A</text>
+<rect x="665" y="327" width="249" height="44" fill="#eee" stroke="none"/>
+<text x="789" y="355" font-size="18" font-weight="400" fill="#191919" text-anchor="middle">Sandbox B</text>
+<text x="576" y="356" font-size="17" font-weight="400" fill="#444" text-anchor="middle">Released</text>
+<text x="36" y="428" font-size="19" font-weight="700" fill="#191919" text-anchor="start">Workspace</text>
+<rect x="239" y="399" width="675" height="46" fill="white" stroke="#444"/>
+<text x="576" y="428" font-size="18" font-weight="700" fill="#191919" text-anchor="middle">Persistent files and artifacts  /  uid + agentId</text>
+<text x="36" y="486" font-size="19" font-weight="700" fill="#191919" text-anchor="start">Runtime spec</text>
+<rect x="239" y="457" width="675" height="46" fill="white" stroke="#444"/>
+<text x="576" y="486" font-size="18" font-weight="700" fill="#191919" text-anchor="middle">Versioned image, dependencies, mounts and startup policy</text>
+<text x="480" y="546" font-size="17" font-weight="400" fill="#191919" text-anchor="middle">Run records remain queryable after completion. A new SDK handle can attach to a live sandbox.</text>
+<text x="480" y="572" font-size="17" font-weight="400" fill="#191919" text-anchor="middle">This branch replaces compute. Resuming a checkpoint is a separate option.</text>
+</g></svg>

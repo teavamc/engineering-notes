@@ -1,0 +1,102 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="1195" viewBox="0 0 960 1195" role="img" aria-labelledby="title desc">
+<title id="title">From a Java builder to a running command</title><desc id="desc">An ordinary Kubernetes create request waits for a workload, then the SDK resolves execd and checks health before a foreground command.</desc>
+<defs><marker id="tip" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#333"/></marker></defs>
+<rect width="960" height="1195" fill="white"/>
+<g font-family="Arial, Liberation Sans, sans-serif">
+<rect x="24" y="22" width="54" height="38" fill="#181818" stroke="none"/>
+<text x="51" y="49" font-size="20" font-weight="700" fill="white" text-anchor="middle">02</text>
+<text x="97" y="51" font-size="27" font-weight="700" fill="#191919" text-anchor="start">From a Java builder to a running command</text>
+<path d="M24 81L936 81" fill="none" stroke="#333" stroke-width="1.6"/>
+<text x="98" y="122" font-size="20" font-weight="700" fill="#191919" text-anchor="middle">Java service</text>
+<path d="M98 140L98 1010" fill="none" stroke="#aaa" stroke-width="1" stroke-dasharray="6 5"/>
+<text x="285" y="122" font-size="20" font-weight="700" fill="#191919" text-anchor="middle">JVM SDK</text>
+<path d="M285 140L285 1010" fill="none" stroke="#aaa" stroke-width="1" stroke-dasharray="6 5"/>
+<text x="480" y="122" font-size="20" font-weight="700" fill="#191919" text-anchor="middle">Lifecycle API</text>
+<path d="M480 140L480 1010" fill="none" stroke="#aaa" stroke-width="1" stroke-dasharray="6 5"/>
+<text x="681" y="122" font-size="20" font-weight="700" fill="#191919" text-anchor="middle">Kubernetes</text>
+<path d="M681 140L681 1010" fill="none" stroke="#aaa" stroke-width="1" stroke-dasharray="6 5"/>
+<text x="867" y="122" font-size="20" font-weight="700" fill="#191919" text-anchor="middle">execd</text>
+<path d="M867 140L867 1010" fill="none" stroke="#aaa" stroke-width="1" stroke-dasharray="6 5"/>
+<rect x="24" y="144" width="912" height="38" fill="#eee" stroke="none"/>
+<text x="39" y="169" font-size="19" font-weight="700" fill="#191919" text-anchor="start">1    Provision</text>
+<text x="920" y="168" font-size="16" font-weight="400" fill="#444" text-anchor="end">Image-based create, no warm pool</text>
+<path d="M98 223L285 223" fill="none" stroke="#333" stroke-width="1.6" marker-end="url(#tip)"/>
+<rect x="155.0" y="196" width="73" height="23" fill="white" stroke="none"/>
+<text x="191.5" y="213" font-size="17" font-weight="400" fill="#191919" text-anchor="middle">build()</text>
+<path d="M285 264L480 264" fill="none" stroke="#333" stroke-width="1.6" marker-end="url(#tip)"/>
+<rect x="310.0" y="237" width="145" height="23" fill="white" stroke="none"/>
+<text x="382.5" y="254" font-size="17" font-weight="400" fill="#191919" text-anchor="middle">POST /sandboxes</text>
+<path d="M480 305L681 305" fill="none" stroke="#333" stroke-width="1.6" marker-end="url(#tip)"/>
+<rect x="508.0" y="278" width="145" height="23" fill="white" stroke="none"/>
+<text x="580.5" y="295" font-size="17" font-weight="400" fill="#191919" text-anchor="middle">Create resource</text>
+<path d="M681 346L867 346" fill="none" stroke="#333" stroke-width="1.6" marker-end="url(#tip)"/>
+<rect x="692.5" y="319" width="163" height="23" fill="white" stroke="none"/>
+<text x="774.0" y="336" font-size="17" font-weight="400" fill="#191919" text-anchor="middle">Start Pod + execd</text>
+<path d="M681 387L480 387" fill="none" stroke="#333" stroke-width="1.6" marker-end="url(#tip)" stroke-dasharray="6 5"/>
+<rect x="512.5" y="360" width="136" height="23" fill="white" stroke="none"/>
+<text x="580.5" y="377" font-size="17" font-weight="400" fill="#191919" text-anchor="middle">Workload ready</text>
+<path d="M480 428L285 428" fill="none" stroke="#333" stroke-width="1.6" marker-end="url(#tip)" stroke-dasharray="6 5"/>
+<rect x="310.0" y="401" width="145" height="23" fill="white" stroke="none"/>
+<text x="382.5" y="418" font-size="17" font-weight="400" fill="#191919" text-anchor="middle">202 + sandboxId</text>
+<rect x="24" y="446" width="912" height="38" fill="#eee" stroke="none"/>
+<text x="39" y="471" font-size="19" font-weight="700" fill="#191919" text-anchor="start">2    Connect</text>
+<text x="920" y="470" font-size="16" font-weight="400" fill="#444" text-anchor="end">Default health check</text>
+<path d="M285 525L480 525" fill="none" stroke="#333" stroke-width="1.6" marker-end="url(#tip)"/>
+<rect x="305.5" y="498" width="154" height="23" fill="white" stroke="none"/>
+<text x="382.5" y="515" font-size="17" font-weight="400" fill="#191919" text-anchor="middle">Resolve endpoint</text>
+<path d="M480 566L285 566" fill="none" stroke="#333" stroke-width="1.6" marker-end="url(#tip)" stroke-dasharray="6 5"/>
+<rect x="296.5" y="539" width="172" height="23" fill="white" stroke="none"/>
+<text x="382.5" y="556" font-size="17" font-weight="400" fill="#191919" text-anchor="middle">Endpoint + headers</text>
+<path d="M285 607L867 607" fill="none" stroke="#333" stroke-width="1.6" marker-end="url(#tip)"/>
+<rect x="530.5" y="580" width="91" height="23" fill="white" stroke="none"/>
+<text x="576.0" y="597" font-size="17" font-weight="400" fill="#191919" text-anchor="middle">GET /ping</text>
+<path d="M867 648L285 648" fill="none" stroke="#333" stroke-width="1.6" marker-end="url(#tip)" stroke-dasharray="6 5"/>
+<rect x="539.5" y="621" width="73" height="23" fill="white" stroke="none"/>
+<text x="576.0" y="638" font-size="17" font-weight="400" fill="#191919" text-anchor="middle">Healthy</text>
+<path d="M285 689L98 689" fill="none" stroke="#333" stroke-width="1.6" marker-end="url(#tip)" stroke-dasharray="6 5"/>
+<rect x="123.5" y="662" width="136" height="23" fill="white" stroke="none"/>
+<text x="191.5" y="679" font-size="17" font-weight="400" fill="#191919" text-anchor="middle">Sandbox handle</text>
+<rect x="24" y="708" width="912" height="38" fill="#eee" stroke="none"/>
+<text x="39" y="733" font-size="19" font-weight="700" fill="#191919" text-anchor="start">3    Execute</text>
+<text x="920" y="732" font-size="16" font-weight="400" fill="#444" text-anchor="end">Foreground command</text>
+<path d="M98 787L285 787" fill="none" stroke="#333" stroke-width="1.6" marker-end="url(#tip)"/>
+<rect x="114.5" y="760" width="154" height="23" fill="white" stroke="none"/>
+<text x="191.5" y="777" font-size="17" font-weight="400" fill="#191919" text-anchor="middle">commands().run()</text>
+<path d="M285 828L867 828" fill="none" stroke="#333" stroke-width="1.6" marker-end="url(#tip)"/>
+<rect x="512.5" y="801" width="127" height="23" fill="white" stroke="none"/>
+<text x="576.0" y="818" font-size="17" font-weight="400" fill="#191919" text-anchor="middle">POST /command</text>
+<path d="M867 869L285 869" fill="none" stroke="#333" stroke-width="1.6" marker-end="url(#tip)" stroke-dasharray="6 5"/>
+<rect x="409.0" y="842" width="334" height="23" fill="white" stroke="none"/>
+<text x="576.0" y="859" font-size="17" font-weight="400" fill="#191919" text-anchor="middle">SSE  /  output events and completion</text>
+<path d="M285 910L98 910" fill="none" stroke="#333" stroke-width="1.6" marker-end="url(#tip)" stroke-dasharray="6 5"/>
+<rect x="146.0" y="883" width="91" height="23" fill="white" stroke="none"/>
+<text x="191.5" y="900" font-size="17" font-weight="400" fill="#191919" text-anchor="middle">Execution</text>
+<rect x="24" y="925" width="912" height="38" fill="#eee" stroke="none"/>
+<text x="39" y="950" font-size="19" font-weight="700" fill="#191919" text-anchor="start">4    Release handle</text>
+<text x="920" y="949" font-size="16" font-weight="400" fill="#444" text-anchor="end">Remote deletion is separate from closing the client</text>
+<path d="M98 1003L285 1003" fill="none" stroke="#333" stroke-width="1.6" marker-end="url(#tip)"/>
+<rect x="155.0" y="976" width="73" height="23" fill="white" stroke="none"/>
+<text x="191.5" y="993" font-size="17" font-weight="400" fill="#191919" text-anchor="middle">close()</text>
+<text x="642" y="993" font-size="17" font-weight="400" fill="#191919" text-anchor="middle">Only client resources are released.</text>
+<rect x="24" y="1022" width="912" height="38" fill="#eee" stroke="none"/>
+<text x="39" y="1047" font-size="19" font-weight="700" fill="#191919" text-anchor="start">5    Later request</text>
+<text x="920" y="1046" font-size="16" font-weight="400" fill="#444" text-anchor="end">Choose one branch based on sandbox state and ownership</text>
+<path d="M98 1102L285 1102" fill="none" stroke="#333" stroke-width="1.6" marker-end="url(#tip)"/>
+<rect x="146.0" y="1075" width="91" height="23" fill="white" stroke="none"/>
+<text x="191.5" y="1092" font-size="17" font-weight="400" fill="#191919" text-anchor="middle">connect()</text>
+<path d="M285 1102L480 1102" fill="none" stroke="#333" stroke-width="1.6" marker-end="url(#tip)"/>
+<rect x="305.5" y="1075" width="154" height="23" fill="white" stroke="none"/>
+<text x="382.5" y="1092" font-size="17" font-weight="400" fill="#191919" text-anchor="middle">Resolve endpoint</text>
+<text x="735" y="1092" font-size="17" font-weight="400" fill="#191919" text-anchor="middle">Running  ·  repeat the health check</text>
+<path d="M98 1142L285 1142" fill="none" stroke="#333" stroke-width="1.6" marker-end="url(#tip)"/>
+<rect x="159.5" y="1115" width="64" height="23" fill="white" stroke="none"/>
+<text x="191.5" y="1132" font-size="17" font-weight="400" fill="#191919" text-anchor="middle">kill()</text>
+<path d="M285 1142L480 1142" fill="none" stroke="#333" stroke-width="1.6" marker-end="url(#tip)"/>
+<rect x="323.5" y="1115" width="118" height="23" fill="white" stroke="none"/>
+<text x="382.5" y="1132" font-size="17" font-weight="400" fill="#191919" text-anchor="middle">DELETE by ID</text>
+<text x="738" y="1132" font-size="17" font-weight="400" fill="#191919" text-anchor="middle">Retiring  ·  use a fresh handle</text>
+<path d="M38 1170L100 1170" fill="none" stroke="#333" stroke-width="1.6" marker-end="url(#tip)"/>
+<text x="164" y="1175" font-size="16" font-weight="400" fill="#191919" text-anchor="middle">Request</text>
+<path d="M276 1170L342 1170" fill="none" stroke="#333" stroke-width="1.6" marker-end="url(#tip)" stroke-dasharray="6 5"/>
+<text x="424" y="1175" font-size="16" font-weight="400" fill="#191919" text-anchor="middle">Response</text>
+</g></svg>
