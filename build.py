@@ -27,6 +27,28 @@ for source in Path("reports").glob("*/*.md"):
     assert url.startswith("https://github.com/") and url.endswith("/pull/" + number)
     groups[slug].append((day, name, number, title[2:], body, url, raw))
 
+for entries in groups.values():
+    entries.sort(key=lambda entry: (entry[0], int(entry[2])), reverse=True)
+
+def page_link(root, current, target, label, classes, extra=""):
+    here = ' aria-current="page"' if current == target else ""
+    return f'<a class="{classes}" href="{root}{target or "./"}"{here}{extra}>{label}</a>'
+
+def page_tree(root, current):
+    home_link = page_link(root, current, "", "All reports", "page-link page-home")
+    sections = []
+    for slug, entries in sorted(groups.items()):
+        project_link = page_link(root, current, slug + "/", escape(entries[0][1]), "page-link page-project")
+        leaves = []
+        for _, _, number, title, *_ in entries:
+            label = f'<span class="page-number">#{number}</span><span>{escape(title)}</span>'
+            link = page_link(root, current, f"{slug}/{number}/", label, "page-link page-report")
+            leaves.append(f"<li>{link}</li>")
+        sections.append(f'<section class="page-group">{project_link}<ul>{"".join(leaves)}</ul></section>')
+    return f"""<aside class="pages-sidebar"><details class="pages-menu" open>
+<summary>Pages</summary><nav aria-label="Wiki pages">{home_link}{''.join(sections)}</nav>
+</details></aside>"""
+
 def save(path, data):
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(data.strip() + "\n", encoding="utf-8", newline="\n")
@@ -36,11 +58,18 @@ def page(folder, title, desc, content):
     save(Path("docs") / folder / "index.html", f"""<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{escape(title)} · teavamc</title><meta name="description" content="{escape(desc)}">
-<link rel="canonical" href="{site}{folder}"><link rel="stylesheet" href="{root}style.css?v=2"></head>
-<body><div class="shell"><header><a class="brand" href="{root}"><span aria-hidden="true">[/]</span> teavamc</a>
+<link rel="canonical" href="{site}{folder}"><link rel="stylesheet" href="{root}style.css?v=3"></head>
+<body id="top"><a class="skip-link" href="#content">Skip to content</a><div class="shell"><header class="site-header"><a class="brand" href="{root}"><span aria-hidden="true">[/]</span> teavamc</a>
 <nav aria-label="Main"><a href="{root}#projects">Projects</a><a href="{repo}/wiki">Wiki</a><a href="{repo}">GitHub ↗</a></nav></header>
-<main>{content}</main><footer><div>
-<a href="{repo}">github.com/teavamc/bugfix-reports</a></div><a href="#">Back to top ↑</a></footer></div></body></html>""")
+<div class="wiki-layout">{page_tree(root, folder)}<div class="reading-pane"><main id="content" tabindex="-1">{content}</main><footer><div>
+<a href="{repo}">github.com/teavamc/bugfix-reports</a></div><a href="#top">Back to top ↑</a></footer></div></div></div>
+<script>
+const pagesMenu = document.querySelector(".pages-menu");
+const narrow = window.matchMedia("(max-width: 720px)");
+function fitPagesMenu() {{ pagesMenu.open = !narrow.matches; }}
+fitPagesMenu();
+narrow.addEventListener("change", fitPagesMenu);
+</script></body></html>""")
 
 intro = "I document how I reproduce bugs in open source, what I change and how I test each fix."
 home = f"""<section class="hero">
@@ -49,7 +78,6 @@ home = f"""<section class="hero">
 <div id="projects"></div>"""
 md = f"# teavamc · Bugfix Reports\n\n{intro}\n\n[Read the archive]({site}) · [GitHub Wiki]({repo}/wiki) · [{repo}]({repo})\n"
 for slug, entries in sorted(groups.items()):
-    entries.sort(key=lambda entry: (entry[0], int(entry[2])), reverse=True)
     project = entries[0][1]
     assert all(e[1] == project for e in entries)
     project_url = entries[0][5].split("/pull/")[0]
@@ -75,7 +103,9 @@ for slug, entries in sorted(groups.items()):
         summary = re.sub(r"\[([^]]+)\]\([^)]+\)", r"\1", body.splitlines()[0]).replace(chr(96), "")
         page(link, title, summary, f"""<section class="mast"><small><a href="../">← {name}</a> &nbsp; / &nbsp; PR #{num}</small>
 <h1>{escape(title)}</h1><div class="byline">By <a href="https://github.com/teavamc">teavamc</a> · <time>{day}</time> · <a href="{url}">Pull request ↗</a></div></section>
-<div class="layout"><aside><small>On this page</small>{contents}<hr><a href="{repo}/wiki/{wiki_name}">Wiki edition ↗</a><a href="{project_url}">Project source ↗</a></aside><article>{html}</article></div>""")
+<div class="report-tools"><a href="{repo}/wiki/{wiki_name}">Wiki edition ↗</a><a href="{project_url}">Project source ↗</a></div>
+<details class="report-contents"><summary>On this page</summary><nav aria-label="Report sections">{contents}</nav></details>
+<article>{html}</article>""")
         if wiki:
             raw = raw.replace("../../docs/figures/", "https://raw.githubusercontent.com/teavamc/bugfix-reports/main/docs/figures/")
             raw = raw.replace("# " + title, "# " + title + f"\n\nBy [teavamc]({repo})", 1)
