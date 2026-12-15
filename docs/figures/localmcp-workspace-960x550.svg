@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="550" viewBox="0 0 960 550" role="img" aria-labelledby="title desc">
+<title id="title">Workspace ownership and compute lifetime</title><desc id="desc">Proposed design with independent run state and sandbox leases sharing a persistent workspace. Files can survive lease release but process memory cannot.</desc>
+<defs><marker id="tip" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#333"/></marker></defs>
+<rect width="960" height="550" fill="white"/>
+<g font-family="Arial, Liberation Sans, sans-serif">
+<rect x="24" y="22" width="54" height="38" fill="#181818" stroke="none"/>
+<text x="51" y="49" font-size="20" font-weight="700" fill="white" text-anchor="middle">05</text>
+<text x="97" y="51" font-size="27" font-weight="700" fill="#191919" text-anchor="start">Workspace ownership and compute lifetime</text>
+<path d="M24 81L936 81" fill="none" stroke="#333" stroke-width="1.6"/>
+<text x="32" y="117" font-size="16" font-weight="700" fill="#191919" text-anchor="start">PROPOSAL</text>
+<path d="M175 112L920 112" fill="none" stroke="#333" stroke-width="1.6" marker-end="url(#tip)"/>
+<rect x="446" y="93" width="180" height="37" fill="white" stroke="none"/>
+<text x="536" y="117" font-size="18" font-weight="700" fill="#191919" text-anchor="middle">Time</text>
+<rect x="36" y="148" width="366" height="83" fill="white" stroke="#555"/>
+<text x="219.0" y="182.5" font-size="21" font-weight="700" fill="#191919" text-anchor="middle">First run</text>
+<text x="219.0" y="210.5" font-size="18" font-weight="400" fill="#484848" text-anchor="middle">Separate progress and cancellation</text>
+<rect x="36" y="258" width="366" height="78" fill="#eee" stroke="none"/>
+<text x="219" y="289" font-size="21" font-weight="700" fill="#191919" text-anchor="middle">Sandbox lease</text>
+<text x="219" y="318" font-size="18" font-weight="400" fill="#191919" text-anchor="middle">Processes and memory</text>
+<path d="M219 231L219 257" fill="none" stroke="#333" stroke-width="1.6" marker-end="url(#tip)"/>
+<path d="M219 336L219 391" fill="none" stroke="#333" stroke-width="1.6" marker-end="url(#tip)"/>
+<rect x="558" y="148" width="366" height="83" fill="white" stroke="#555"/>
+<text x="741.0" y="182.5" font-size="21" font-weight="700" fill="#191919" text-anchor="middle">Later run</text>
+<text x="741.0" y="210.5" font-size="18" font-weight="400" fill="#484848" text-anchor="middle">Separate progress and cancellation</text>
+<rect x="558" y="258" width="366" height="78" fill="#eee" stroke="none"/>
+<text x="741" y="289" font-size="21" font-weight="700" fill="#191919" text-anchor="middle">Sandbox lease</text>
+<text x="741" y="318" font-size="18" font-weight="400" fill="#191919" text-anchor="middle">Processes and memory</text>
+<path d="M741 231L741 257" fill="none" stroke="#333" stroke-width="1.6" marker-end="url(#tip)"/>
+<path d="M741 336L741 391" fill="none" stroke="#333" stroke-width="1.6" marker-end="url(#tip)"/>
+<path d="M480 145L480 369" fill="none" stroke="#999" stroke-width="1.6" stroke-dasharray="6 5"/>
+<rect x="410" y="268" width="140" height="59" fill="white" stroke="none"/>
+<text x="480" y="289" font-size="17" font-weight="400" fill="#191919" text-anchor="middle">Compute</text>
+<text x="480" y="314" font-size="17" font-weight="400" fill="#191919" text-anchor="middle">released</text>
+<rect x="36" y="392" width="888" height="82" fill="#222" stroke="none"/>
+<text x="480" y="423" font-size="21" font-weight="700" fill="white" text-anchor="middle">Persistent workspace  /  uid + agentId</text>
+<text x="480" y="455" font-size="18" font-weight="400" fill="white" text-anchor="middle">Files, scripts and saved artifacts</text>
+<text x="480" y="517" font-size="19" font-weight="400" fill="#191919" text-anchor="middle">A workspace identifies the owner. Each run still needs its own execution record.</text>
+</g></svg>

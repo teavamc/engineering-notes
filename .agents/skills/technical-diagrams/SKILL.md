@@ -1,0 +1,23 @@
+---
+name: technical-diagrams
+description: Create or review monochrome SVG diagrams and charts for engineering-notes, its GitHub Wiki, and Research Notes. Use for architecture, sequence, lifecycle, and comparison figures.
+---
+
+# Technical diagrams
+
+Read the repository's AGENTS.md and PUBLISHING.md. Use the author's supplied material. Keep plans, observed behavior, and measurements distinct. Use English for Research Notes unless the author specifies otherwise.
+
+## Choose the visual argument
+
+Write down the relationship the reader should be able to trace. Use a sequence diagram for ordering and call scope, a component diagram for ownership and process boundaries, a timeline for state lifetime, or aligned views for alternatives. Show how an item is created, used, and released where relevant. Label the direction and meaning of arrows. Explain any line styles. Mark proposals explicitly and avoid implying measured durations or costs without data.
+
+## Draw
+
+- Default to standalone SVG with an explicit viewBox, matching width and height, a title and description, and selectable text. Use native paths and shapes. Avoid embedded bitmaps, scripts, foreignObject, external fonts and dependencies.
+- Use neutral grays, black and white. Prefer a white canvas, consistent alignment, legible type, small numbers of line weights, and whitespace around edges and labels. Keep the essential comparison clear at article width. Split a dense diagram when necessary.
+- Use the repository's docs/figures directory. Choose stable, descriptive filenames. For new Research Notes figures, a -WIDTHxHEIGHT.svg suffix lets the reader reserve the correct aspect ratio. Keep old URLs working.
+- Provide concise Markdown alt text conveying the point of the figure. Keep key conclusions in the surrounding prose. Use Markdown for ordinary data tables.
+
+## Verify and publish
+
+Parse each SVG as XML and inspect the rendered result at full and embedded widths. Check labels, arrows, clipping, contrast, mobile overflow, and full-size links. Verify all diagram claims against the source. When publishing, push the SVG files first and check the raw URLs before updating Wiki references. Follow PUBLISHING.md for report builds. Verify the Wiki and personal reader after publication.

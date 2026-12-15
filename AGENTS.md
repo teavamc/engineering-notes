@@ -5,3 +5,7 @@ For all content in engineering-notes, including the GitHub Wiki and Research Not
 Write Research Notes in English by default, including titles, article text, diagrams, captions, tables, and index entries. Use a descriptive technical title and the author’s first-person voice. Distinguish implemented behavior from design proposals and untested hypotheses.
 
 Keep diagrams, charts, and tables simple and monochrome throughout the repository. Use black, white, and neutral grays. Use spacing, line weight, and labels to show structure.
+
+## Technical figures
+
+Use native SVG by default for new or revised technical diagrams and charts. Apply the [technical-diagrams skill](.agents/skills/technical-diagrams/SKILL.md) when creating, editing, or reviewing figures for this repository, including its Wiki. Keep tabular data in accessible Markdown tables. Preserve existing published asset URLs.

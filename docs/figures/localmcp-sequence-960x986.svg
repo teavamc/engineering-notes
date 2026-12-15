@@ -1,0 +1,84 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="986" viewBox="0 0 960 986" role="img" aria-labelledby="title desc">
+<title id="title">LocalMCP registration and direct invocation</title><desc id="desc">Startup scans beans and updates the catalog. Each request binds authorized tools. Each direct call sets and clears the caller identity.</desc>
+<defs><marker id="tip" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#333"/></marker></defs>
+<rect width="960" height="986" fill="white"/>
+<g font-family="Arial, Liberation Sans, sans-serif">
+<rect x="24" y="22" width="54" height="38" fill="#181818" stroke="none"/>
+<text x="51" y="49" font-size="20" font-weight="700" fill="white" text-anchor="middle">02</text>
+<text x="97" y="51" font-size="27" font-weight="700" fill="#191919" text-anchor="start">LocalMCP registration and direct invocation</text>
+<path d="M24 81L936 81" fill="none" stroke="#333" stroke-width="1.6"/>
+<rect x="24" y="100" width="158" height="34" fill="#f2f2f2" stroke="none"/>
+<text x="103" y="122" font-size="16" font-weight="700" fill="#191919" text-anchor="middle">DATABASE</text>
+<rect x="202" y="100" width="734" height="34" fill="#222" stroke="none"/>
+<text x="569" y="122" font-size="16" font-weight="700" fill="white" text-anchor="middle">APPLICATION JVM</text>
+<text x="103" y="165" font-size="19" font-weight="700" fill="#191919" text-anchor="middle">Tool catalog</text>
+<path d="M103 183L103 907" fill="none" stroke="#bbb" stroke-width="1" stroke-dasharray="6 5"/>
+<text x="292" y="165" font-size="19" font-weight="700" fill="#191919" text-anchor="middle">LocalMCP</text>
+<path d="M292 183L292 907" fill="none" stroke="#bbb" stroke-width="1" stroke-dasharray="6 5"/>
+<text x="478" y="165" font-size="19" font-weight="700" fill="#191919" text-anchor="middle">ReAct loop</text>
+<path d="M478 183L478 907" fill="none" stroke="#bbb" stroke-width="1" stroke-dasharray="6 5"/>
+<text x="673" y="165" font-size="19" font-weight="700" fill="#191919" text-anchor="middle">ToolCallback</text>
+<path d="M673 183L673 907" fill="none" stroke="#bbb" stroke-width="1" stroke-dasharray="6 5"/>
+<text x="860" y="165" font-size="19" font-weight="700" fill="#191919" text-anchor="middle">Spring bean</text>
+<path d="M860 183L860 907" fill="none" stroke="#bbb" stroke-width="1" stroke-dasharray="6 5"/>
+<rect x="24" y="185" width="912" height="40" fill="#ececec" stroke="none"/>
+<text x="42" y="212" font-size="20" font-weight="700" fill="#191919" text-anchor="start">Startup</text>
+<text x="920" y="211" font-size="17" font-weight="400" fill="#444" text-anchor="end">Once per application instance</text>
+<path d="M292 272L860 272" fill="none" stroke="#333" stroke-width="1.6" marker-end="url(#tip)"/>
+<rect x="422.3" y="242" width="307.4" height="26" fill="white" stroke="none"/>
+<text x="576.0" y="261" font-size="17" font-weight="400" fill="#191919" text-anchor="middle">Scan annotated classes and methods</text>
+<path d="M860 313L292 313" fill="none" stroke="#333" stroke-width="1.6" marker-end="url(#tip)" stroke-dasharray="6 5"/>
+<rect x="512.6" y="283" width="126.8" height="26" fill="white" stroke="none"/>
+<text x="576.0" y="302" font-size="17" font-weight="400" fill="#191919" text-anchor="middle">Tool metadata</text>
+<path d="M292 354L103 354" fill="none" stroke="#333" stroke-width="1.6" marker-end="url(#tip)"/>
+<rect x="129.8" y="324" width="135.39999999999998" height="26" fill="white" stroke="none"/>
+<text x="197.5" y="343" font-size="17" font-weight="400" fill="#191919" text-anchor="middle">Update catalog</text>
+<rect x="24" y="376" width="912" height="40" fill="#ececec" stroke="none"/>
+<text x="42" y="403" font-size="20" font-weight="700" fill="#191919" text-anchor="start">Request assembly</text>
+<text x="920" y="402" font-size="17" font-weight="400" fill="#444" text-anchor="end">Only tools in scope</text>
+<path d="M292 460L103 460" fill="none" stroke="#333" stroke-width="1.6" marker-end="url(#tip)"/>
+<rect x="108.3" y="430" width="178.4" height="26" fill="white" stroke="none"/>
+<text x="197.5" y="449" font-size="17" font-weight="400" fill="#191919" text-anchor="middle">Load tools in scope</text>
+<path d="M103 502L292 502" fill="none" stroke="#333" stroke-width="1.6" marker-end="url(#tip)" stroke-dasharray="6 5"/>
+<rect x="138.4" y="472" width="118.19999999999999" height="26" fill="white" stroke="none"/>
+<text x="197.5" y="491" font-size="17" font-weight="400" fill="#191919" text-anchor="middle">Scoped tools</text>
+<path d="M292 544L673 544" fill="none" stroke="#333" stroke-width="1.6" marker-end="url(#tip)"/>
+<rect x="363.2" y="514" width="238.6" height="26" fill="white" stroke="none"/>
+<text x="482.5" y="533" font-size="17" font-weight="400" fill="#191919" text-anchor="middle">Build LocalMcpToolCallback</text>
+<path d="M292 586L478 586" fill="none" stroke="#333" stroke-width="1.6" marker-end="url(#tip)"/>
+<rect x="317.3" y="556" width="135.39999999999998" height="26" fill="white" stroke="none"/>
+<text x="385.0" y="575" font-size="17" font-weight="400" fill="#191919" text-anchor="middle">Bind callbacks</text>
+<path d="M478 628L673 628" fill="none" stroke="#333" stroke-width="1.6" marker-end="url(#tip)"/>
+<rect x="503.5" y="598" width="144.0" height="26" fill="white" stroke="none"/>
+<text x="575.5" y="617" font-size="17" font-weight="400" fill="#191919" text-anchor="middle">Read definition</text>
+<path d="M673 670L478 670" fill="none" stroke="#333" stroke-width="1.6" marker-end="url(#tip)" stroke-dasharray="6 5"/>
+<rect x="503.5" y="640" width="144.0" height="26" fill="white" stroke="none"/>
+<text x="575.5" y="659" font-size="17" font-weight="400" fill="#191919" text-anchor="middle">Tool definition</text>
+<rect x="24" y="694" width="912" height="40" fill="#ececec" stroke="none"/>
+<text x="42" y="721" font-size="20" font-weight="700" fill="#191919" text-anchor="start">Direct invocation</text>
+<text x="920" y="720" font-size="17" font-weight="400" fill="#444" text-anchor="end">May repeat within a request</text>
+<rect x="668" y="780" width="10" height="117" fill="#222" stroke="none"/>
+<rect x="855" y="817" width="10" height="39" fill="#aaa" stroke="none"/>
+<path d="M478 780L668 780" fill="none" stroke="#333" stroke-width="1.6" marker-end="url(#tip)"/>
+<rect x="492.4" y="750" width="161.2" height="26" fill="white" stroke="none"/>
+<text x="573.0" y="769" font-size="17" font-weight="400" fill="#191919" text-anchor="middle">Call with context</text>
+<path d="M678 817L855 817" fill="none" stroke="#333" stroke-width="1.6" marker-end="url(#tip)"/>
+<rect x="677.3" y="787" width="178.4" height="26" fill="white" stroke="none"/>
+<text x="766.5" y="806" font-size="17" font-weight="400" fill="#191919" text-anchor="middle">Invoke via executor</text>
+<path d="M855 856L678 856" fill="none" stroke="#333" stroke-width="1.6" marker-end="url(#tip)" stroke-dasharray="6 5"/>
+<rect x="733.2" y="826" width="66.6" height="26" fill="white" stroke="none"/>
+<text x="766.5" y="845" font-size="17" font-weight="400" fill="#191919" text-anchor="middle">Result</text>
+<path d="M668 897L478 897" fill="none" stroke="#333" stroke-width="1.6" marker-end="url(#tip)" stroke-dasharray="6 5"/>
+<rect x="518.2" y="867" width="109.6" height="26" fill="white" stroke="none"/>
+<text x="573.0" y="886" font-size="17" font-weight="400" fill="#191919" text-anchor="middle">Tool result</text>
+<rect x="38" y="763" width="336" height="125" fill="#f5f5f5" stroke="none"/>
+<text x="206" y="792" font-size="19" font-weight="700" fill="#191919" text-anchor="middle">Identity scope</text>
+<text x="206" y="832" font-size="18" font-weight="400" fill="#191919" text-anchor="middle">Set caller before dispatch</text>
+<text x="206" y="865" font-size="18" font-weight="400" fill="#191919" text-anchor="middle">Clear in finally, even on error</text>
+<path d="M24 926L936 926" fill="none" stroke="#aaa" stroke-width="1.6"/>
+<path d="M45 954L94 954" fill="none" stroke="#333" stroke-width="1.6" marker-end="url(#tip)"/>
+<text x="128" y="960" font-size="17" font-weight="400" fill="#191919" text-anchor="middle">Call</text>
+<path d="M195 954L244 954" fill="none" stroke="#333" stroke-width="1.6" marker-end="url(#tip)" stroke-dasharray="6 5"/>
+<text x="290" y="960" font-size="17" font-weight="400" fill="#191919" text-anchor="middle">Return</text>
+<text x="922" y="959" font-size="16" font-weight="400" fill="#444" text-anchor="end">LocalMCP groups scanning, scope lookup and binding.</text>
+</g></svg>

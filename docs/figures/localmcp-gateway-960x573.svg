@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="573" viewBox="0 0 960 573" role="img" aria-labelledby="title desc">
+<title id="title">Where the JVM boundary matters</title><desc id="desc">A local callback reaches a bean in process. An external harness uses an MCP gateway that resolves the requested target in the Java application.</desc>
+<defs><marker id="tip" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#333"/></marker></defs>
+<rect width="960" height="573" fill="white"/>
+<g font-family="Arial, Liberation Sans, sans-serif">
+<rect x="24" y="22" width="54" height="38" fill="#181818" stroke="none"/>
+<text x="51" y="49" font-size="20" font-weight="700" fill="white" text-anchor="middle">03</text>
+<text x="97" y="51" font-size="27" font-weight="700" fill="#191919" text-anchor="start">Where the JVM boundary matters</text>
+<path d="M24 81L936 81" fill="none" stroke="#333" stroke-width="1.6"/>
+<rect x="332" y="108" width="604" height="426" fill="#f5f5f5" stroke="#777"/>
+<text x="354" y="140" font-size="17" font-weight="700" fill="#191919" text-anchor="start">SPRING APPLICATION  /  JVM</text>
+<rect x="361" y="168" width="310" height="84" fill="white" stroke="#555"/>
+<text x="516.0" y="203.0" font-size="21" font-weight="700" fill="#191919" text-anchor="middle">Local callback</text>
+<text x="516.0" y="231.0" font-size="18" font-weight="400" fill="#484848" text-anchor="middle">Target bound per request</text>
+<rect x="361" y="352" width="310" height="94" fill="white" stroke="#555"/>
+<text x="516.0" y="392.0" font-size="21" font-weight="700" fill="#191919" text-anchor="middle">MCP gateway</text>
+<text x="516.0" y="420.0" font-size="18" font-weight="400" fill="#484848" text-anchor="middle">Resolve target from input</text>
+<rect x="26" y="352" width="242" height="94" fill="white" stroke="#555"/>
+<text x="147.0" y="392.0" font-size="21" font-weight="700" fill="#191919" text-anchor="middle">External harness</text>
+<text x="147.0" y="420.0" font-size="18" font-weight="400" fill="#484848" text-anchor="middle">MCP client</text>
+<path d="M268 399L360 399" fill="none" stroke="#333" stroke-width="1.6" marker-end="url(#tip)"/>
+<text x="313" y="385" font-size="16" font-weight="700" fill="#191919" text-anchor="middle">MCP</text>
+<rect x="731" y="210" width="182" height="190" fill="white" stroke="#555"/>
+<text x="822" y="268" font-size="21" font-weight="700" fill="#191919" text-anchor="middle">Spring bean</text>
+<text x="822" y="306" font-size="18" font-weight="400" fill="#191919" text-anchor="middle">Registered</text>
+<text x="822" y="330" font-size="18" font-weight="400" fill="#191919" text-anchor="middle">method</text>
+<path d="M671 210L700 210" fill="none" stroke="#333" stroke-width="1.6"/>
+<path d="M700 210L700 399" fill="none" stroke="#333" stroke-width="1.6"/>
+<path d="M671 399L700 399" fill="none" stroke="#333" stroke-width="1.6"/>
+<path d="M700 305L730 305" fill="none" stroke="#333" stroke-width="1.6" marker-end="url(#tip)"/>
+<text x="36" y="197" font-size="21" font-weight="700" fill="#191919" text-anchor="start">Direct path</text>
+<text x="36" y="229" font-size="18" font-weight="400" fill="#191919" text-anchor="start">No MCP transport</text>
+<text x="36" y="307" font-size="21" font-weight="700" fill="#191919" text-anchor="start">Gateway path</text>
+<text x="516" y="491" font-size="16" font-weight="400" fill="#191919" text-anchor="middle" font-family="Liberation Mono,monospace">list / discover / describe / invoke</text>
+</g></svg>

@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="530" viewBox="0 0 960 530" role="img" aria-labelledby="title desc">
+<title id="title">One method, two representations</title><desc id="desc">A callback exposes a serializable schema to the model and binds execution to a Spring bean in the JVM.</desc>
+<defs><marker id="tip" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#333"/></marker></defs>
+<rect width="960" height="530" fill="white"/>
+<g font-family="Arial, Liberation Sans, sans-serif">
+<rect x="24" y="22" width="54" height="38" fill="#181818" stroke="none"/>
+<text x="51" y="49" font-size="20" font-weight="700" fill="white" text-anchor="middle">01</text>
+<text x="97" y="51" font-size="27" font-weight="700" fill="#191919" text-anchor="start">One method, two representations</text>
+<path d="M24 81L936 81" fill="none" stroke="#333" stroke-width="1.6"/>
+<rect x="232" y="104" width="496" height="85" fill="white" stroke="#555"/>
+<text x="480.0" y="139.5" font-size="21" font-weight="700" fill="#191919" text-anchor="middle">@LocalMcp  /  @LocalMcpTool</text>
+<text x="480.0" y="167.5" font-size="18" font-weight="400" fill="#484848" text-anchor="middle">Class namespace and annotated method</text>
+<path d="M480 189L480 212" fill="none" stroke="#333" stroke-width="1.6"/>
+<path d="M240 212L720 212" fill="none" stroke="#333" stroke-width="1.6"/>
+<path d="M240 212L240 244" fill="none" stroke="#333" stroke-width="1.6" marker-end="url(#tip)"/>
+<rect x="28" y="246" width="424" height="160" fill="#f4f4f4" stroke="none"/>
+<text x="240" y="280" font-size="22" font-weight="700" fill="#191919" text-anchor="middle">Tool definition</text>
+<text x="240" y="307" font-size="18" font-weight="400" fill="#505050" text-anchor="middle">Visible to the model</text>
+<path d="M52 322L428 322" fill="none" stroke="#ccc" stroke-width="1.6"/>
+<text x="240" y="352" font-size="19" font-weight="400" fill="#191919" text-anchor="middle">name, description</text>
+<text x="240" y="383" font-size="19" font-weight="400" fill="#191919" text-anchor="middle">inputSchema</text>
+<path d="M240 406L240 434" fill="none" stroke="#333" stroke-width="1.6" marker-end="url(#tip)"/>
+<text x="240" y="460" font-size="18" font-weight="400" fill="#191919" text-anchor="middle" font-family="Liberation Mono,monospace">getToolDefinition()</text>
+<path d="M720 212L720 244" fill="none" stroke="#333" stroke-width="1.6" marker-end="url(#tip)"/>
+<rect x="508" y="246" width="424" height="160" fill="#f4f4f4" stroke="none"/>
+<text x="720" y="280" font-size="22" font-weight="700" fill="#191919" text-anchor="middle">Invocation target</text>
+<text x="720" y="307" font-size="18" font-weight="400" fill="#505050" text-anchor="middle">Resolved in the JVM</text>
+<path d="M532 322L908 322" fill="none" stroke="#ccc" stroke-width="1.6"/>
+<text x="720" y="352" font-size="19" font-weight="400" fill="#191919" text-anchor="middle">Spring-managed bean</text>
+<text x="720" y="383" font-size="19" font-weight="400" fill="#191919" text-anchor="middle">Invocable method</text>
+<path d="M720 406L720 434" fill="none" stroke="#333" stroke-width="1.6" marker-end="url(#tip)"/>
+<text x="720" y="460" font-size="18" font-weight="400" fill="#191919" text-anchor="middle" font-family="Liberation Mono,monospace">call(input, toolContext)</text>
+<rect x="28" y="480" width="904" height="35" fill="#222" stroke="none"/>
+<text x="480" y="503" font-size="18" font-weight="700" fill="white" text-anchor="middle">LocalMcpToolCallback   /   Spring AI</text>
+</g></svg>
