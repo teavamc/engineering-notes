@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="360" viewBox="0 0 760 360" role="img" aria-labelledby="title desc">
+<title id="title">Continuation count across dispatches</title><desc id="desc">With two allowances, each new batch wake spends one. Replaying either dispatch leaves the count unchanged.</desc>
+<rect width="760" height="360" fill="white"/>
+<g font-family="Arial, Liberation Sans, sans-serif" fill="#171717">
+<text x="26" y="36" text-anchor="start" font-size="23" font-weight="700" fill="#171717" >Continuations spent</text>
+<text x="732" y="36" text-anchor="end" font-size="17" font-weight="400" fill="#505050" >0b8bf90   /   limit 2</text>
+<path d="M62 252H729" stroke="#ccc" stroke-width="1" fill="none"/>
+<text x="35" y="259" text-anchor="middle" font-size="20" font-weight="700" fill="#171717" >0</text>
+<path d="M62 164H729" stroke="#ccc" stroke-width="1" fill="none"/>
+<text x="35" y="171" text-anchor="middle" font-size="20" font-weight="700" fill="#171717" >1</text>
+<path d="M62 76H729" stroke="#ccc" stroke-width="1" fill="none"/>
+<text x="35" y="83" text-anchor="middle" font-size="20" font-weight="700" fill="#171717" >2</text>
+<path d="M90 252H240V164H540V76H690" stroke="#171717" stroke-width="4" fill="none"/>
+<circle cx="90" cy="252" r="7" fill="#171717" stroke="#171717" stroke-width="3"/>
+<text x="90" y="295" text-anchor="middle" font-size="19" font-weight="700" fill="#171717" >Waiting</text>
+<text x="90" y="322" text-anchor="middle" font-size="17" font-weight="400" fill="#505050" >Start</text>
+<circle cx="240" cy="164" r="7" fill="#171717" stroke="#171717" stroke-width="3"/>
+<text x="240" y="295" text-anchor="middle" font-size="19" font-weight="700" fill="#171717" >Batch 1</text>
+<text x="240" y="322" text-anchor="middle" font-size="17" font-weight="400" fill="#505050" >New run</text>
+<circle cx="390" cy="164" r="7" fill="white" stroke="#171717" stroke-width="3"/>
+<text x="390" y="295" text-anchor="middle" font-size="19" font-weight="700" fill="#171717" >Replay 1</text>
+<text x="390" y="322" text-anchor="middle" font-size="17" font-weight="400" fill="#505050" >Same run</text>
+<circle cx="540" cy="76" r="7" fill="#171717" stroke="#171717" stroke-width="3"/>
+<text x="540" y="295" text-anchor="middle" font-size="19" font-weight="700" fill="#171717" >Batch 2</text>
+<text x="540" y="322" text-anchor="middle" font-size="17" font-weight="400" fill="#505050" >New run</text>
+<circle cx="690" cy="76" r="7" fill="white" stroke="#171717" stroke-width="3"/>
+<text x="690" y="295" text-anchor="middle" font-size="19" font-weight="700" fill="#171717" >Replay 2</text>
+<text x="690" y="322" text-anchor="middle" font-size="17" font-weight="400" fill="#505050" >Same run</text>
+<text x="225" y="214" text-anchor="end" font-size="18" font-weight="700" fill="#171717" >+1</text>
+<text x="525" y="126" text-anchor="end" font-size="18" font-weight="700" fill="#171717" >+1</text>
+</g></svg>
