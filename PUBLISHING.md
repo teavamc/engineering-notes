@@ -30,10 +30,11 @@ From the root of the archive with Python 3.10 or later, I run the following comm
 
 ~~~sh
 git clone https://github.com/teavamc/bugfix-reports.wiki.git ../bugfix-reports.wiki
-python -m pip install Markdown==3.8.2
 python build.py --wiki ../bugfix-reports.wiki
 git status --short
 git -C ../bugfix-reports.wiki status --short
 ~~~
 
-I review the generated files and commit and push each repository separately. GitHub Pages publishes the checked-in docs directory on main. Running `python build.py` alone updates the site and README without changing the wiki.
+I review and commit the Markdown changes to each repository. If I add figures, I push the source repository first so the Wiki image URLs are available. Running `python build.py` alone only updates the README.
+
+The [GitHub Wiki](https://github.com/teavamc/bugfix-reports/wiki) is the only published edition. Keep the existing figure URLs stable. There is no separate site build or frontend.

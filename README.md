@@ -1,14 +1,22 @@
-# teavamc · Open Source Contributions
+# Open Source Contributions
 
-I document how I reproduce bugs in open source, what I change and how I test each fix.
+How the bug showed up, what changed, and how I checked the fix.
 
-[Read the archive](https://teavamc.github.io/bugfix-reports/) · [GitHub Wiki](https://github.com/teavamc/bugfix-reports/wiki) · [https://github.com/teavamc/bugfix-reports](https://github.com/teavamc/bugfix-reports)
+[Read the GitHub Wiki](https://github.com/teavamc/bugfix-reports/wiki)
 
-## [Apache Dubbo](https://teavamc.github.io/bugfix-reports/dubbo/)
+## [Apache Dubbo](https://github.com/teavamc/bugfix-reports/wiki/dubbo)
+
+An RPC framework for building and running Java microservices.
+
+[Upstream repository](https://github.com/apache/dubbo)
 
 - 2026-12-15 · [#16716 — When one failed registry export breaks another registry's listener](https://github.com/teavamc/bugfix-reports/wiki/dubbo-PR-16716)
 
-## [OpenSandbox](https://teavamc.github.io/bugfix-reports/opensandbox/)
+## [OpenSandbox](https://github.com/teavamc/bugfix-reports/wiki/opensandbox)
+
+A runtime for running AI agent code in isolated environments.
+
+[Upstream repository](https://github.com/opensandbox-group/OpenSandbox)
 
 - 2026-12-15 · [#3730 — Why the snapshot repository only imported in a warm interpreter](https://github.com/teavamc/bugfix-reports/wiki/opensandbox-PR-3730)
 - 2026-12-15 · [#3729 — A third request after the wake deadline](https://github.com/teavamc/bugfix-reports/wiki/opensandbox-PR-3729)
@@ -17,4 +25,4 @@ I document how I reproduce bugs in open source, what I change and how I test eac
 
 ## Publishing
 
-I keep one [Markdown report](reports/) per pull request. See [the publishing guide](PUBLISHING.md) for the template and build commands.
+I keep one [Markdown report](reports/) per pull request. See [the publishing guide](PUBLISHING.md) for the template and Wiki publishing steps.
