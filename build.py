@@ -30,9 +30,9 @@ for source in Path("reports").glob("*/*.md"):
 for entries in groups.values():
     entries.sort(key=lambda entry: (entry[0], int(entry[2])), reverse=True)
 
-def page_link(root, current, target, label, classes, extra=""):
+def page_link(root, current, target, label, classes):
     here = ' aria-current="page"' if current == target else ""
-    return f'<a class="{classes}" href="{root}{target or "./"}"{here}{extra}>{label}</a>'
+    return f'<a class="{classes}" href="{root}{target or "./"}"{here}>{label}</a>'
 
 def page_tree(root, current):
     home_link = page_link(root, current, "", "All reports", "page-link page-home")
@@ -41,7 +41,7 @@ def page_tree(root, current):
         project_link = page_link(root, current, slug + "/", escape(entries[0][1]), "page-link page-project")
         leaves = []
         for _, _, number, title, *_ in entries:
-            label = f'<span class="page-number">#{number}</span><span>{escape(title)}</span>'
+            label = f'<span class="page-number">#{number}</span><span class="page-title">{escape(title)}</span>'
             link = page_link(root, current, f"{slug}/{number}/", label, "page-link page-report")
             leaves.append(f"<li>{link}</li>")
         sections.append(f'<section class="page-group">{project_link}<ul>{"".join(leaves)}</ul></section>')
@@ -58,11 +58,10 @@ def page(folder, title, desc, content):
     save(Path("docs") / folder / "index.html", f"""<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{escape(title)} · teavamc</title><meta name="description" content="{escape(desc)}">
-<link rel="canonical" href="{site}{folder}"><link rel="stylesheet" href="{root}style.css?v=3"></head>
-<body id="top"><a class="skip-link" href="#content">Skip to content</a><div class="shell"><header class="site-header"><a class="brand" href="{root}"><span aria-hidden="true">[/]</span> teavamc</a>
-<nav aria-label="Main"><a href="{root}#projects">Projects</a><a href="{repo}/wiki">Wiki</a><a href="{repo}">GitHub ↗</a></nav></header>
-<div class="wiki-layout">{page_tree(root, folder)}<div class="reading-pane"><main id="content" tabindex="-1">{content}</main><footer><div>
-<a href="{repo}">github.com/teavamc/bugfix-reports</a></div><a href="#top">Back to top ↑</a></footer></div></div></div>
+<link rel="canonical" href="{site}{folder}"><link rel="stylesheet" href="{root}style.css?v=4"></head>
+<body id="top"><a class="skip-link" href="#content">Skip to content</a><div class="shell"><header class="site-header"><a class="brand" href="{root}">teavamc <span aria-hidden="true">/</span> <span class="site-name">Bugfix reports</span></a>
+<nav aria-label="Site links"><a href="{repo}/wiki">GitHub Wiki ↗</a></nav></header>
+<div class="wiki-layout">{page_tree(root, folder)}<div class="reading-pane"><main id="content" tabindex="-1">{content}</main></div></div></div>
 <script>
 const pagesMenu = document.querySelector(".pages-menu");
 const narrow = window.matchMedia("(max-width: 720px)");
@@ -73,9 +72,9 @@ narrow.addEventListener("change", fitPagesMenu);
 
 intro = "I document how I reproduce bugs in open source, what I change and how I test each fix."
 home = f"""<section class="hero">
-<h1>Bugfix reports</h1><p>{intro}</p>
-<a class="address" href="{repo}">github.com/teavamc/bugfix-reports ↗</a></section>
-<div id="projects"></div>"""
+<h1>Bugfix reports</h1><p>How the bug showed up, what changed, and how I checked the fix.</p>
+<p class="aside-note">The bugs were not consulted.</p></section>
+<section class="overview" aria-labelledby="projects"><h2 id="projects">Projects</h2>"""
 md = f"# teavamc · Bugfix Reports\n\n{intro}\n\n[Read the archive]({site}) · [GitHub Wiki]({repo}/wiki) · [{repo}]({repo})\n"
 for slug, entries in sorted(groups.items()):
     project = entries[0][1]
@@ -101,9 +100,8 @@ for slug, entries in sorted(groups.items()):
         html = html.replace("<table>", '<div class="table"><table>').replace("</table>", "</table></div>")
         contents = "".join(f'<a href="#{anchor}">{heading}</a>' for anchor, heading in re.findall(r'<h2 id="(.*?)">(.*?)</h2>',html))
         summary = re.sub(r"\[([^]]+)\]\([^)]+\)", r"\1", body.splitlines()[0]).replace(chr(96), "")
-        page(link, title, summary, f"""<section class="mast"><small><a href="../">← {name}</a> &nbsp; / &nbsp; PR #{num}</small>
-<h1>{escape(title)}</h1><div class="byline">By <a href="https://github.com/teavamc">teavamc</a> · <time>{day}</time> · <a href="{url}">Pull request ↗</a></div></section>
-<div class="report-tools"><a href="{repo}/wiki/{wiki_name}">Wiki edition ↗</a><a href="{project_url}">Project source ↗</a></div>
+        page(link, title, summary, f"""<section class="mast"><div class="crumb"><a href="../">{name}</a><span aria-hidden="true">/</span><a href="{url}">PR #{num} ↗</a></div>
+<h1>{escape(title)}</h1><div class="byline"><a href="https://github.com/teavamc">teavamc</a> · <time>{day}</time> · <a href="{repo}/wiki/{wiki_name}">Wiki edition ↗</a></div></section>
 <details class="report-contents"><summary>On this page</summary><nav aria-label="Report sections">{contents}</nav></details>
 <article>{html}</article>""")
         if wiki:
@@ -111,11 +109,11 @@ for slug, entries in sorted(groups.items()):
             raw = raw.replace("# " + title, "# " + title + f"\n\nBy [teavamc]({repo})", 1)
             save(wiki / (wiki_name + ".md"), f"[All reports]({repo}/wiki) · [{name}]({repo}/wiki/{slug}) · [Web edition]({site}{link})\n\n" + raw)
     count = f"{len(entries)} report" + ("s" if len(entries) != 1 else "")
-    home += f'<section class="project"><a class="title" href="{slug}/">{project}</a><small>{count}</small></section>' + rows.replace('href="',f'href="{slug}/')
+    home += f'<a class="overview-row" href="{slug}/"><strong>{escape(project)}</strong><span>{count}</span><span aria-hidden="true">→</span></a>'
     page(slug + "/", project, project + " bug reports by teavamc", f'<section class="mast"><small><a href="../">← All projects</a></small><h1>{project}</h1><a href="{project_url}">Upstream repository ↗</a></section>' + rows)
     if wiki:
         save(wiki / (slug + ".md"), f"# {project}\n\n[teavamc · Report archive]({repo})\n\n" + project_md)
-page("", "Bugfix reports", intro, home)
+page("", "Bugfix reports", intro, home + "</section>")
 if wiki:
     save(wiki / "Home.md", md)
 save(Path("README.md"), md + "\n## Publishing\n\nI keep one [Markdown report](reports/) per pull request. See [the publishing guide](PUBLISHING.md) for the template and build commands.")
