@@ -29,12 +29,17 @@ I include a baseline, a minimal reproduction, a control and a link to the exact 
 From the root of the archive with Python 3.10 or later, I run the following commands. The first clone is needed only once.
 
 ~~~sh
-git clone https://github.com/teavamc/bugfix-reports.wiki.git ../bugfix-reports.wiki
-python build.py --wiki ../bugfix-reports.wiki
+git clone https://github.com/teavamc/engineering-notes.wiki.git ../engineering-notes.wiki
+python build.py --wiki ../engineering-notes.wiki
 git status --short
-git -C ../bugfix-reports.wiki status --short
+git -C ../engineering-notes.wiki status --short
 ~~~
 
 I review and commit the Markdown changes to each repository. If I add figures, I push the source repository first so the Wiki image URLs are available. Running `python build.py` alone only updates the README.
 
-The [GitHub Wiki](https://github.com/teavamc/bugfix-reports/wiki) is the only published edition. Keep the existing figure URLs stable. There is no separate site build or frontend.
+The [GitHub Wiki](https://github.com/teavamc/engineering-notes/wiki) is the only published edition. Keep the existing figure URLs stable. The personal site reads the published Markdown; it does not store a second copy. Do not overwrite Wiki-only entries when regenerating reports.
+
+
+## Adding research notes
+
+Edit the [Research Notes index](https://github.com/teavamc/engineering-notes/wiki/Research-Notes) in the GitHub Wiki. Use a second-level heading linked to each project's Wiki page, followed by a list of links to individual notes. The contribution generator does not publish or edit Research Notes.

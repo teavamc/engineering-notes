@@ -5,7 +5,7 @@ from datetime import date
 from pathlib import Path
 from collections import defaultdict
 
-repo = "https://github.com/teavamc/bugfix-reports"
+repo = "https://github.com/teavamc/engineering-notes"
 wiki_url = repo + "/wiki"
 project_descriptions = {
     "dubbo": "An RPC framework for building and running Java microservices.",
@@ -37,7 +37,7 @@ def save(path, data):
 
 intro = "How the bug showed up, what changed, and how I checked the fix."
 home = f"# Open Source Contributions\n\n{intro}\n\n[Source repository]({repo})\n"
-md = f"# Open Source Contributions\n\n{intro}\n\n[Read the GitHub Wiki]({wiki_url})\n"
+md = f"# Engineering Notes\n\n[Research Notes]({wiki_url}/Research-Notes) · [Personal site](https://teavamc.github.io/notes/)\n\n## Open Source Contributions\n\n{intro}\n\n[Read the GitHub Wiki]({wiki_url})\n"
 for slug, entries in sorted(groups.items()):
     project = entries[0][1]
     assert all(e[1] == project for e in entries)
