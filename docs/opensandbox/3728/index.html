@@ -21,4 +21,4 @@
 <h2 id="verification-and-limits">Verification and limits</h2>
 <p>Five regression cases failed on the baseline and passed with my patch. I ran the snapshot suites on Windows with Python 3.12. I saw 241 passes and 22 skips. I did not run a live Docker daemon. The pending results belong to the service process. They survive a failed write in that process, and the existing startup recovery path still handles restarts. The buffer holds up to 1,024 entries. Overflow defers the oldest entry to startup recovery.</p>
 <p><a href="https://github.com/opensandbox-group/OpenSandbox/commit/139b4c6e662e5fc58e04d4776ff5c083dcc39b9e">Baseline 139b4c6</a> · <a href="https://github.com/teavamc/OpenSandbox/commit/caf9aa3df284cefdd110969b831353da1eba89eb">Tested patch caf9aa3</a> · <a href="https://github.com/opensandbox-group/OpenSandbox/pull/3728">Review PR #3728</a></p></article></main></div></div></div>
-<script src="../../wiki.js?v=1" defer></script></body></html>
+<script src="../../wiki.js?v=2" defer></script></body></html>

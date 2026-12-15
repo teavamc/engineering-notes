@@ -70,4 +70,4 @@ git restore -- opensandbox_server/services/snapshot_service.py
 <p>On Windows, I ran the snapshot suites on Python 3.10 and 3.12. Each run had 239 passes and 22 skips. The full Python 3.12 server suite had 3,629 passes, 36 skips and one failure. A Windows symlink privilege check failed on the baseline too. With that one test excluded, coverage was 88.15%. I did not run live Docker, Kubernetes or PostgreSQL integration tests.</p>
 <p>The patch leaves unfinished rows available for the next scan. Deployments that scan only at startup may need another restart. It does not repair records already marked <code>Failed</code> or add retries to the normal snapshot creation worker.</p>
 <p><a href="https://github.com/opensandbox-group/OpenSandbox/pull/3726/files">Review the proposed change</a> · <a href="https://github.com/opensandbox-group/OpenSandbox/pull/3726">Check current review and merge status</a></p></article></main></div></div></div>
-<script src="../../wiki.js?v=1" defer></script></body></html>
+<script src="../../wiki.js?v=2" defer></script></body></html>

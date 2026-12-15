@@ -62,7 +62,7 @@ def page(folder, title, desc, content):
 <body id="top"><a class="skip-link" href="#content">Skip to content</a><div class="shell"><header class="site-header"><a class="brand" href="{root}">teavamc <span aria-hidden="true">/</span> <span class="site-name">Bugfix reports</span></a>
 <nav aria-label="Site links"><a href="{repo}/wiki">GitHub Wiki ↗</a></nav></header>
 <div class="wiki-layout">{page_tree(root, folder)}<div class="reading-pane"><main id="content" tabindex="-1">{content}</main></div></div></div>
-<script src="{root}wiki.js?v=1" defer></script></body></html>""")
+<script src="{root}wiki.js?v=2" defer></script></body></html>""")
 
 intro = "I document how I reproduce bugs in open source, what I change and how I test each fix."
 home = f"""<section class="doc-heading intro">

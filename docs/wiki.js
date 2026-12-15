@@ -20,7 +20,7 @@
   // Routes can deepen while the header and sidebar stay in the original DOM.
   resolveLinks(document.querySelector(".site-header"), location.href);
   resolveLinks(pagesMenu, location.href);
-  const key = url => url.pathname + url.search;
+  const key = url => url.pathname;
   const known = new Set(links.map(link => key(new URL(link.href))));
   const canonical = document.querySelector('link[rel="canonical"]');
   const cache = new Map();
@@ -41,7 +41,7 @@
     try {
       let next = cache.get(key(url));
       if (!next) {
-        const response = await fetch(url, {signal: request.signal});
+        const response = await fetch(url, {cache: "no-cache", signal: request.signal});
         if (!response.ok || new URL(response.url).origin !== location.origin) throw new Error("Could not read wiki page");
         const doc = new DOMParser().parseFromString(await response.text(), "text/html");
         const content = doc.querySelector("#content");
