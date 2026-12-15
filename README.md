@@ -30,6 +30,14 @@ A runtime for running AI agent code in isolated environments.
 - 2026-12-15 · [#3728 — A committed snapshot that stayed in Creating](https://github.com/teavamc/engineering-notes/wiki/opensandbox-PR-3728)
 - 2026-12-15 · [#3726 — When a database lock turns a ready snapshot into a failed one](https://github.com/teavamc/engineering-notes/wiki/opensandbox-PR-3726)
 
+## [Spring AI](https://github.com/teavamc/engineering-notes/wiki/spring-ai)
+
+A Java framework for building applications with AI models and tools.
+
+[Upstream repository](https://github.com/spring-projects/spring-ai)
+
+- 2026-12-15 · [#7624 — How adding a request tag erased a tool error flag and its image](https://github.com/teavamc/engineering-notes/wiki/spring-ai-PR-7624)
+
 ## Publishing
 
 I keep one [Markdown report](reports/) per pull request. See [the publishing guide](PUBLISHING.md) for the template and Wiki publishing steps.

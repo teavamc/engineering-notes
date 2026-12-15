@@ -8,6 +8,7 @@ from collections import defaultdict
 repo = "https://github.com/teavamc/engineering-notes"
 wiki_url = repo + "/wiki"
 project_descriptions = {
+    "spring-ai": "A Java framework for building applications with AI models and tools.",
     "dubbo": "An RPC framework for building and running Java microservices.",
     "opensandbox": "A runtime for running AI agent code in isolated environments.",
 }

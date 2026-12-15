@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="420" viewBox="0 0 960 420" role="img">
+<title>After the fix. Result preserved</title>
+<rect width="960" height="420" fill="white"/>
+<g font-family="DejaVu Sans, sans-serif" fill="black">
+<text x="32" y="35" font-size="15" font-weight="700">AFTER THE FIX     /     SPRING AI     #7624</text>
+<text x="32" y="81" font-size="32" font-weight="700">Result preserved</text>
+<text x="32" y="122" font-size="19" font-weight="700">Same tool result in both runs</text>
+<text x="32" y="154" font-size="19" font-weight="400">“failed”  +  image     ·     isError = true     ·     provider payload     ·     code = E1</text>
+<path d="M32 178H928" stroke="#bdbdbd"/>
+<text x="42" y="211" font-size="16" font-weight="700">Request path</text>
+<text x="305" y="211" font-size="16" font-weight="700">Content received</text>
+<text x="526" y="211" font-size="16" font-weight="700">isError</text>
+<text x="704" y="211" font-size="16" font-weight="700">Payload + attributes</text>
+<path d="M32 228H928" stroke="#bdbdbd"/>
+<text x="42" y="268" font-size="19" font-weight="400">Direct control</text>
+<text x="305" y="268" font-size="19" font-weight="400">Text + image</text>
+<text x="526" y="268" font-size="19" font-weight="400">true</text>
+<text x="704" y="268" font-size="19" font-weight="400">Preserved</text>
+<rect x="32" y="298" width="896" height="62" fill="none" stroke="black" stroke-width="2"/>
+<text x="42" y="338" font-size="19" font-weight="700">Advisor adds tag</text>
+<text x="305" y="338" font-size="19" font-weight="700">Text + image</text>
+<text x="526" y="338" font-size="19" font-weight="700">true</text>
+<text x="704" y="338" font-size="19" font-weight="700">Preserved</text>
+<text x="32" y="398" font-size="16" font-weight="400">Observed at the local model stub using the same ChatClient and prompt.</text>
+</g></svg>
