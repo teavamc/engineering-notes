@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A third request after the wake deadline · teavamc</title><meta name="description" content="I followed a Go SDK fix into the Python transports. The question was simple. With only 100 ms to wake a sandbox, would Python still wait a full second to send another request?">
+<link rel="canonical" href="https://teavamc.github.io/bugfix-reports/opensandbox/3729/"><link rel="stylesheet" href="../../style.css?v=2"></head>
+<body><div class="shell"><header><a class="brand" href="../../"><span aria-hidden="true">[/]</span> teavamc</a>
+<nav aria-label="Main"><a href="../../#projects">Projects</a><a href="https://github.com/teavamc/bugfix-reports/wiki">Wiki</a><a href="https://github.com/teavamc/bugfix-reports">GitHub ↗</a></nav></header>
+<main><section class="mast"><small><a href="../">← OpenSandbox</a> &nbsp; / &nbsp; PR #3729</small>
+<h1>A third request after the wake deadline</h1><div class="byline">By <a href="https://github.com/teavamc">teavamc</a> · <time>2026-12-15</time> · <a href="https://github.com/opensandbox-group/OpenSandbox/pull/3729">Pull request ↗</a></div></section>
+<div class="layout"><aside><small>On this page</small><a href="#before-the-fix">Before the fix</a><a href="#how-i-reproduced-it">How I reproduced it</a><a href="#after-the-fix">After the fix</a><a href="#verification-and-limits">Verification and limits</a><hr><a href="https://github.com/teavamc/bugfix-reports/wiki/opensandbox-PR-3729">Wiki edition ↗</a><a href="https://github.com/opensandbox-group/OpenSandbox">Project source ↗</a></aside><article><p>I followed a <a href="https://github.com/opensandbox-group/OpenSandbox/pull/2611">Go SDK fix</a> into the Python transports. The question was simple. With only 100 ms to wake a sandbox, would Python still wait a full second to send another request?</p>
+<h2 id="before-the-fix">Before the fix</h2>
+<p>I sent a GET through the SDK. My HTTPX test transport returned a marked <code>503</code> with <code>Retry-After: 0</code>, followed by an ordinary <code>502</code>. The third response was a synthetic <code>200</code> that let me detect an extra dispatch. Both transports reached it.</p>
+<figure><a href="../../figures/3729.svg"><img alt="The configured 100 ms budget ends before all four original third requests, measured at 406, 406, 1000 and 1016 ms. The patch sends no third request." src="../../figures/3729.svg" /></a><figcaption>Figure 1. I measured elapsed time at dispatch using a monotonic clock. The vertical rule marks the configured deadline.</figcaption></figure>
+<h2 id="how-i-reproduced-it">How I reproduced it</h2>
+<p>I set one general retry, disabled jitter and used either a 400 ms backoff or a one-second <code>Retry-After</code> on the second response. The wake decision checked the budget. The generic retry branch checked the general deadline but missed the active wake budget.</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Ordinary retry</th>
+<th>Sync before</th>
+<th>Async before</th>
+<th>Both after</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Computed backoff</td>
+<td>406 ms</td>
+<td>406 ms</td>
+<td>No third call</td>
+</tr>
+<tr>
+<td>Retry-After</td>
+<td>1,000 ms</td>
+<td>1,016 ms</td>
+<td>No third call</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="after-the-fix">After the fix</h2>
+<p>I check whether the next generic wait fits before closing the response or announcing another retry. If it cannot fit, I return the ordinary response or propagate the transport error. I check the clock again before dispatch in case the scheduler resumed late.</p>
+<p>A marked wake response proves only that the gateway did not forward that attempt. Reporting the earlier wake error for a later ordinary failure could mislead a caller about whether the request ran.</p>
+<h2 id="verification-and-limits">Verification and limits</h2>
+<p>The synchronous and asynchronous probes stopped at the <code>502</code> in all four over-budget cases. All six controls still reached <code>200</code> with a short wait, no wake marker or an unbounded wake budget. I also checked transport failures and simulated scheduling delays.</p>
+<p>Eight new cases failed on the baseline. All 144 focused retry tests passed with my patch. The wider Windows SDK run had 13 failures that I reproduced on the original revision. Twelve required <code>/bin/sh</code> and one involved a separate connection-readiness deadline. I used HTTPX test responses and did not run a live gateway. The deadline check applies before dispatch. An established response stream can still outlast that budget.</p>
+<p><a href="https://github.com/opensandbox-group/OpenSandbox/commit/139b4c6e662e5fc58e04d4776ff5c083dcc39b9e">Baseline 139b4c6</a> · <a href="https://github.com/teavamc/OpenSandbox/commit/6432ebeedd162325d27d1ecba733cac007e6a3d3">Tested patch 6432ebe</a> · <a href="https://github.com/opensandbox-group/OpenSandbox/pull/3729">Review PR #3729</a></p></article></div></main><footer><div>
+<a href="https://github.com/teavamc/bugfix-reports">github.com/teavamc/bugfix-reports</a></div><a href="#">Back to top ↑</a></footer></div></body></html>

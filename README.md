@@ -1,11 +1,14 @@
-# TEABAMC · Bugfix Reports
+# teavamc · Bugfix Reports
 
-I write about bugs I find in open source, how I reproduce them and the patches I submit.
+I document how I reproduce bugs in open source, what I change and how I test each fix.
 
 [Read the archive](https://teavamc.github.io/bugfix-reports/) · [GitHub Wiki](https://github.com/teavamc/bugfix-reports/wiki) · [https://github.com/teavamc/bugfix-reports](https://github.com/teavamc/bugfix-reports)
 
 ## [OpenSandbox](https://teavamc.github.io/bugfix-reports/opensandbox/)
 
+- 2026-12-15 · [#3730 — Why the snapshot repository only imported in a warm interpreter](https://github.com/teavamc/bugfix-reports/wiki/opensandbox-PR-3730)
+- 2026-12-15 · [#3729 — A third request after the wake deadline](https://github.com/teavamc/bugfix-reports/wiki/opensandbox-PR-3729)
+- 2026-12-15 · [#3728 — A committed snapshot that stayed in Creating](https://github.com/teavamc/bugfix-reports/wiki/opensandbox-PR-3728)
 - 2026-12-15 · [#3726 — When a database lock turns a ready snapshot into a failed one](https://github.com/teavamc/bugfix-reports/wiki/opensandbox-PR-3726)
 
 ## Publishing

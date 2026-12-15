@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Why the snapshot repository only imported in a warm interpreter · teavamc</title><meta name="description" content="I could run the snapshot tests, but importing the same SQLite repository in a fresh Python process raised ImportError. I changed only the import order and it succeeded. That gave me a way to isolate the dependency cycle.">
+<link rel="canonical" href="https://teavamc.github.io/bugfix-reports/opensandbox/3730/"><link rel="stylesheet" href="../../style.css?v=2"></head>
+<body><div class="shell"><header><a class="brand" href="../../"><span aria-hidden="true">[/]</span> teavamc</a>
+<nav aria-label="Main"><a href="../../#projects">Projects</a><a href="https://github.com/teavamc/bugfix-reports/wiki">Wiki</a><a href="https://github.com/teavamc/bugfix-reports">GitHub ↗</a></nav></header>
+<main><section class="mast"><small><a href="../">← OpenSandbox</a> &nbsp; / &nbsp; PR #3730</small>
+<h1>Why the snapshot repository only imported in a warm interpreter</h1><div class="byline">By <a href="https://github.com/teavamc">teavamc</a> · <time>2026-12-15</time> · <a href="https://github.com/opensandbox-group/OpenSandbox/pull/3730">Pull request ↗</a></div></section>
+<div class="layout"><aside><small>On this page</small><a href="#before-the-fix">Before the fix</a><a href="#how-i-reproduced-it">How I reproduced it</a><a href="#after-the-fix">After the fix</a><a href="#verification-and-limits">Verification and limits</a><hr><a href="https://github.com/teavamc/bugfix-reports/wiki/opensandbox-PR-3730">Wiki edition ↗</a><a href="https://github.com/opensandbox-group/OpenSandbox">Project source ↗</a></aside><article><p>I could run the snapshot tests, but importing the same SQLite repository in a fresh Python process raised <code>ImportError</code>. I changed only the import order and it succeeded. That gave me a way to isolate the dependency cycle.</p>
+<h2 id="before-the-fix">Before the fix</h2>
+<p>The SQLite module imported service models. Initializing the services package loaded the Docker service, which imported snapshot restore. Restore imported the repository factory. The factory eagerly imported the SQLite module while Python was still defining it. The same pattern also affected the PostgreSQL backend and the factory itself.</p>
+<figure><a href="../../figures/3730.svg"><img alt="The original dependency loop returns from the factory to a partially initialized backend. Delaying backend selection removes the return edge at import time." src="../../figures/3730.svg" /></a><figcaption>Figure 1. I collapsed the Docker service and snapshot restore imports into one step. The dashed edge runs only when a repository is requested.</figcaption></figure>
+<h2 id="how-i-reproduced-it">How I reproduced it</h2>
+<p>I started a separate interpreter for each of the following commands in the server environment. All three failed on the baseline. Importing the services package first hid the SQLite failure, which explained how ordinary test collection could miss it.</p>
+<pre><code class="language-sh">python -c &quot;import opensandbox_server.repositories.snapshots.sqlite&quot;
+python -c &quot;import opensandbox_server.repositories.snapshots.postgresql&quot;
+python -c &quot;import opensandbox_server.repositories.snapshots.factory&quot;
+</code></pre>
+<h2 id="after-the-fix">After the fix</h2>
+<p>I moved each concrete backend import into its own factory branch. The repository protocol is needed only for annotations, so I import it during type checking. The factory can now finish loading before a backend asks for service models.</p>
+<h2 id="verification-and-limits">Verification and limits</h2>
+<p>The three fresh-interpreter checks passed. I ran the import and snapshot suites together on Windows with Python 3.12 and saw 245 passes and 22 skips. These checks cover module initialization. I did not connect to a live PostgreSQL server.</p>
+<p><a href="https://github.com/opensandbox-group/OpenSandbox/commit/139b4c6e662e5fc58e04d4776ff5c083dcc39b9e">Baseline 139b4c6</a> · <a href="https://github.com/teavamc/OpenSandbox/commit/322c9190f442ac2ffc68dc391e5fac85c654f223">Tested patch 322c919</a> · <a href="https://github.com/opensandbox-group/OpenSandbox/pull/3730">Review PR #3730</a></p></article></div></main><footer><div>
+<a href="https://github.com/teavamc/bugfix-reports">github.com/teavamc/bugfix-reports</a></div><a href="#">Back to top ↑</a></footer></div></body></html>
