@@ -9,11 +9,17 @@ ProjectName · YYYY-MM-DD · [PR #123](https://github.com/owner/repo/pull/123)
 
 I observed ...
 
+## Before the fix
+
+![Describe the sequence and outcome](../../docs/figures/project-123.svg)
+
+*Figure 1. Explain what changes and what stays constant.*
+
 ## How I reproduced it
 
 ## Root cause
 
-## What I changed
+## After the fix
 
 ## Verification and limits
 ~~~

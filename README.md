@@ -1,8 +1,8 @@
-# Bugfix reports
+# TEABAMC · Bugfix Reports
 
 I write about bugs I find in open source, how I reproduce them and the patches I submit.
 
-[Read the archive](https://teavamc.github.io/bugfix-reports/) · [GitHub Wiki](https://github.com/teavamc/bugfix-reports/wiki)
+[Read the archive](https://teavamc.github.io/bugfix-reports/) · [GitHub Wiki](https://github.com/teavamc/bugfix-reports/wiki) · [https://github.com/teavamc/bugfix-reports](https://github.com/teavamc/bugfix-reports)
 
 ## [OpenSandbox](https://teavamc.github.io/bugfix-reports/opensandbox/)
 

@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 344" role="img" aria-labelledby="t d">
+<title id="t">The two recovery paths</title>
+<desc id="d">The runtime reports Ready in both cases. When the write fails, the original handler writes Failed. With the patch the row stays Creating and the next scan saves Ready.</desc>
+<defs>
+<marker id="a" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path fill="#7a7767" d="M0 0L7 3.5 0 7Z"/></marker>
+<pattern id="h" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(35)"><path stroke="#ceb398" d="M0 0V7"/></pattern>
+</defs>
+<rect width="720" height="344" fill="#f7f2e5"/>
+<path stroke="#b4aa97" d="M18 55H702M18 182H702M18 307H702"/>
+<rect x="259" y="56" width="68" height="250" fill="url(#h)" opacity=".65"/>
+<g font-family="Georgia,serif" font-size="19" fill="#2c392f" text-anchor="middle">
+<g font-family="monospace" font-size="14" letter-spacing="1.5">
+<text x="175" y="36">RUNTIME</text><text x="399" y="36">HANDLER</text><text x="606" y="36">NEXT SCAN</text>
+</g>
+<g fill="none" stroke="#7a7767" stroke-width="1.6" marker-end="url(#a)">
+<path d="M244 114H332"/><path d="M473 114H524"/><path d="M244 241H332"/><path d="M473 241H524"/>
+</g>
+<g stroke="#9f9786" fill="#fffdf5"><rect x="110" y="90" width="132" height="48"/><rect x="110" y="217" width="132" height="48"/></g>
+<g fill="#f7dfd0" stroke="#9d4126"><rect x="337" y="90" width="135" height="48"/><rect x="529" y="90" width="154" height="48"/></g>
+<g fill="#dce8d9" stroke="#23604a"><rect x="337" y="217" width="135" height="48"/><rect x="529" y="217" width="154" height="48"/></g>
+<text x="176" y="121">Ready</text><text x="176" y="248">Ready</text>
+<g fill="#91381d"><text x="54" y="121" font-style="italic">Before</text><text x="405" y="121">Write Failed</text><text x="606" y="121">Skip row</text><text x="606" y="162" font-size="16">Terminal state</text></g>
+<g fill="#19553f"><text x="54" y="248" font-style="italic">After</text><text x="405" y="248">Keep Creating</text><text x="606" y="248">Write Ready</text><text x="606" y="289" font-size="16">Image recorded</text></g>
+<text x="360" y="331" font-size="16">The shaded band marks the blocked metadata write.</text>
+</g></svg>
