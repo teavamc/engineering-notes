@@ -63,17 +63,17 @@ def page(folder, title, desc, content):
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{escape(title)} · teavamc</title><meta name="description" content="{escape(desc)}">
 <link rel="canonical" href="{site}{folder}"><link rel="stylesheet" href="{root}style.css?v=5"></head>
-<body id="top"><a class="skip-link" href="#content">Skip to content</a><div class="shell"><header class="site-header"><a class="brand" href="{root}">teavamc <span aria-hidden="true">/</span> <span class="site-name">Bugfix reports</span></a>
+<body id="top"><a class="skip-link" href="#content">Skip to content</a><div class="shell"><header class="site-header"><a class="brand" href="{root}">teavamc <span aria-hidden="true">/</span> <span class="site-name">Open Source Contributions</span></a>
 <nav aria-label="Site links"><a href="{repo}/wiki">GitHub Wiki ↗</a></nav></header>
 <div class="wiki-layout">{page_tree(root, folder)}<div class="reading-pane"><main id="content" tabindex="-1">{content}</main></div></div></div>
 <script src="{root}wiki.js?v=2" defer></script></body></html>""")
 
 intro = "I document how I reproduce bugs in open source, what I change and how I test each fix."
 home = f"""<section class="doc-heading intro">
-<h1>Bugfix reports</h1><p>How the bug showed up, what changed, and how I checked the fix.</p>
+<h1>Open Source Contributions</h1><p>How the bug showed up, what changed, and how I checked the fix.</p>
 <p class="aside-note">The bugs were not consulted.</p></section>
 <section class="overview" aria-labelledby="projects"><h2 id="projects">Projects</h2>"""
-md = f"# teavamc · Bugfix Reports\n\n{intro}\n\n[Read the archive]({site}) · [GitHub Wiki]({repo}/wiki) · [{repo}]({repo})\n"
+md = f"# teavamc · Open Source Contributions\n\n{intro}\n\n[Read the archive]({site}) · [GitHub Wiki]({repo}/wiki) · [{repo}]({repo})\n"
 for slug, entries in sorted(groups.items()):
     project = entries[0][1]
     assert all(e[1] == project for e in entries)
@@ -113,7 +113,7 @@ for slug, entries in sorted(groups.items()):
     page(slug + "/", project, project + " bug reports by teavamc", f'<section class="doc-heading"><h1>{escape(project)}</h1>{description_html}<div class="doc-meta"><a href="{escape(project_url)}">GitHub repository ↗</a></div></section>' + rows)
     if wiki:
         save(wiki / (slug + ".md"), f"# {project}\n\n[teavamc · Report archive]({repo})\n\n" + project_md)
-page("", "Bugfix reports", intro, home + "</section>")
+page("", "Open Source Contributions", intro, home + "</section>")
 if wiki:
     save(wiki / "Home.md", md)
 save(Path("README.md"), md + "\n## Publishing\n\nI keep one [Markdown report](reports/) per pull request. See [the publishing guide](PUBLISHING.md) for the template and build commands.")

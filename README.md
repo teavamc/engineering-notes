@@ -1,4 +1,4 @@
-# teavamc · Bugfix Reports
+# teavamc · Open Source Contributions
 
 I document how I reproduce bugs in open source, what I change and how I test each fix.
 
