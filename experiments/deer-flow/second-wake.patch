@@ -1,0 +1,43 @@
+--- a/backend/tests/test_batch_followup_host.py
++++ b/backend/tests/test_batch_followup_host.py
+@@ -523,4 +523,7 @@
+ @pytest.mark.asyncio
+-@pytest.mark.parametrize("tool_only", [False, True], ids=["assistant-reply", "tool-only"])
+-async def test_worker_wakes_the_same_waiting_goal_and_accounts_once(batch_host, monkeypatch, tool_only):
++@pytest.mark.parametrize(
++    "case",
++    ["assistant-reply", "tool-only", "both", "old", "blocker-only", "reason-only", "missing-reason", "spent", "stalled"],
++)
++async def test_worker_wakes_the_same_waiting_goal_and_accounts_once(batch_host, monkeypatch, case):
+     from app.gateway import services
+@@ -531,2 +534,3 @@
+     controller, batch, repo, runs, state, _ = batch_host
++    tool_only = case != "assistant-reply"
+     goal = build_goal_state("Finish the requested work", max_continuations=2)
+@@ -600,3 +604,26 @@
+         (second,) = await repo.claim_continuations(now=datetime.now(UTC), lease_owner="second-worker", lease_seconds=120)
++        # The original two cases do not rewrite the checkpoint. In the seven
++        # probes, write back the same goal with only the selected fields varied.
++        if case != "tool-only":
++            evaluation = goal["last_evaluation"]
++            if case in ("old", "reason-only"):
++                evaluation["blocker"] = "run_failed"
++            if case in ("old", "blocker-only"):
++                evaluation["stand_down_reason"] = "no_durable_end_of_turn"
++            if case == "missing-reason":
++                evaluation.pop("stand_down_reason")
++            if case == "spent":
++                goal["max_continuations"] = 1
++            if case == "stalled":
++                goal["no_progress_count"] = goal["max_no_progress_continuations"]
++            await write_thread_goal(state.checkpointer, batch["thread_id"], goal)
++            saved = await runs.get_state(thread_id=batch["thread_id"])
++            assert saved["values"]["goal"] == goal
++
+         followup = await controller.dispatch(second)
++        if case not in ("both", "tool-only"):
++            assert followup == (None if case == "missing-reason" else {"status": "suppressed"})
++            assert observed == [1]
++            assert not evaluations
++            return
+         assert followup["status"] == "dispatched"
