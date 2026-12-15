@@ -21,3 +21,10 @@ Write down the relationship the reader should be able to trace. Use a sequence d
 ## Verify and publish
 
 Parse each SVG as XML and inspect the rendered result at full and embedded widths. Check labels, arrows, clipping, contrast, mobile overflow, and full-size links. Verify all diagram claims against the source. When publishing, push the SVG files first and check the raw URLs before updating Wiki references. Follow PUBLISHING.md for report builds. Verify the Wiki and personal reader after publication.
+
+## Publish diagrams with the site
+
+- Keep one editable SVG in `docs/figures/`. Use ASCII letters, digits, hyphens and underscores in the basename. Link reports with `../../docs/figures/<name>.svg`. Use `https://raw.githubusercontent.com/teavamc/engineering-notes/main/docs/figures/<name>.svg` in Wiki Markdown.
+- A new diagram or a replacement at an existing URL requires a site rebuild even if the Markdown did not change. Follow the personal site section in PUBLISHING.md as part of publishing. Handle the build and checks for the author.
+- The renderer copies referenced SVGs into the deployed site's `/figures/` and rewrites article and zoom links. Leave those copies to the renderer. Include its output in the site commit. Keep the Wiki source URL available for a single fallback attempt.
+- Treat failed image checks as a publishing failure. Fix the source or rendering logic, rebuild and verify the deployed site. Do not ask the author to mirror files, edit generated HTML or run the checks.

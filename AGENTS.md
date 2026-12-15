@@ -9,3 +9,5 @@ Keep diagrams, charts, and tables simple and monochrome throughout the repositor
 ## Technical figures
 
 Use native SVG by default for new or revised technical diagrams and charts. Apply the [technical-diagrams skill](.agents/skills/technical-diagrams/SKILL.md) when creating, editing, or reviewing figures for this repository, including its Wiki. Keep tabular data in accessible Markdown tables. Preserve existing published asset URLs.
+
+For every publication that changes an article or its figures, complete the personal site steps in PUBLISHING.md. This includes SVG-only edits. The site build manages local copies and checks image delivery automatically.

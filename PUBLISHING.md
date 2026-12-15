@@ -46,4 +46,8 @@ Edit the [Research Notes index](https://github.com/teavamc/engineering-notes/wik
 
 ## Refresh the personal site
 
-After pushing Wiki edits, update the full Wiki checkout and follow the [site publishing instructions](https://github.com/teavamc/teavamc.github.io#publish-after-a-wiki-change). From the site checkout, run `python _build/render.py ../engineering-notes.wiki`. Review and publish the generated pages, social images, sitemap and RSS feed together. Share the permanent article URL from the [sitemap](https://teavamc.github.io/sitemap.xml).
+Publish the site whenever an article or a referenced diagram changes, including edits that keep the same SVG filename. The publishing agent handles this as part of the original task. Keep the archive, full Wiki history and [site checkout](https://github.com/teavamc/teavamc.github.io#publish-after-a-wiki-change) up to date.
+
+From the site checkout run `python _build/render.py ../engineering-notes.wiki ../engineering-notes` with the actual paths to those checkouts. The renderer reads the source SVGs, creates the local copies for both sections and checks every illustrated page with external requests blocked. It also simulates an unavailable local image and a failure of both sources. Correct any build failure before publishing.
+
+Review and publish the generated pages, figures, social images, sitemap and RSS feed together. After deployment run `python _build/check_figures.py https://teavamc.github.io` from the site checkout. Share the permanent article URL from the [sitemap](https://teavamc.github.io/sitemap.xml).
