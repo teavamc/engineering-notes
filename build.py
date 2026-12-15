@@ -10,6 +10,10 @@ import markdown
 
 repo = "https://github.com/teavamc/bugfix-reports"
 site = "https://teavamc.github.io/bugfix-reports/"
+project_descriptions = {
+    "dubbo": "An RPC framework for building and running Java microservices.",
+    "opensandbox": "A runtime for running AI agent code in isolated environments.",
+}
 args = argparse.ArgumentParser()
 args.add_argument("--wiki", type=Path)
 wiki = args.parse_args().wiki
@@ -74,6 +78,8 @@ for slug, entries in sorted(groups.items()):
     project = entries[0][1]
     assert all(e[1] == project for e in entries)
     project_url = entries[0][5].split("/pull/")[0]
+    description = project_descriptions.get(slug)
+    description_html = f"<p>{escape(description)}</p>" if description else ""
     md += f"\n## [{project}]({site}{slug}/)\n\n"
     rows = ""
     project_md = f"[Upstream repository]({project_url})\n\n"
@@ -104,7 +110,7 @@ for slug, entries in sorted(groups.items()):
             save(wiki / (wiki_name + ".md"), f"[All reports]({repo}/wiki) · [{name}]({repo}/wiki/{slug}) · [Web edition]({site}{link})\n\n" + raw)
     count = f"{len(entries)} report" + ("s" if len(entries) != 1 else "")
     home += f'<a class="overview-row" href="{slug}/"><strong>{escape(project)}</strong><span>{count}</span><span aria-hidden="true">→</span></a>'
-    page(slug + "/", project, project + " bug reports by teavamc", f'<section class="doc-heading"><h1>{escape(project)}</h1><div class="doc-meta"><a href="{project_url}">Upstream repository ↗</a></div></section>' + rows)
+    page(slug + "/", project, project + " bug reports by teavamc", f'<section class="doc-heading"><h1>{escape(project)}</h1>{description_html}<div class="doc-meta"><a href="{escape(project_url)}">GitHub repository ↗</a></div></section>' + rows)
     if wiki:
         save(wiki / (slug + ".md"), f"# {project}\n\n[teavamc · Report archive]({repo})\n\n" + project_md)
 page("", "Bugfix reports", intro, home + "</section>")
