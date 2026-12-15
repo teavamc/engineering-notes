@@ -37,6 +37,8 @@ args.add_argument("--wiki", type=Path)
 wiki = args.parse_args().wiki
 if wiki and not (wiki / ".git").is_dir():
     raise SystemExit("Pass a cloned wiki repository")
+# Keep published Wiki IDs stable when a contribution is resubmitted.
+published_ids = {"deer-flow-PR-9345": "deer-flow-PR-9341", "deer-flow-PR-9346": "deer-flow-PR-9342"}
 groups = defaultdict(list)
 for source in Path("reports").glob("*/*.md"):
     slug, number = source.parent.name, source.stem
@@ -78,6 +80,7 @@ for slug, entries in sorted(groups.items()):
         )
     for day, name, num, title, body, url, raw in entries:
         wiki_name = f"{slug}-PR-{num}"
+        wiki_name = published_ids.get(wiki_name, wiki_name)
         listing = f"- {day} · [#{num} — {title}]({wiki_url}/{wiki_name})\n"
         home += listing
         md += listing

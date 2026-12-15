@@ -12,8 +12,8 @@ How the bug showed up, what changed, and how I checked the fix.
 
 [Upstream repository](https://github.com/bytedance/deer-flow)
 
-- 2026-12-15 · [#9342 — A worker poll decided which subagents a manual retry restarted](https://github.com/teavamc/engineering-notes/wiki/deer-flow-PR-9342)
-- 2026-12-15 · [#9341 — An old assistant reply kept a goal loop running](https://github.com/teavamc/engineering-notes/wiki/deer-flow-PR-9341)
+- 2026-12-15 · [#9346 — A worker poll decided which subagents a manual retry restarted](https://github.com/teavamc/engineering-notes/wiki/deer-flow-PR-9342)
+- 2026-12-15 · [#9345 — An old assistant reply kept a goal loop running](https://github.com/teavamc/engineering-notes/wiki/deer-flow-PR-9341)
 
 ## [Apache Dubbo](https://github.com/teavamc/engineering-notes/wiki/dubbo)
 
