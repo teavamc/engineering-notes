@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 274" width="760" height="274" role="img" aria-labelledby="t d">
+<title id="t">After the fix · Status tool executions</title><desc id="d">Auto, changing results → 1 call. Manual follow-up → 1 call.</desc>
+<rect width="760" height="274" fill="white"/>
+<g fill="#111" font-family="Arial, sans-serif">
+<text x="24" y="37" font-size="16" font-weight="700">AFTER THE FIX</text><text x="590" y="37" font-size="15" font-weight="400">DeerFlow #9341</text>
+<path d="M24 54H736 M24 174H736" stroke="#bbb"/>
+<text x="24" y="85" font-size="15" font-weight="700">INPUT</text><text x="428" y="85" font-size="15" font-weight="700">STATUS TOOL EXECUTIONS</text>
+<path d="M332 131h61m-9 -8l9 8 -9 8" fill="none" stroke="#222" stroke-width="2"/><rect x="412" y="101" width="324" height="60" fill="#eee" stroke="#111" stroke-width="2"/><text x="24" y="138" font-size="21" font-weight="400">Auto, changing results</text><text x="428" y="138" font-size="21" font-weight="700">1 call</text>
+<path d="M332 220h61m-9 -8l9 8 -9 8" fill="none" stroke="#222" stroke-width="2"/><text x="24" y="227" font-size="21" font-weight="400">Manual follow-up</text><text x="428" y="227" font-size="21" font-weight="400">1 call</text>
+</g></svg>

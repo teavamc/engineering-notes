@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 274" width="760" height="274" role="img" aria-labelledby="t d">
+<title id="t">Before the fix · Answers in A, B order</title><desc id="d">Completion callbacks → B1A2 and B2. Joined input chunks → A1A2 and B1B2.</desc>
+<rect width="760" height="274" fill="white"/>
+<g fill="#111" font-family="Arial, sans-serif">
+<text x="24" y="37" font-size="16" font-weight="700">BEFORE THE FIX</text><text x="590" y="37" font-size="15" font-weight="400">Spring AI #7628</text>
+<path d="M24 54H736 M24 174H736" stroke="#bbb"/>
+<text x="24" y="85" font-size="15" font-weight="700">INPUT</text><text x="428" y="85" font-size="15" font-weight="700">ANSWERS IN A, B ORDER</text>
+<path d="M332 131h61m-9 -8l9 8 -9 8" fill="none" stroke="#222" stroke-width="2"/><rect x="412" y="101" width="324" height="60" fill="#eee" stroke="#111" stroke-width="2"/><text x="24" y="138" font-size="21" font-weight="400">Completion callbacks</text><text x="428" y="138" font-size="21" font-weight="700">B1A2 and B2</text>
+<path d="M332 220h61m-9 -8l9 8 -9 8" fill="none" stroke="#222" stroke-width="2"/><text x="24" y="227" font-size="21" font-weight="400">Joined input chunks</text><text x="428" y="227" font-size="21" font-weight="400">A1A2 and B1B2</text>
+</g></svg>
