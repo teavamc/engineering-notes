@@ -1,13 +1,13 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Why the snapshot repository only imported in a warm interpreter · teavamc</title><meta name="description" content="I could run the snapshot tests, but importing the same SQLite repository in a fresh Python process raised ImportError. I changed only the import order and it succeeded. That gave me a way to isolate the dependency cycle.">
-<link rel="canonical" href="https://teavamc.github.io/bugfix-reports/opensandbox/3730/"><link rel="stylesheet" href="../../style.css?v=4"></head>
+<link rel="canonical" href="https://teavamc.github.io/bugfix-reports/opensandbox/3730/"><link rel="stylesheet" href="../../style.css?v=5"></head>
 <body id="top"><a class="skip-link" href="#content">Skip to content</a><div class="shell"><header class="site-header"><a class="brand" href="../../">teavamc <span aria-hidden="true">/</span> <span class="site-name">Bugfix reports</span></a>
 <nav aria-label="Site links"><a href="https://github.com/teavamc/bugfix-reports/wiki">GitHub Wiki ↗</a></nav></header>
 <div class="wiki-layout"><aside class="pages-sidebar"><details class="pages-menu" open>
 <summary>Pages</summary><nav aria-label="Wiki pages"><a class="page-link page-home" href="../.././">All reports</a><section class="page-group"><a class="page-link page-project" href="../../dubbo/">Apache Dubbo</a><ul><li><a class="page-link page-report" href="../../dubbo/16716/"><span class="page-number">#16716</span><span class="page-title">When one failed registry export breaks another registry&#x27;s listener</span></a></li></ul></section><section class="page-group"><a class="page-link page-project" href="../../opensandbox/">OpenSandbox</a><ul><li><a class="page-link page-report" href="../../opensandbox/3730/" aria-current="page"><span class="page-number">#3730</span><span class="page-title">Why the snapshot repository only imported in a warm interpreter</span></a></li><li><a class="page-link page-report" href="../../opensandbox/3729/"><span class="page-number">#3729</span><span class="page-title">A third request after the wake deadline</span></a></li><li><a class="page-link page-report" href="../../opensandbox/3728/"><span class="page-number">#3728</span><span class="page-title">A committed snapshot that stayed in Creating</span></a></li><li><a class="page-link page-report" href="../../opensandbox/3726/"><span class="page-number">#3726</span><span class="page-title">When a database lock turns a ready snapshot into a failed one</span></a></li></ul></section></nav>
-</details></aside><div class="reading-pane"><main id="content" tabindex="-1"><section class="mast"><div class="crumb"><a href="../">OpenSandbox</a><span aria-hidden="true">/</span><a href="https://github.com/opensandbox-group/OpenSandbox/pull/3730">PR #3730 ↗</a></div>
-<h1>Why the snapshot repository only imported in a warm interpreter</h1><div class="byline"><a href="https://github.com/teavamc">teavamc</a> · <time>2026-12-15</time> · <a href="https://github.com/teavamc/bugfix-reports/wiki/opensandbox-PR-3730">Wiki edition ↗</a></div></section>
+</details></aside><div class="reading-pane"><main id="content" tabindex="-1"><section class="doc-heading"><h1>Why the snapshot repository only imported in a warm interpreter</h1>
+<div class="doc-meta"><a href="../">OpenSandbox</a><span aria-hidden="true">·</span><time datetime="2026-12-15">2026-12-15</time><span aria-hidden="true">·</span><a href="https://github.com/opensandbox-group/OpenSandbox/pull/3730">PR #3730 ↗</a><span aria-hidden="true">·</span><a href="https://github.com/teavamc/bugfix-reports/wiki/opensandbox-PR-3730">Wiki ↗</a></div></section>
 <details class="report-contents"><summary>On this page</summary><nav aria-label="Report sections"><a href="#before-the-fix">Before the fix</a><a href="#how-i-reproduced-it">How I reproduced it</a><a href="#after-the-fix">After the fix</a><a href="#verification-and-limits">Verification and limits</a></nav></details>
 <article><p>I could run the snapshot tests, but importing the same SQLite repository in a fresh Python process raised <code>ImportError</code>. I changed only the import order and it succeeded. That gave me a way to isolate the dependency cycle.</p>
 <h2 id="before-the-fix">Before the fix</h2>
@@ -24,10 +24,4 @@ python -c &quot;import opensandbox_server.repositories.snapshots.factory&quot;
 <h2 id="verification-and-limits">Verification and limits</h2>
 <p>The three fresh-interpreter checks passed. I ran the import and snapshot suites together on Windows with Python 3.12 and saw 245 passes and 22 skips. These checks cover module initialization. I did not connect to a live PostgreSQL server.</p>
 <p><a href="https://github.com/opensandbox-group/OpenSandbox/commit/139b4c6e662e5fc58e04d4776ff5c083dcc39b9e">Baseline 139b4c6</a> · <a href="https://github.com/teavamc/OpenSandbox/commit/322c9190f442ac2ffc68dc391e5fac85c654f223">Tested patch 322c919</a> · <a href="https://github.com/opensandbox-group/OpenSandbox/pull/3730">Review PR #3730</a></p></article></main></div></div></div>
-<script>
-const pagesMenu = document.querySelector(".pages-menu");
-const narrow = window.matchMedia("(max-width: 720px)");
-function fitPagesMenu() { pagesMenu.open = !narrow.matches; }
-fitPagesMenu();
-narrow.addEventListener("change", fitPagesMenu);
-</script></body></html>
+<script src="../../wiki.js?v=1" defer></script></body></html>

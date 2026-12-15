@@ -1,13 +1,13 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>When one failed registry export breaks another registry&#x27;s listener · teavamc</title><meta name="description" content="Registry A was serving normally when registry B rejected registration for the same service. Rolling B back left A&#x27;s exporter alive, but removed the configuration listener that A still needed. The next override notification failed.">
-<link rel="canonical" href="https://teavamc.github.io/bugfix-reports/dubbo/16716/"><link rel="stylesheet" href="../../style.css?v=4"></head>
+<link rel="canonical" href="https://teavamc.github.io/bugfix-reports/dubbo/16716/"><link rel="stylesheet" href="../../style.css?v=5"></head>
 <body id="top"><a class="skip-link" href="#content">Skip to content</a><div class="shell"><header class="site-header"><a class="brand" href="../../">teavamc <span aria-hidden="true">/</span> <span class="site-name">Bugfix reports</span></a>
 <nav aria-label="Site links"><a href="https://github.com/teavamc/bugfix-reports/wiki">GitHub Wiki ↗</a></nav></header>
 <div class="wiki-layout"><aside class="pages-sidebar"><details class="pages-menu" open>
 <summary>Pages</summary><nav aria-label="Wiki pages"><a class="page-link page-home" href="../.././">All reports</a><section class="page-group"><a class="page-link page-project" href="../../dubbo/">Apache Dubbo</a><ul><li><a class="page-link page-report" href="../../dubbo/16716/" aria-current="page"><span class="page-number">#16716</span><span class="page-title">When one failed registry export breaks another registry&#x27;s listener</span></a></li></ul></section><section class="page-group"><a class="page-link page-project" href="../../opensandbox/">OpenSandbox</a><ul><li><a class="page-link page-report" href="../../opensandbox/3730/"><span class="page-number">#3730</span><span class="page-title">Why the snapshot repository only imported in a warm interpreter</span></a></li><li><a class="page-link page-report" href="../../opensandbox/3729/"><span class="page-number">#3729</span><span class="page-title">A third request after the wake deadline</span></a></li><li><a class="page-link page-report" href="../../opensandbox/3728/"><span class="page-number">#3728</span><span class="page-title">A committed snapshot that stayed in Creating</span></a></li><li><a class="page-link page-report" href="../../opensandbox/3726/"><span class="page-number">#3726</span><span class="page-title">When a database lock turns a ready snapshot into a failed one</span></a></li></ul></section></nav>
-</details></aside><div class="reading-pane"><main id="content" tabindex="-1"><section class="mast"><div class="crumb"><a href="../">Apache Dubbo</a><span aria-hidden="true">/</span><a href="https://github.com/apache/dubbo/pull/16716">PR #16716 ↗</a></div>
-<h1>When one failed registry export breaks another registry&#x27;s listener</h1><div class="byline"><a href="https://github.com/teavamc">teavamc</a> · <time>2026-12-15</time> · <a href="https://github.com/teavamc/bugfix-reports/wiki/dubbo-PR-16716">Wiki edition ↗</a></div></section>
+</details></aside><div class="reading-pane"><main id="content" tabindex="-1"><section class="doc-heading"><h1>When one failed registry export breaks another registry&#x27;s listener</h1>
+<div class="doc-meta"><a href="../">Apache Dubbo</a><span aria-hidden="true">·</span><time datetime="2026-12-15">2026-12-15</time><span aria-hidden="true">·</span><a href="https://github.com/apache/dubbo/pull/16716">PR #16716 ↗</a><span aria-hidden="true">·</span><a href="https://github.com/teavamc/bugfix-reports/wiki/dubbo-PR-16716">Wiki ↗</a></div></section>
 <details class="report-contents"><summary>On this page</summary><nav aria-label="Report sections"><a href="#before-the-fix">Before the fix</a><a href="#how-i-reproduced-it">How I reproduced it</a><a href="#root-cause">Root cause</a><a href="#after-the-fix">After the fix</a><a href="#requested-changes">Requested changes</a><a href="#verification-and-limits">Verification and limits</a></nav></details>
 <article><p>Registry A was serving normally when registry B rejected registration for the same service. Rolling B back left A's exporter alive, but removed the configuration listener that A still needed. The next override notification failed.</p>
 <h2 id="before-the-fix">Before the fix</h2>
@@ -92,10 +92,4 @@
 </table></div>
 <h2 id="verification-and-limits">Verification and limits</h2>
 <p>These are module-level Java tests with registry fixtures, not live-registry or load tests. The listener patch for #16714 was tested locally and offered in review; it has not been pushed into that PR. <a href="https://github.com/apache/dubbo/pull/16714">Review #16714</a> and <a href="https://github.com/apache/dubbo/pull/16716/files">inspect the independent registry rollback patch in #16716</a> for the live status.</p></article></main></div></div></div>
-<script>
-const pagesMenu = document.querySelector(".pages-menu");
-const narrow = window.matchMedia("(max-width: 720px)");
-function fitPagesMenu() { pagesMenu.open = !narrow.matches; }
-fitPagesMenu();
-narrow.addEventListener("change", fitPagesMenu);
-</script></body></html>
+<script src="../../wiki.js?v=1" defer></script></body></html>
