@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="376" viewBox="0 0 760 376" role="img" aria-labelledby="title desc">
+<title id="title">Where the worker stops reading</title>
+<desc id="desc">Read upward from the tool result. The marked wake stops the search before it reaches the old reply.</desc>
+<rect width="760" height="376" fill="white"/>
+<g font-family="Arial, sans-serif" fill="#161616">
+<text x="26" y="40" font-size="23" font-weight="700" text-anchor="start">Where the worker stops reading</text>
+<path d="M26 62H734" stroke="#aaa"/>
+<text x="26" y="94" font-size="15" font-weight="700" text-anchor="start">CHECKPOINT ORDER</text>
+<text x="469" y="94" font-size="15" font-weight="700" text-anchor="start">READ BACKWARD</text>
+<text x="40" y="143" font-size="17" font-weight="700" text-anchor="start">1</text>
+<text x="76" y="143" font-size="21" font-weight="400" text-anchor="start">Assistant reply before the wait</text>
+<rect x="26" y="172" width="708" height="52" stroke="#222" fill="#eee"/><text x="40" y="205" font-size="17" font-weight="700" text-anchor="start">2</text>
+<text x="76" y="205" font-size="21" font-weight="700" text-anchor="start">Hidden batch wake-up</text>
+<text x="40" y="267" font-size="17" font-weight="700" text-anchor="start">3</text>
+<text x="76" y="267" font-size="21" font-weight="400" text-anchor="start">Tool call with no assistant text</text>
+<text x="40" y="329" font-size="17" font-weight="700" text-anchor="start">4</text>
+<text x="76" y="329" font-size="21" font-weight="400" text-anchor="start">Tool result</text>
+<path d="M449 328V233m-8 9 8 -9 8 9" stroke="#111" stroke-width="2.5" fill="none"/>
+<path d="M449 165V131m-8 9 8 -9 8 9" stroke="#666" stroke-dasharray="5 3" stroke-width="2" fill="none"/><text x="469" y="143" font-size="19" font-weight="400" text-anchor="start">Old path found this reply</text>
+<text x="469" y="205" font-size="20" font-weight="700" text-anchor="start">Stop at the marker</text>
+<text x="469" y="330" font-size="19" font-weight="400" text-anchor="start">Start here</text>
+</g></svg>

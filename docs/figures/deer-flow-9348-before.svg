@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="270" viewBox="0 0 760 270" role="img" aria-labelledby="title desc">
+<title id="title">DeerFlow #9348   /   Before the fix</title>
+<desc id="desc">Tool result only then Evaluate old reply then 2 of 2. Fresh reply then Goal achieved then 1 of 2</desc>
+<rect width="760" height="270" fill="white"/>
+<g font-family="Arial, sans-serif" fill="#161616">
+<text x="26" y="40" font-size="23" font-weight="700" text-anchor="start">DeerFlow #9348   /   Before the fix</text>
+<path d="M26 62H734" stroke="#aaa"/>
+<text x="26" y="93" font-size="15" font-weight="700" text-anchor="start">INPUT</text>
+<text x="275" y="93" font-size="15" font-weight="700" text-anchor="start">OBSERVED RESULT</text>
+<text x="531" y="93" font-size="15" font-weight="700" text-anchor="start">CONTINUATIONS USED</text>
+<rect x="518" y="110" width="215" height="58" fill="#eee" stroke="#222" stroke-width="2"/>
+<text x="26" y="146" font-size="21" font-weight="400" text-anchor="start">Tool result only</text>
+<path d="M208 140H253m-8 -7l8 7 -8 7" fill="none" stroke="#222" stroke-width="2"/>
+<text x="275" y="146" font-size="21" font-weight="400" text-anchor="start">Evaluate old reply</text>
+<path d="M461 140H501m-8 -7l8 7 -8 7" fill="none" stroke="#222" stroke-width="2"/>
+<text x="531" y="146" font-size="23" font-weight="700" text-anchor="start">2 of 2</text>
+<text x="26" y="227" font-size="21" font-weight="400" text-anchor="start">Fresh reply</text>
+<path d="M208 221H253m-8 -7l8 7 -8 7" fill="none" stroke="#222" stroke-width="2"/>
+<text x="275" y="227" font-size="21" font-weight="400" text-anchor="start">Goal achieved</text>
+<path d="M461 221H501m-8 -7l8 7 -8 7" fill="none" stroke="#222" stroke-width="2"/>
+<text x="531" y="227" font-size="23" font-weight="400" text-anchor="start">1 of 2</text>
+</g></svg>

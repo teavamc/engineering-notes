@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="270" viewBox="0 0 760 270" role="img" aria-labelledby="title desc">
+<title id="title">Dubbo #16721   /   Before the fix</title>
+<desc id="desc">Spring Boot 4 then RPC succeeded then Missing. Spring Boot 3 then RPC succeeded then Received</desc>
+<rect width="760" height="270" fill="white"/>
+<g font-family="Arial, sans-serif" fill="#161616">
+<text x="26" y="40" font-size="23" font-weight="700" text-anchor="start">Dubbo #16721   /   Before the fix</text>
+<path d="M26 62H734" stroke="#aaa"/>
+<text x="26" y="93" font-size="15" font-weight="700" text-anchor="start">INPUT</text>
+<text x="275" y="93" font-size="15" font-weight="700" text-anchor="start">OBSERVED RESULT</text>
+<text x="531" y="93" font-size="15" font-weight="700" text-anchor="start">SERVER SPAN</text>
+<rect x="518" y="110" width="215" height="58" fill="#eee" stroke="#222" stroke-width="2"/>
+<text x="26" y="146" font-size="21" font-weight="400" text-anchor="start">Spring Boot 4</text>
+<path d="M208 140H253m-8 -7l8 7 -8 7" fill="none" stroke="#222" stroke-width="2"/>
+<text x="275" y="146" font-size="21" font-weight="400" text-anchor="start">RPC succeeded</text>
+<path d="M461 140H501m-8 -7l8 7 -8 7" fill="none" stroke="#222" stroke-width="2"/>
+<text x="531" y="146" font-size="23" font-weight="700" text-anchor="start">Missing</text>
+<text x="26" y="227" font-size="21" font-weight="400" text-anchor="start">Spring Boot 3</text>
+<path d="M208 221H253m-8 -7l8 7 -8 7" fill="none" stroke="#222" stroke-width="2"/>
+<text x="275" y="227" font-size="21" font-weight="400" text-anchor="start">RPC succeeded</text>
+<path d="M461 221H501m-8 -7l8 7 -8 7" fill="none" stroke="#222" stroke-width="2"/>
+<text x="531" y="227" font-size="23" font-weight="400" text-anchor="start">Received</text>
+</g></svg>

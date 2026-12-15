@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="356" viewBox="0 0 760 356" role="img" aria-labelledby="title desc">
+<title id="title">Two orders for the same retry</title>
+<desc id="desc">From a legacy paused batch, retrying A before a poll can release B. Waiting for B to fail first keeps B stopped.</desc>
+<rect width="760" height="356" fill="white"/>
+<g font-family="Arial, sans-serif" fill="#161616">
+<text x="26" y="40" font-size="23" font-weight="700" text-anchor="start">Two orders for the same retry</text>
+<path d="M26 62H734" stroke="#aaa"/>
+<text x="26" y="99" font-size="18" font-weight="700" text-anchor="start">Initial state</text>
+<text x="174" y="99" font-size="20" font-weight="400" text-anchor="start">A failed. B still pending. B depends on A.</text>
+<text x="26" y="148" font-size="15" font-weight="700" text-anchor="start">RETRY FIRST</text>
+<text x="26" y="185" font-size="20" font-weight="400" text-anchor="start">Retry A</text>
+<path d="M180 179H222m-8 -7l8 7 -8 7" fill="none" stroke="#222" stroke-width="2"/>
+<text x="242" y="185" font-size="20" font-weight="400" text-anchor="start">Resume batch</text>
+<path d="M416 179H466m-8 -7l8 7 -8 7" fill="none" stroke="#222" stroke-width="2"/>
+<rect x="488" y="152" width="245" height="54" fill="#eee" stroke="#111"/><text x="610" y="186" font-size="21" font-weight="700" text-anchor="middle">B can run</text>
+<text x="242" y="215" font-size="16" font-weight="400" text-anchor="start">A then succeeds</text>
+<text x="26" y="272" font-size="15" font-weight="700" text-anchor="start">RESUME FIRST</text>
+<text x="26" y="309" font-size="20" font-weight="400" text-anchor="start">Resume batch</text>
+<path d="M180 303H222m-8 -7l8 7 -8 7" fill="none" stroke="#222" stroke-width="2"/>
+<text x="242" y="309" font-size="20" font-weight="400" text-anchor="start">Wait for B to fail</text>
+<path d="M416 303H466m-8 -7l8 7 -8 7" fill="none" stroke="#222" stroke-width="2"/>
+<rect x="488" y="276" width="245" height="54" fill="#eee" stroke="#111"/><text x="610" y="310" font-size="21" font-weight="700" text-anchor="middle">B stays failed</text>
+<text x="242" y="339" font-size="16" font-weight="400" text-anchor="start">Retry A, then A succeeds</text>
+</g></svg>
