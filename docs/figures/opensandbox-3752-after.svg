@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="364" viewBox="0 0 640 364" role="img" aria-labelledby="title desc">
+<title id="title">Sandbox list · After the fix</title>
+<desc id="desc">Both filters now reach the same fixture. A single request with two state parameters returns both records, while Paused alone still returns one.</desc>
+<rect width="640" height="364" fill="white"/>
+<g font-family="DejaVu Sans, sans-serif" fill="#111">
+<text x="24" y="41" font-size="27" font-weight="bold">Sandbox list</text>
+<rect x="414" y="15" width="202" height="36" rx="5" fill="#111"/>
+<text x="515" y="39" text-anchor="middle" fill="white" font-weight="bold" font-size="17">AFTER THE FIX</text>
+<text x="24" y="80" font-size="21">Two records  /  Paused and Resuming</text>
+<text x="24" y="116" fill="#555" font-size="16" letter-spacing="1">CASE</text>
+<text x="203" y="116" fill="#555" font-size="16" letter-spacing="1">OBSERVED RESULT</text><path d="M24 130H616" stroke="#aaa"/><text x="24" y="165" font-size="21" font-weight="bold">No filter</text><text x="203" y="165" font-size="21">Both records returned</text><path d="M24 184H616" stroke="#aaa"/><text x="24" y="219" font-size="21" font-weight="bold">Paused</text><text x="203" y="219" font-size="21">One request, one match</text><path d="M24 238H616" stroke="#aaa"/><text x="24" y="273" font-size="21" font-weight="bold">Resuming</text><text x="203" y="273" font-size="21">One request, one match</text><path d="M24 292H616" stroke="#aaa"/><text x="24" y="327" font-size="21" font-weight="bold">Both states</text><text x="203" y="327" font-size="21">One request, two matches</text></g></svg>

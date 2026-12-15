@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="364" viewBox="0 0 640 364" role="img" aria-labelledby="title desc">
+<title id="title">Metrics watch · Before the fix</title>
+<desc id="desc">One warning interrupts JSON parsing and adds status and message to the first YAML document. The clean stream still yields two samples.</desc>
+<rect width="640" height="364" fill="white"/>
+<g font-family="DejaVu Sans, sans-serif" fill="#111">
+<text x="24" y="41" font-size="27" font-weight="bold">Metrics watch</text>
+<rect x="414" y="15" width="202" height="36" rx="5" fill="#111"/>
+<text x="515" y="39" text-anchor="middle" fill="white" font-weight="bold" font-size="17">BEFORE THE FIX</text>
+<text x="24" y="80" font-size="21">Sample 1  /  error  /  sample 2</text>
+<text x="24" y="116" fill="#555" font-size="16" letter-spacing="1">CASE</text>
+<text x="203" y="116" fill="#555" font-size="16" letter-spacing="1">OBSERVED RESULT</text><path d="M24 130H616" stroke="#aaa"/><text x="24" y="165" font-size="21" font-weight="bold">JSON lines</text><text x="203" y="165" font-size="21">Reader fails at the opening brace</text><path d="M24 184H616" stroke="#aaa"/><text x="24" y="219" font-size="21" font-weight="bold">YAML</text><text x="203" y="219" font-size="21">First sample gains two fields</text><path d="M24 238H616" stroke="#aaa"/><text x="24" y="273" font-size="21" font-weight="bold">Warning</text><text x="203" y="273" font-size="21">Written to stdout</text><path d="M24 292H616" stroke="#aaa"/><text x="24" y="327" font-size="21" font-weight="bold">Clean input</text><text x="203" y="327" font-size="21">Two valid samples</text></g></svg>
