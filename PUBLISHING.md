@@ -37,9 +37,13 @@ git -C ../engineering-notes.wiki status --short
 
 I review and commit the Markdown changes to each repository. If I add figures, I push the source repository first so the Wiki image URLs are available. Running `python build.py` alone only updates the README.
 
-The [GitHub Wiki](https://github.com/teavamc/engineering-notes/wiki) is the only published edition. Keep the existing figure URLs stable. The personal site reads the published Markdown; it does not store a second copy. Do not overwrite Wiki-only entries when regenerating reports.
+The [GitHub Wiki](https://github.com/teavamc/engineering-notes/wiki) is the source for both readers. Keep the existing figure URLs stable. Do not overwrite Wiki-only entries when regenerating reports.
 
 
 ## Adding research notes
 
 Edit the [Research Notes index](https://github.com/teavamc/engineering-notes/wiki/Research-Notes) in the GitHub Wiki. Use a second-level heading linked to each project's Wiki page, followed by a list of links to individual notes. The contribution generator does not publish or edit Research Notes.
+
+## Refresh the personal site
+
+After pushing Wiki edits, update the full Wiki checkout and follow the [site publishing instructions](https://github.com/teavamc/teavamc.github.io#publish-after-a-wiki-change). From the site checkout, run `python _build/render.py ../engineering-notes.wiki`. Review and publish the generated pages, social images, sitemap and RSS feed together. Share the permanent article URL from the [sitemap](https://teavamc.github.io/sitemap.xml).
