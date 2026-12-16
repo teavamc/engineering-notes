@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="532" viewBox="0 0 760 532" role="img" aria-labelledby="title desc">
+<title id="title">How I want the work to compound</title><desc id="desc">A proposed exchange between open source and business engineering Clockwise from the top. Open source — Find a real failure. Reproduction — Isolate one decision. Review and writing — Record what survived. Business practice — Test a local assumption.</desc>
+<rect width="760" height="532" fill="white"/>
+<g font-family="Arial, Liberation Sans, sans-serif" fill="#171717">
+<text x="28" y="39" text-anchor="start" font-size="26" font-weight="700" fill="#171717" >How I want the work to compound</text>
+<text x="28" y="70" text-anchor="start" font-size="19" font-weight="400" fill="#555" >A proposed exchange between open source and business engineering</text>
+<path d="M527 140Q612 140 612 245" stroke="#222" stroke-width="2" fill="none"/>
+<path transform="translate(612,246) rotate(90)" d="M0 0l-12 -6v12z"/>
+<path d="M612 342Q612 452 527 452" stroke="#222" stroke-width="2" fill="none"/>
+<path transform="translate(526,452) rotate(180)" d="M0 0l-12 -6v12z"/>
+<path d="M233 452Q148 452 148 342" stroke="#222" stroke-width="2" fill="none"/>
+<path transform="translate(148,341) rotate(270)" d="M0 0l-12 -6v12z"/>
+<path d="M148 245Q148 140 233 140" stroke="#222" stroke-width="2" fill="none"/>
+<path transform="translate(234,140) rotate(0)" d="M0 0l-12 -6v12z"/>
+<rect x="240" y="100" width="280" height="80" fill="#202020"/>
+<text x="380.0" y="132" text-anchor="middle" font-size="22" font-weight="700" fill="white" >Open source</text>
+<text x="380.0" y="160" text-anchor="middle" font-size="18" font-weight="400" fill="#eee" >Find a real failure</text>
+<rect x="474" y="254" width="280" height="80" fill="#f0f0f0"/>
+<text x="614.0" y="286" text-anchor="middle" font-size="22" font-weight="700" fill="#171717" >Reproduction</text>
+<text x="614.0" y="314" text-anchor="middle" font-size="18" font-weight="400" fill="#444" >Isolate one decision</text>
+<rect x="240" y="412" width="280" height="80" fill="#f0f0f0"/>
+<text x="380.0" y="444" text-anchor="middle" font-size="22" font-weight="700" fill="#171717" >Review and writing</text>
+<text x="380.0" y="472" text-anchor="middle" font-size="18" font-weight="400" fill="#444" >Record what survived</text>
+<rect x="6" y="254" width="280" height="80" fill="#f0f0f0"/>
+<text x="146.0" y="286" text-anchor="middle" font-size="22" font-weight="700" fill="#171717" >Business practice</text>
+<text x="146.0" y="314" text-anchor="middle" font-size="18" font-weight="400" fill="#444" >Test a local assumption</text>
+<text x="380" y="288" text-anchor="middle" font-size="23" font-weight="700" fill="#171717" >Keep the</text>
+<text x="380" y="316" text-anchor="middle" font-size="19" font-weight="400" fill="#171717" >evidence</text>
+</g></svg>

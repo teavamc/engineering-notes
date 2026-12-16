@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="494" viewBox="0 0 760 494" role="img" aria-labelledby="title desc">
+<title id="title">What permits another turn?</title><desc id="desc">A proposed control loop. Observe the run, decide and act. Record the outcome before deciding again. A waiting run resumes on a matching event. A verified goal exits.</desc>
+<rect width="760" height="494" fill="white"/>
+<g font-family="Arial, Liberation Sans, sans-serif" fill="#171717">
+<text x="28" y="39" text-anchor="start" font-size="26" font-weight="700" fill="#171717" >What permits another turn?</text>
+<text x="28" y="70" text-anchor="start" font-size="19" font-weight="400" fill="#555" >A control policy I would test</text>
+<rect x="28" y="104" width="270" height="80" fill="#f0f0f0"/>
+<text x="163.0" y="136" text-anchor="middle" font-size="22" font-weight="700" fill="#171717" >Read the run</text>
+<text x="163.0" y="164" text-anchor="middle" font-size="18" font-weight="400" fill="#444" >Goal, budget, pending work</text>
+<rect x="462" y="104" width="270" height="80" fill="#202020"/>
+<text x="597.0" y="136" text-anchor="middle" font-size="22" font-weight="700" fill="white" >Choose a next step</text>
+<text x="597.0" y="164" text-anchor="middle" font-size="18" font-weight="400" fill="#eee" >Use the latest evidence</text>
+<rect x="462" y="378" width="270" height="80" fill="#f0f0f0"/>
+<text x="597.0" y="410" text-anchor="middle" font-size="22" font-weight="700" fill="#171717" >Act</text>
+<text x="597.0" y="438" text-anchor="middle" font-size="18" font-weight="400" fill="#444" >Call a tool or a model</text>
+<rect x="28" y="378" width="270" height="80" fill="#f0f0f0"/>
+<text x="163.0" y="410" text-anchor="middle" font-size="22" font-weight="700" fill="#171717" >Record the outcome</text>
+<text x="163.0" y="438" text-anchor="middle" font-size="18" font-weight="400" fill="#444" >Keep the operation ID</text>
+<path d="M298 144H454 M597 184V371 M462 418H306 M163 378V191" stroke="#222" stroke-width="2" fill="none"/>
+<path transform="translate(457,144) rotate(0)" d="M0 0l-12 -6v12z"/>
+<path transform="translate(597,374) rotate(90)" d="M0 0l-12 -6v12z"/>
+<path transform="translate(303,418) rotate(180)" d="M0 0l-12 -6v12z"/>
+<path transform="translate(163,189) rotate(270)" d="M0 0l-12 -6v12z"/>
+<text x="380" y="406" text-anchor="middle" font-size="18" font-weight="700" fill="#171717" >Result</text>
+<text x="615" y="337" text-anchor="start" font-size="18" font-weight="700" fill="#171717" >Continue</text>
+<path d="M597 230H486 M597 305H486 M278 305H163" stroke="#222" stroke-width="2" fill="none"/>
+<path transform="translate(484,230) rotate(180)" d="M0 0l-12 -6v12z"/>
+<path transform="translate(484,305) rotate(180)" d="M0 0l-12 -6v12z"/>
+<path transform="translate(163,305) rotate(180)" d="M0 0l-12 -6v12z"/>
+<rect x="278" y="206" width="202" height="48" fill="#ddd"/>
+<rect x="278" y="281" width="202" height="48" fill="#ddd"/>
+<text x="379" y="237" text-anchor="middle" font-size="20" font-weight="700" fill="#171717" >Finish if verified</text>
+<text x="379" y="312" text-anchor="middle" font-size="20" font-weight="700" fill="#171717" >Wait for work</text>
+<text x="221" y="271" text-anchor="middle" font-size="17" font-weight="400" fill="#171717" >Matching</text>
+<text x="221" y="291" text-anchor="middle" font-size="17" font-weight="400" fill="#171717" >event</text>
+</g></svg>

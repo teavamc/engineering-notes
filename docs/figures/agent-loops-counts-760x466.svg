@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="466" viewBox="0 0 760 466" role="img" aria-labelledby="title desc">
+<title id="title">The denominator matters</title><desc id="desc">Hermes issue 170555 reports 1376 starts, 832 skipped and 536 completed. Eight starts remain unclassified by those totals. Of the completions, 101 reduced message count by less than one fifth.</desc>
+<rect width="760" height="466" fill="white"/>
+<g font-family="Arial, Liberation Sans, sans-serif" fill="#171717">
+<text x="28" y="39" text-anchor="start" font-size="26" font-weight="700" fill="#171717" >What did 1,376 compression starts buy?</text>
+<text x="28" y="70" text-anchor="start" font-size="19" font-weight="400" fill="#555" >Five days of logs reported in Hermes Agent #170555</text>
+<rect x="32" y="108" width="421" height="72" fill="#222"/>
+<rect x="453" y="108" width="51" height="72" fill="#777"/>
+<rect x="504" y="108" width="220" height="72" fill="#ccc"/>
+<rect x="724" y="108" width="4" height="72" fill="#fff"/>
+<path d="M32 108H728V180H32Z" stroke="#222" stroke-width="1" fill="none"/>
+<text x="242" y="151" text-anchor="middle" font-size="22" font-weight="700" fill="white" >832 skipped</text>
+<text x="614" y="151" text-anchor="middle" font-size="22" font-weight="700" fill="#171717" >435</text>
+<path d="M478 180V211H348 M726 180V253H667" stroke="#222" stroke-width="2" fill="none"/>
+<text x="338" y="218" text-anchor="end" font-size="19" font-weight="700" fill="#171717" >101 small reductions</text>
+<text x="656" y="260" text-anchor="end" font-size="19" font-weight="700" fill="#171717" >8 unclassified</text>
+<path d="M32 291H728" stroke="#ccc" stroke-width="1" fill="none"/>
+<text x="32" y="333" text-anchor="start" font-size="27" font-weight="700" fill="#171717" >832 + 101 = 933</text>
+<text x="728" y="333" text-anchor="end" font-size="25" font-weight="700" fill="#171717" >67.8% of starts</text>
+<text x="32" y="376" text-anchor="start" font-size="20" font-weight="400" fill="#171717" >The 536 completions split into 101 below a 20% reduction</text>
+<text x="32" y="404" text-anchor="start" font-size="20" font-weight="400" fill="#171717" >in message count and 435 others. These totals leave token</text>
+<text x="32" y="432" text-anchor="start" font-size="20" font-weight="400" fill="#171717" >savings and task progress unknown.</text>
+</g></svg>
