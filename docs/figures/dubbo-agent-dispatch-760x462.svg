@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="462" viewBox="0 0 760 462" role="img" aria-labelledby="title desc">
+<title id="title">Two representations of a method</title><desc id="desc">A tool definition goes to the model. A callback retains the binding that runs the call.</desc>
+<rect width="760" height="462" fill="white"/>
+<g font-family="Arial, Liberation Sans, sans-serif" fill="#171717">
+<text x="28" y="39" text-anchor="start" font-size="26" font-weight="700" fill="#171717" >The model sees a tool. The runtime keeps a binding.</text>
+<text x="28" y="70" text-anchor="start" font-size="19" font-weight="400" fill="#555" >Two dispatch paths, drawn at the point where the arguments are ready</text>
+<rect x="145" y="106" width="470" height="46" fill="#1b1b1b"/>
+<text x="380.0" y="136" text-anchor="middle" font-size="20" font-weight="700" fill="white" >Tool name  +  validated arguments</text>
+<path d="M380 152v22H197v19 M380 174H563v19" stroke="#222" stroke-width="2" fill="none"/>
+<path d="M191 188h12l-6 9z"/>
+<path d="M557 188h12l-6 9z"/>
+<rect x="28" y="197" width="338" height="80" fill="#f0f0f0"/>
+<text x="197.0" y="229" text-anchor="middle" font-size="22" font-weight="700" fill="#171717" >LocalMCP</text>
+<text x="197.0" y="257" text-anchor="middle" font-size="18" font-weight="400" fill="#444" >Registered Spring bean</text>
+<rect x="394" y="197" width="338" height="80" fill="#f0f0f0"/>
+<text x="563.0" y="229" text-anchor="middle" font-size="22" font-weight="700" fill="#171717" >Dubbo MCP</text>
+<text x="563.0" y="257" text-anchor="middle" font-size="18" font-weight="400" fill="#444" >Registered RPC method</text>
+<path d="M197 277V313" stroke="#222" stroke-width="2" fill="none"/>
+<path transform="translate(197,316) rotate(90)" d="M0 0l-12 -6v12z"/>
+<path d="M563 277V313" stroke="#222" stroke-width="2" fill="none"/>
+<path transform="translate(563,316) rotate(90)" d="M0 0l-12 -6v12z"/>
+<rect x="28" y="316" width="338" height="80" fill="#f0f0f0"/>
+<text x="197.0" y="348" text-anchor="middle" font-size="22" font-weight="700" fill="#171717" >Method.invoke</text>
+<text x="197.0" y="376" text-anchor="middle" font-size="18" font-weight="400" fill="#444" >Receiver and arguments</text>
+<rect x="394" y="316" width="338" height="80" fill="#f0f0f0"/>
+<text x="563.0" y="348" text-anchor="middle" font-size="22" font-weight="700" fill="#171717" >GenericService.$invoke</text>
+<text x="563.0" y="376" text-anchor="middle" font-size="18" font-weight="400" fill="#444" >Name, parameter types and values</text>
+<text x="28" y="435" text-anchor="start" font-size="19" font-weight="400" fill="#171717" >The execution result returns to the agent through its tool adapter.</text>
+</g></svg>

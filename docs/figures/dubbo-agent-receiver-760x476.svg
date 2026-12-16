@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="476" viewBox="0 0 760 476" role="img" aria-labelledby="title desc">
+<title id="title">A local call can cross a process boundary</title><desc id="desc">The interface method reaches a second Java process. A concrete provider method fails on the same proxy.</desc>
+<rect width="760" height="476" fill="white"/>
+<g font-family="Arial, Liberation Sans, sans-serif" fill="#171717">
+<text x="28" y="39" text-anchor="start" font-size="26" font-weight="700" fill="#171717" >Which object receives the call?</text>
+<text x="28" y="70" text-anchor="start" font-size="19" font-weight="400" fill="#555" >Observed on Dubbo 3.3.6 with Spring constructor injection</text>
+<text x="28" y="121" text-anchor="start" font-size="17" font-weight="700" fill="#565656" >CONSUMER JVM   /   690711</text>
+<text x="483" y="121" text-anchor="start" font-size="17" font-weight="700" fill="#565656" >PROVIDER JVM   /   690676</text>
+<path d="M431 101V260 M431 354V362" stroke="#aaa" stroke-width="1" fill="none"/>
+<rect x="28" y="148" width="331" height="80" fill="#f0f0f0"/>
+<text x="193.5" y="180" text-anchor="middle" font-size="22" font-weight="700" fill="#171717" >Interface method</text>
+<text x="193.5" y="208" text-anchor="middle" font-size="18" font-weight="400" fill="#444" >invoke(proxy, "sku")</text>
+<path d="M193 228V266" stroke="#222" stroke-width="2" fill="none"/>
+<path transform="translate(193,269) rotate(90)" d="M0 0l-12 -6v12z"/>
+<rect x="28" y="269" width="331" height="80" fill="#202020"/>
+<text x="193.5" y="301" text-anchor="middle" font-size="22" font-weight="700" fill="white" >Dubbo proxy</text>
+<text x="193.5" y="329" text-anchor="middle" font-size="18" font-weight="400" fill="#eee" >Spring supplies this object</text>
+<rect x="502" y="269" width="230" height="80" fill="#f0f0f0"/>
+<text x="617.0" y="301" text-anchor="middle" font-size="22" font-weight="700" fill="#171717" >Provider</text>
+<text x="617.0" y="329" text-anchor="middle" font-size="18" font-weight="400" fill="#444" >queryStock</text>
+<path d="M359 293H499" stroke="#222" stroke-width="2" fill="none"/>
+<path transform="translate(502,293) rotate(0)" d="M0 0l-12 -6v12z"/>
+<text x="430.5" y="281" text-anchor="middle" font-size="19" font-weight="600" fill="#171717" >RPC</text>
+<path d="M502 336H362" stroke="#222" stroke-width="2" fill="none"/>
+<path transform="translate(359,336) rotate(180)" d="M0 0l-12 -6v12z"/>
+<text x="430.5" y="324" text-anchor="middle" font-size="19" font-weight="600" fill="#171717" >sku@690676</text>
+<path d="M28 376H732" stroke="#bbb" stroke-width="1" fill="none"/>
+<text x="28" y="410" text-anchor="start" font-size="21" font-weight="700" fill="#171717" >Control    /    Same proxy, same method name</text>
+<text x="28" y="444" text-anchor="start" font-size="19" font-weight="400" fill="#171717" >Using the method declared by Provider throws IllegalArgumentException.</text>
+</g></svg>

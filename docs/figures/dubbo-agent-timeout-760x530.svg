@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="530" viewBox="0 0 760 530" role="img" aria-labelledby="title desc">
+<title id="title">A lost order response</title><desc id="desc">Illustrative timeout after a provider commits. The caller has no confirmation and must reconcile before retrying.</desc>
+<rect width="760" height="530" fill="white"/>
+<g font-family="Arial, Liberation Sans, sans-serif" fill="#171717">
+<text x="28" y="39" text-anchor="start" font-size="26" font-weight="700" fill="#171717" >The order exists. The agent has no receipt.</text>
+<text x="28" y="70" text-anchor="start" font-size="19" font-weight="400" fill="#555" >Hypothetical failure sequence for createOrder</text>
+<rect x="29" y="101" width="172" height="46" fill="#ededed"/>
+<text x="115.0" y="131" text-anchor="middle" font-size="20" font-weight="700" fill="#222" >Agent</text>
+<path d="M115 147V415" stroke="#aaa" stroke-width="1.5" fill="none"/>
+<rect x="285" y="101" width="172" height="46" fill="#ededed"/>
+<text x="371.0" y="131" text-anchor="middle" font-size="20" font-weight="700" fill="#222" >Consumer</text>
+<path d="M371 147V415" stroke="#aaa" stroke-width="1.5" fill="none"/>
+<rect x="559" y="101" width="172" height="46" fill="#ededed"/>
+<text x="645.0" y="131" text-anchor="middle" font-size="20" font-weight="700" fill="#222" >Provider</text>
+<path d="M645 147V415" stroke="#aaa" stroke-width="1.5" fill="none"/>
+<path d="M115 194H368" stroke="#222" stroke-width="2" fill="none"/>
+<path transform="translate(371,194) rotate(0)" d="M0 0l-12 -6v12z"/>
+<text x="243.0" y="182" text-anchor="middle" font-size="19" font-weight="600" fill="#171717" >Create order</text>
+<path d="M371 239H642" stroke="#222" stroke-width="2" fill="none"/>
+<path transform="translate(645,239) rotate(0)" d="M0 0l-12 -6v12z"/>
+<text x="508.0" y="227" text-anchor="middle" font-size="19" font-weight="600" fill="#171717" >RPC request</text>
+<rect x="547" y="267" width="196" height="46" fill="#1b1b1b"/>
+<text x="645.0" y="297" text-anchor="middle" font-size="20" font-weight="700" fill="white" >Commit order</text>
+<path d="M645 353H470" stroke="#333" stroke-width="2" stroke-dasharray="6 5"/>
+<path transform="translate(467,353) rotate(180)" d="M0 0l-12 -6v12z"/>
+<text x="556.0" y="341" text-anchor="middle" font-size="19" font-weight="600" fill="#171717" >Response lost</text>
+<path d="M448 344l18 18m0 -18l-18 18" stroke="#222" stroke-width="2" fill="none"/>
+<path d="M371 392H118" stroke="#222" stroke-width="2" fill="none"/>
+<path transform="translate(115,392) rotate(180)" d="M0 0l-12 -6v12z"/>
+<text x="243.0" y="380" text-anchor="middle" font-size="19" font-weight="600" fill="#171717" >Timeout</text>
+<rect x="28" y="425" width="174" height="46" fill="#1b1b1b"/>
+<text x="115.0" y="455" text-anchor="middle" font-size="20" font-weight="700" fill="white" >Unknown</text>
+<text x="230" y="451" text-anchor="start" font-size="20" font-weight="700" fill="#171717" >Check the order before retrying.</text>
+<text x="28" y="507" text-anchor="start" font-size="18" font-weight="400" fill="#555" >Dashed line = the response never reached the consumer.</text>
+</g></svg>

@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="506" viewBox="0 0 760 506" role="img" aria-labelledby="title desc">
+<title id="title">Dubbo MCP registration and invocation</title><desc id="desc">Service export registers a tool. MCP calls use the generic caller. Unexport removes the tool.</desc>
+<rect width="760" height="506" fill="white"/>
+<g font-family="Arial, Liberation Sans, sans-serif" fill="#171717">
+<text x="28" y="39" text-anchor="start" font-size="26" font-weight="700" fill="#171717" >Inside the Dubbo MCP plugin</text>
+<text x="28" y="70" text-anchor="start" font-size="19" font-weight="400" fill="#555" >Two paths meet at the tool registry in the Java implementation.</text>
+<text x="28" y="120" text-anchor="start" font-size="17" font-weight="700" fill="#565656" >SERVICE LIFECYCLE</text>
+<text x="394" y="120" text-anchor="start" font-size="17" font-weight="700" fill="#565656" >TOOL CALL</text>
+<rect x="28" y="142" width="338" height="80" fill="#f0f0f0"/>
+<text x="197.0" y="174" text-anchor="middle" font-size="22" font-weight="700" fill="#171717" >Service export</text>
+<text x="197.0" y="202" text-anchor="middle" font-size="18" font-weight="400" fill="#444" >McpServiceExportListener</text>
+<rect x="394" y="142" width="338" height="80" fill="#f0f0f0"/>
+<text x="563.0" y="174" text-anchor="middle" font-size="22" font-weight="700" fill="#171717" >MCP request</text>
+<text x="563.0" y="202" text-anchor="middle" font-size="18" font-weight="400" fill="#444" >SSE or Streamable HTTP</text>
+<path d="M197 222V255" stroke="#222" stroke-width="2" fill="none"/>
+<path transform="translate(197,258) rotate(90)" d="M0 0l-12 -6v12z"/>
+<path d="M563 222V255" stroke="#222" stroke-width="2" fill="none"/>
+<path transform="translate(563,258) rotate(90)" d="M0 0l-12 -6v12z"/>
+<rect x="28" y="258" width="704" height="46" fill="#1b1b1b"/>
+<text x="380.0" y="288" text-anchor="middle" font-size="20" font-weight="700" fill="white" >DubboServiceToolRegistry</text>
+<path d="M197 304V339" stroke="#222" stroke-width="2" fill="none"/>
+<path transform="translate(197,342) rotate(90)" d="M0 0l-12 -6v12z"/>
+<path d="M563 304V339" stroke="#222" stroke-width="2" fill="none"/>
+<path transform="translate(563,342) rotate(90)" d="M0 0l-12 -6v12z"/>
+<rect x="28" y="342" width="338" height="80" fill="#f0f0f0"/>
+<text x="197.0" y="374" text-anchor="middle" font-size="22" font-weight="700" fill="#171717" >On unexport</text>
+<text x="197.0" y="402" text-anchor="middle" font-size="18" font-weight="400" fill="#444" >Remove registered tool names</text>
+<rect x="394" y="342" width="338" height="80" fill="#f0f0f0"/>
+<text x="563.0" y="374" text-anchor="middle" font-size="22" font-weight="700" fill="#171717" >On invocation</text>
+<text x="563.0" y="402" text-anchor="middle" font-size="18" font-weight="400" fill="#444" >Generic caller → RPC method</text>
+<text x="28" y="466" text-anchor="start" font-size="19" font-weight="400" fill="#171717" >A client may still have a cached tool list after the registry changes.</text>
+</g></svg>

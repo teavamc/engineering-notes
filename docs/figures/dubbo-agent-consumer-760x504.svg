@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="504" viewBox="0 0 760 504" role="img" aria-labelledby="title desc">
+<title id="title">Direct SDK use and the agent loop</title><desc id="desc">The Python agent binds a consumer method. Dubbo handles RPC while the agent interprets the result.</desc>
+<rect width="760" height="504" fill="white"/>
+<g font-family="Arial, Liberation Sans, sans-serif" fill="#171717">
+<text x="28" y="39" text-anchor="start" font-size="26" font-weight="700" fill="#171717" >A Python agent can be a Dubbo consumer</text>
+<text x="28" y="70" text-anchor="start" font-size="19" font-weight="400" fill="#555" >Direct route from the Python SDK guide, illustrated with inventory</text>
+<rect x="28" y="109" width="207" height="46" fill="#1b1b1b"/>
+<text x="131.5" y="139" text-anchor="middle" font-size="20" font-weight="700" fill="white" >Agent loop</text>
+<text x="265" y="127" text-anchor="start" font-size="21" font-weight="700" fill="#171717" >Choose low_stock</text>
+<text x="265" y="154" text-anchor="start" font-size="18" font-weight="400" fill="#555" >Tool definition from the signature</text>
+<path d="M131 155V196" stroke="#222" stroke-width="2" fill="none"/>
+<path transform="translate(131,199) rotate(90)" d="M0 0l-12 -6v12z"/>
+<rect x="28" y="201" width="207" height="46" fill="#ededed"/>
+<text x="131.5" y="231" text-anchor="middle" font-size="20" font-weight="700" fill="#222" >Python consumer</text>
+<text x="265" y="219" text-anchor="start" font-size="21" font-weight="700" fill="#171717" >Call the bound method</text>
+<text x="265" y="246" text-anchor="start" font-size="18" font-weight="400" fill="#555" >Use the method docstring</text>
+<path d="M131 247V288" stroke="#222" stroke-width="2" fill="none"/>
+<path transform="translate(131,291) rotate(90)" d="M0 0l-12 -6v12z"/>
+<rect x="28" y="293" width="207" height="46" fill="#ededed"/>
+<text x="131.5" y="323" text-anchor="middle" font-size="20" font-weight="700" fill="#222" >Dubbo RPC</text>
+<text x="265" y="311" text-anchor="start" font-size="21" font-weight="700" fill="#171717" >Resolve a provider</text>
+<text x="265" y="338" text-anchor="start" font-size="18" font-weight="400" fill="#555" >Apply routing and timeouts</text>
+<path d="M131 339V380" stroke="#222" stroke-width="2" fill="none"/>
+<path transform="translate(131,383) rotate(90)" d="M0 0l-12 -6v12z"/>
+<rect x="28" y="385" width="207" height="46" fill="#1b1b1b"/>
+<text x="131.5" y="415" text-anchor="middle" font-size="20" font-weight="700" fill="white" >Agent loop</text>
+<text x="265" y="403" text-anchor="start" font-size="21" font-weight="700" fill="#171717" >Interpret the result</text>
+<text x="265" y="430" text-anchor="start" font-size="18" font-weight="400" fill="#555" >Handle a reply or RpcError</text>
+<path d="M235 408H250V440H721V126H670" stroke="#222" stroke-width="2" fill="none"/>
+<path transform="translate(670,126) rotate(180)" d="M0 0l-12 -6v12z"/>
+<text x="28" y="477" text-anchor="start" font-size="18" font-weight="400" fill="#171717" >The agent framework decides whether another action needs confirmation.</text>
+</g></svg>

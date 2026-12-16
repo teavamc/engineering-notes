@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="446" viewBox="0 0 760 446" role="img" aria-labelledby="title desc">
+<title id="title">How a success can look like failure</title><desc id="desc">A successful RPC marked as an error can invite an unnecessary retry if the agent trusts the flag.</desc>
+<rect width="760" height="446" fill="white"/>
+<g font-family="Arial, Liberation Sans, sans-serif" fill="#171717">
+<text x="28" y="39" text-anchor="start" font-size="26" font-weight="700" fill="#171717" >A success flag is an input to the next decision</text>
+<text x="28" y="70" text-anchor="start" font-size="19" font-weight="400" fill="#555" >Observed mapping at 28953c4. The retry is a possible consequence.</text>
+<rect x="28" y="113" width="338" height="80" fill="#f0f0f0"/>
+<text x="197.0" y="145" text-anchor="middle" font-size="22" font-weight="700" fill="#171717" >RPC returns</text>
+<text x="197.0" y="173" text-anchor="middle" font-size="18" font-weight="400" fill="#444" >Result is available</text>
+<rect x="394" y="113" width="338" height="80" fill="#f0f0f0"/>
+<text x="563.0" y="145" text-anchor="middle" font-size="22" font-weight="700" fill="#171717" >RPC throws</text>
+<text x="563.0" y="173" text-anchor="middle" font-size="18" font-weight="400" fill="#444" >Exception is caught</text>
+<path d="M197 193V230" stroke="#222" stroke-width="2" fill="none"/>
+<path transform="translate(197,233) rotate(90)" d="M0 0l-12 -6v12z"/>
+<path d="M563 193V230" stroke="#222" stroke-width="2" fill="none"/>
+<path transform="translate(563,233) rotate(90)" d="M0 0l-12 -6v12z"/>
+<rect x="28" y="233" width="338" height="46" fill="#1b1b1b"/>
+<text x="197.0" y="263" text-anchor="middle" font-size="20" font-weight="700" fill="white" >isError = true</text>
+<rect x="394" y="233" width="338" height="46" fill="#1b1b1b"/>
+<text x="563.0" y="263" text-anchor="middle" font-size="20" font-weight="700" fill="white" >isError = false</text>
+<path d="M197 279V318" stroke="#222" stroke-width="2" fill="none"/>
+<path transform="translate(197,321) rotate(90)" d="M0 0l-12 -6v12z"/>
+<path d="M563 279V318" stroke="#222" stroke-width="2" fill="none"/>
+<path transform="translate(563,321) rotate(90)" d="M0 0l-12 -6v12z"/>
+<rect x="28" y="321" width="338" height="80" fill="#f0f0f0"/>
+<text x="197.0" y="353" text-anchor="middle" font-size="22" font-weight="700" fill="#171717" >Possible retry</text>
+<text x="197.0" y="381" text-anchor="middle" font-size="18" font-weight="400" fill="#444" >Repeat completed work</text>
+<rect x="394" y="321" width="338" height="80" fill="#f0f0f0"/>
+<text x="563.0" y="353" text-anchor="middle" font-size="22" font-weight="700" fill="#171717" >Possible continuation</text>
+<text x="563.0" y="381" text-anchor="middle" font-size="18" font-weight="400" fill="#444" >Proceed after a failure</text>
+</g></svg>

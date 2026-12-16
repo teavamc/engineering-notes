@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="498" viewBox="0 0 760 498" role="img" aria-labelledby="title desc">
+<title id="title">Execution routes for a tool</title><desc id="desc">Proposed design. Attach a route to an approved definition and preserve the outcome through the return path.</desc>
+<rect width="760" height="498" fill="white"/>
+<g font-family="Arial, Liberation Sans, sans-serif" fill="#171717">
+<text x="28" y="39" text-anchor="start" font-size="26" font-weight="700" fill="#171717" >When would I add another executor?</text>
+<text x="28" y="70" text-anchor="start" font-size="19" font-weight="400" fill="#555" >Design sketch for a runtime with several kinds of bindings</text>
+<rect x="126" y="104" width="508" height="46" fill="#ededed"/>
+<text x="380.0" y="134" text-anchor="middle" font-size="20" font-weight="700" fill="#222" >Selected definition and approved binding</text>
+<path d="M380 150V181" stroke="#222" stroke-width="2" fill="none"/>
+<path transform="translate(380,184) rotate(90)" d="M0 0l-12 -6v12z"/>
+<rect x="126" y="184" width="508" height="46" fill="#1b1b1b"/>
+<text x="380.0" y="214" text-anchor="middle" font-size="20" font-weight="700" fill="white" >Dispatch with identity, deadline and trace</text>
+<path d="M380 230V252H110" stroke="#222" stroke-width="2" fill="none"/>
+<path d="M110 252V273" stroke="#222" stroke-width="2" fill="none"/>
+<path transform="translate(110,276) rotate(90)" d="M0 0l-12 -6v12z"/>
+<rect x="28" y="276" width="164" height="80" fill="#f0f0f0"/>
+<text x="110.0" y="308" text-anchor="middle" font-size="22" font-weight="700" fill="#171717" >Local</text>
+<text x="110.0" y="336" text-anchor="middle" font-size="18" font-weight="400" fill="#444" >Bean or proxy</text>
+<path d="M110 356V380H380" stroke="#222" stroke-width="2" fill="none"/>
+<path d="M380 230V252H290" stroke="#222" stroke-width="2" fill="none"/>
+<path d="M290 252V273" stroke="#222" stroke-width="2" fill="none"/>
+<path transform="translate(290,276) rotate(90)" d="M0 0l-12 -6v12z"/>
+<rect x="208" y="276" width="164" height="80" fill="#f0f0f0"/>
+<text x="290.0" y="308" text-anchor="middle" font-size="22" font-weight="700" fill="#171717" >Dubbo</text>
+<text x="290.0" y="336" text-anchor="middle" font-size="18" font-weight="400" fill="#444" >Generic call</text>
+<path d="M290 356V380H380" stroke="#222" stroke-width="2" fill="none"/>
+<path d="M380 230V252H470" stroke="#222" stroke-width="2" fill="none"/>
+<path d="M470 252V273" stroke="#222" stroke-width="2" fill="none"/>
+<path transform="translate(470,276) rotate(90)" d="M0 0l-12 -6v12z"/>
+<rect x="388" y="276" width="164" height="80" fill="#f0f0f0"/>
+<text x="470.0" y="308" text-anchor="middle" font-size="22" font-weight="700" fill="#171717" >MCP</text>
+<text x="470.0" y="336" text-anchor="middle" font-size="18" font-weight="400" fill="#444" >MCP client</text>
+<path d="M470 356V380H380" stroke="#222" stroke-width="2" fill="none"/>
+<path d="M380 230V252H650" stroke="#222" stroke-width="2" fill="none"/>
+<path d="M650 252V273" stroke="#222" stroke-width="2" fill="none"/>
+<path transform="translate(650,276) rotate(90)" d="M0 0l-12 -6v12z"/>
+<rect x="568" y="276" width="164" height="80" fill="#f0f0f0"/>
+<text x="650.0" y="308" text-anchor="middle" font-size="22" font-weight="700" fill="#171717" >HTTP</text>
+<text x="650.0" y="336" text-anchor="middle" font-size="18" font-weight="400" fill="#444" >HTTP API</text>
+<path d="M650 356V380H380" stroke="#222" stroke-width="2" fill="none"/>
+<path d="M380 380V402" stroke="#222" stroke-width="2" fill="none"/>
+<path transform="translate(380,405) rotate(90)" d="M0 0l-12 -6v12z"/>
+<rect x="126" y="405" width="508" height="46" fill="#ededed"/>
+<text x="380.0" y="435" text-anchor="middle" font-size="20" font-weight="700" fill="#222" >Outcome and evidence for the next step</text>
+</g></svg>

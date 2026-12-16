@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="540" viewBox="0 0 760 540" role="img" aria-labelledby="title desc">
+<title id="title">From methods to a capability</title><desc id="desc">A proposed sequence for selecting existing methods and validating the business outcome.</desc>
+<rect width="760" height="540" fill="white"/>
+<g font-family="Arial, Liberation Sans, sans-serif" fill="#171717">
+<text x="28" y="39" text-anchor="start" font-size="26" font-weight="700" fill="#171717" >Which methods should become tools?</text>
+<text x="28" y="70" text-anchor="start" font-size="19" font-weight="400" fill="#555" >My review sequence before binding a business operation</text>
+<rect x="28" y="108" width="195" height="46" fill="#ededed"/>
+<text x="125.5" y="138" text-anchor="middle" font-size="20" font-weight="700" fill="#222" >Select</text>
+<text x="249" y="138" text-anchor="start" font-size="21" font-weight="600" fill="#171717" >Which task needs this method?</text>
+<path d="M125 154V188" stroke="#222" stroke-width="2" fill="none"/>
+<path transform="translate(125,191) rotate(90)" d="M0 0l-12 -6v12z"/>
+<rect x="28" y="192" width="195" height="46" fill="#ededed"/>
+<text x="125.5" y="222" text-anchor="middle" font-size="20" font-weight="700" fill="#222" >Describe</text>
+<text x="249" y="222" text-anchor="start" font-size="21" font-weight="600" fill="#171717" >What do the arguments mean?</text>
+<path d="M125 238V272" stroke="#222" stroke-width="2" fill="none"/>
+<path transform="translate(125,275) rotate(90)" d="M0 0l-12 -6v12z"/>
+<rect x="28" y="276" width="195" height="46" fill="#ededed"/>
+<text x="125.5" y="306" text-anchor="middle" font-size="20" font-weight="700" fill="#222" >Constrain</text>
+<text x="249" y="306" text-anchor="start" font-size="21" font-weight="600" fill="#171717" >Who can act, and when?</text>
+<path d="M125 322V356" stroke="#222" stroke-width="2" fill="none"/>
+<path transform="translate(125,359) rotate(90)" d="M0 0l-12 -6v12z"/>
+<rect x="28" y="360" width="195" height="46" fill="#ededed"/>
+<text x="125.5" y="390" text-anchor="middle" font-size="20" font-weight="700" fill="#222" >Execute</text>
+<text x="249" y="390" text-anchor="start" font-size="21" font-weight="600" fill="#171717" >Which binding will run the call?</text>
+<path d="M125 406V440" stroke="#222" stroke-width="2" fill="none"/>
+<path transform="translate(125,443) rotate(90)" d="M0 0l-12 -6v12z"/>
+<rect x="28" y="444" width="195" height="46" fill="#1b1b1b"/>
+<text x="125.5" y="474" text-anchor="middle" font-size="20" font-weight="700" fill="white" >Verify</text>
+<text x="249" y="474" text-anchor="start" font-size="21" font-weight="600" fill="#171717" >What would prove completion?</text>
+<text x="28" y="519" text-anchor="start" font-size="19" font-weight="400" fill="#555" >A method signature answers only part of these questions.</text>
+</g></svg>

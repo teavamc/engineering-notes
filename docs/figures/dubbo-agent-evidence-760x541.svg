@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="541" viewBox="0 0 760 541" role="img" aria-labelledby="title desc">
+<title id="title">Evidence in a business loop</title><desc id="desc">Proposed architecture. The goal drives an agent to call tools. Business evidence informs evaluation and skill selection.</desc>
+<rect width="760" height="541" fill="white"/>
+<g font-family="Arial, Liberation Sans, sans-serif" fill="#171717">
+<text x="28" y="39" text-anchor="start" font-size="26" font-weight="700" fill="#171717" >What should the agent learn from a tool call?</text>
+<text x="28" y="70" text-anchor="start" font-size="19" font-weight="400" fill="#555" >Proposed architecture connecting orchestration, RPC and evaluation</text>
+<rect x="76" y="103" width="305" height="46" fill="#ededed"/>
+<text x="228.5" y="133" text-anchor="middle" font-size="20" font-weight="700" fill="#222" >Goal and planning</text>
+<text x="405" y="133" text-anchor="start" font-size="18" font-weight="500" fill="#171717" >Hermes or DeerFlow</text>
+<path d="M228 149V168" stroke="#222" stroke-width="2" fill="none"/>
+<path transform="translate(228,171) rotate(90)" d="M0 0l-12 -6v12z"/>
+<rect x="76" y="172" width="305" height="46" fill="#ededed"/>
+<text x="228.5" y="202" text-anchor="middle" font-size="20" font-weight="700" fill="#222" >Tool execution</text>
+<text x="405" y="202" text-anchor="start" font-size="18" font-weight="500" fill="#171717" >Local binding, MCP or RPC</text>
+<path d="M228 218V237" stroke="#222" stroke-width="2" fill="none"/>
+<path transform="translate(228,240) rotate(90)" d="M0 0l-12 -6v12z"/>
+<rect x="76" y="241" width="305" height="46" fill="#ededed"/>
+<text x="228.5" y="271" text-anchor="middle" font-size="20" font-weight="700" fill="#222" >Business operation</text>
+<text x="405" y="271" text-anchor="start" font-size="18" font-weight="500" fill="#171717" >Dubbo provider</text>
+<path d="M228 287V306" stroke="#222" stroke-width="2" fill="none"/>
+<path transform="translate(228,309) rotate(90)" d="M0 0l-12 -6v12z"/>
+<rect x="76" y="310" width="305" height="46" fill="#1b1b1b"/>
+<text x="228.5" y="340" text-anchor="middle" font-size="20" font-weight="700" fill="white" >Outcome evidence</text>
+<text x="405" y="340" text-anchor="start" font-size="18" font-weight="500" fill="#171717" >Receipt or state lookup</text>
+<path d="M228 356V375" stroke="#222" stroke-width="2" fill="none"/>
+<path transform="translate(228,378) rotate(90)" d="M0 0l-12 -6v12z"/>
+<rect x="76" y="379" width="305" height="46" fill="#1b1b1b"/>
+<text x="228.5" y="409" text-anchor="middle" font-size="20" font-weight="700" fill="white" >Evaluation</text>
+<text x="405" y="409" text-anchor="start" font-size="18" font-weight="500" fill="#171717" >Compare with the intended result</text>
+<path d="M228 425V444" stroke="#222" stroke-width="2" fill="none"/>
+<path transform="translate(228,447) rotate(90)" d="M0 0l-12 -6v12z"/>
+<rect x="76" y="448" width="305" height="46" fill="#ededed"/>
+<text x="228.5" y="478" text-anchor="middle" font-size="20" font-weight="700" fill="#222" >Reflection and selection</text>
+<text x="405" y="478" text-anchor="start" font-size="18" font-weight="500" fill="#171717" >Keep, revise or reject the lesson</text>
+<path d="M76 471H33V126H73" stroke="#222" stroke-width="2" fill="none"/>
+<path transform="translate(76,126) rotate(0)" d="M0 0l-12 -6v12z"/>
+</g></svg>
