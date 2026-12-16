@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="452" viewBox="0 0 760 452" role="img" aria-labelledby="title desc">
+<title id="title">What a new registration sees during final release</title><desc id="desc">Both schedules pause the old delegate inside unexport. If eviction comes last, the factory can return the retiring exporter. Evicting first allows a new export to start before cleanup resumes.</desc>
+<rect width="760" height="452" fill="white"/>
+<g font-family="Arial, Liberation Sans, sans-serif" fill="#171717">
+<text x="26" y="37" text-anchor="start" font-size="24" font-weight="700" fill="#171717" >One pause inside the old delegate</text>
+<text x="26" y="65" text-anchor="start" font-size="17" font-weight="400" fill="#555" >Registration B arrives while the last release is blocked.</text>
+<text x="196" y="109" text-anchor="middle" font-size="21" font-weight="700" fill="#171717" >Evict after cleanup</text>
+<text x="196" y="135" text-anchor="middle" font-size="17" font-weight="400" fill="#555" font-family="monospace">bf3ab0ac</text>
+<rect x="22" y="245" width="348" height="55" fill="#ececec"/>
+<path d="M46 164V352" stroke="#888" stroke-width="2" fill="none"/>
+<path d="M40 346h12l-6 9z"/>
+<circle cx="46" cy="171" r="6" fill="white" stroke="#161616" stroke-width="3"/>
+<text x="68" y="177" text-anchor="start" font-size="18" font-weight="400" fill="#171717" >Count reaches zero</text>
+<circle cx="46" cy="222" r="6" fill="white" stroke="#161616" stroke-width="3"/>
+<text x="68" y="228" text-anchor="start" font-size="18" font-weight="400" fill="#171717" >Enter delegate cleanup</text>
+<circle cx="46" cy="273" r="6" fill="#161616" stroke="#161616" stroke-width="3"/>
+<text x="68" y="279" text-anchor="start" font-size="18" font-weight="700" fill="#171717" >B finds the old exporter</text>
+<circle cx="46" cy="324" r="6" fill="white" stroke="#161616" stroke-width="3"/>
+<text x="68" y="330" text-anchor="start" font-size="18" font-weight="400" fill="#171717" >Finish cleanup and evict</text>
+<rect x="22" y="370" width="348" height="57" fill="#222"/>
+<text x="196" y="406" text-anchor="middle" font-size="22" font-weight="700" fill="white" >1 protocol export</text>
+<text x="564" y="109" text-anchor="middle" font-size="21" font-weight="700" fill="#171717" >Evict before cleanup</text>
+<text x="564" y="135" text-anchor="middle" font-size="17" font-weight="400" fill="#555" font-family="monospace">88fcdab7</text>
+<rect x="390" y="245" width="348" height="55" fill="#ececec"/>
+<path d="M414 164V352" stroke="#888" stroke-width="2" fill="none"/>
+<path d="M408 346h12l-6 9z"/>
+<circle cx="414" cy="171" r="6" fill="white" stroke="#161616" stroke-width="3"/>
+<text x="436" y="177" text-anchor="start" font-size="18" font-weight="400" fill="#171717" >Count reaches zero</text>
+<circle cx="414" cy="222" r="6" fill="white" stroke="#161616" stroke-width="3"/>
+<text x="436" y="228" text-anchor="start" font-size="18" font-weight="400" fill="#171717" >Evict, then enter cleanup</text>
+<circle cx="414" cy="273" r="6" fill="#161616" stroke="#161616" stroke-width="3"/>
+<text x="436" y="279" text-anchor="start" font-size="18" font-weight="700" fill="#171717" >B creates a new exporter</text>
+<circle cx="414" cy="324" r="6" fill="white" stroke="#161616" stroke-width="3"/>
+<text x="436" y="330" text-anchor="start" font-size="18" font-weight="400" fill="#171717" >Finish old cleanup</text>
+<rect x="390" y="370" width="348" height="57" fill="#222"/>
+<text x="564" y="406" text-anchor="middle" font-size="22" font-weight="700" fill="white" >2 protocol exports</text>
+</g></svg>
