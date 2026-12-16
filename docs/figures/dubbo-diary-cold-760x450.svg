@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="450" viewBox="0 0 760 450" role="img" aria-labelledby="title desc">
+<title id="title">Ten cold starts and two late recoveries</title><desc id="desc">EarthChen reported ten failures on base and ten passes with the patch. In my separate local run two processes became ready after the five-second deadline.</desc>
+<rect width="760" height="450" fill="white"/>
+<g font-family="Arial, Liberation Sans, sans-serif" fill="#171717">
+<text x="26" y="37" text-anchor="start" font-size="24" font-weight="700" fill="#171717" >How long would I have waited?</text>
+<text x="26" y="65" text-anchor="start" font-size="17" font-weight="400" fill="#555" >My diagnostic run  /  Two cold JVMs sharing one logical CPU</text>
+<path d="M133 115V238" stroke="#ccc" stroke-width="2" fill="none"/>
+<text x="133" y="102" text-anchor="middle" font-size="19" font-weight="700" fill="#171717" >0</text>
+<path d="M323 115V238" stroke="#777" stroke-width="2" fill="none"/>
+<text x="323" y="102" text-anchor="middle" font-size="19" font-weight="700" fill="#171717" >5 s</text>
+<path d="M513 115V238" stroke="#ccc" stroke-width="2" fill="none"/>
+<text x="513" y="102" text-anchor="middle" font-size="19" font-weight="700" fill="#171717" >10 s</text>
+<path d="M703 115V238" stroke="#ccc" stroke-width="2" fill="none"/>
+<text x="703" y="102" text-anchor="middle" font-size="19" font-weight="700" fill="#171717" >15 s</text>
+<text x="26" y="150" text-anchor="start" font-size="20" font-weight="700" fill="#171717" >JVM A</text>
+<rect x="133" y="134" width="190" height="20" fill="#bcbcbc"/>
+<rect x="323" y="134" width="212.23000000000002" height="20" fill="#222"/>
+<text x="547.23" y="151" text-anchor="start" font-size="20" font-weight="700" fill="#171717" >10.585 s</text>
+<text x="26" y="213" text-anchor="start" font-size="20" font-weight="700" fill="#171717" >JVM B</text>
+<rect x="133" y="197" width="190" height="20" fill="#bcbcbc"/>
+<rect x="323" y="197" width="162.41199999999998" height="20" fill="#222"/>
+<text x="497.412" y="214" text-anchor="start" font-size="20" font-weight="700" fill="#171717" >9.274 s</text>
+<text x="323" y="262" text-anchor="middle" font-size="19" font-weight="700" fill="#171717" >Original timeout</text>
+<text x="704" y="262" text-anchor="end" font-size="19" font-weight="700" fill="#171717" >New limit</text>
+<path d="M25 285H735" stroke="#ccc" stroke-width="2" fill="none"/>
+<text x="26" y="320" text-anchor="start" font-size="20" font-weight="700" fill="#171717" >EarthChen’s separate cold-start experiment</text>
+<text x="26" y="370" text-anchor="start" font-size="20" font-weight="700" fill="#171717" >Base</text>
+<path d="M156 355l18 18m-18 0l18 -18" stroke="#222" stroke-width="4" fill="none"/>
+<path d="M199 355l18 18m-18 0l18 -18" stroke="#222" stroke-width="4" fill="none"/>
+<path d="M242 355l18 18m-18 0l18 -18" stroke="#222" stroke-width="4" fill="none"/>
+<path d="M285 355l18 18m-18 0l18 -18" stroke="#222" stroke-width="4" fill="none"/>
+<path d="M328 355l18 18m-18 0l18 -18" stroke="#222" stroke-width="4" fill="none"/>
+<path d="M371 355l18 18m-18 0l18 -18" stroke="#222" stroke-width="4" fill="none"/>
+<path d="M414 355l18 18m-18 0l18 -18" stroke="#222" stroke-width="4" fill="none"/>
+<path d="M457 355l18 18m-18 0l18 -18" stroke="#222" stroke-width="4" fill="none"/>
+<path d="M500 355l18 18m-18 0l18 -18" stroke="#222" stroke-width="4" fill="none"/>
+<path d="M543 355l18 18m-18 0l18 -18" stroke="#222" stroke-width="4" fill="none"/>
+<text x="727" y="370" text-anchor="end" font-size="21" font-weight="700" fill="#171717" >10 failed</text>
+<text x="26" y="422" text-anchor="start" font-size="20" font-weight="700" fill="#171717" >Patched</text>
+<path d="M154 416l8 8 15 -18" stroke="#222" stroke-width="4" fill="none"/>
+<path d="M197 416l8 8 15 -18" stroke="#222" stroke-width="4" fill="none"/>
+<path d="M240 416l8 8 15 -18" stroke="#222" stroke-width="4" fill="none"/>
+<path d="M283 416l8 8 15 -18" stroke="#222" stroke-width="4" fill="none"/>
+<path d="M326 416l8 8 15 -18" stroke="#222" stroke-width="4" fill="none"/>
+<path d="M369 416l8 8 15 -18" stroke="#222" stroke-width="4" fill="none"/>
+<path d="M412 416l8 8 15 -18" stroke="#222" stroke-width="4" fill="none"/>
+<path d="M455 416l8 8 15 -18" stroke="#222" stroke-width="4" fill="none"/>
+<path d="M498 416l8 8 15 -18" stroke="#222" stroke-width="4" fill="none"/>
+<path d="M541 416l8 8 15 -18" stroke="#222" stroke-width="4" fill="none"/>
+<text x="727" y="422" text-anchor="end" font-size="21" font-weight="700" fill="#171717" >10 passed</text>
+</g></svg>
