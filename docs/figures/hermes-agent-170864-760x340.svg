@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="340" viewBox="0 0 760 340" role="img" aria-labelledby="title desc">
+<title id="title">An identical save reset the Curator activity clock</title>
+<desc id="desc">An unchanged write should preserve generation 1. A subsequent edit must still count as a patch.</desc>
+<rect width="760" height="340" fill="white"/>
+<g font-family="Arial, sans-serif" fill="#191919">
+<text x="142" y="42" font-size="15" font-weight="700" fill="#575757" text-anchor="middle">BEFORE SAVE</text>
+<rect x="37" y="83" width="210" height="88" rx="6" fill="#f4f4f4" stroke="#bbb"/>
+<path d="M247 127h27m-6 -5l6 5 -6 5" fill="none" stroke="#222" stroke-width="1.6"/>
+<text x="142" y="119" font-size="19" font-weight="700" fill="#191919" text-anchor="middle">Generation 1</text>
+<text x="142" y="146" font-size="17" font-weight="400" fill="#454545" text-anchor="middle">365 days inactive</text>
+<rect x="37" y="213" width="210" height="88" rx="6" fill="#fff" stroke="#282828"/>
+<path d="M247 257h27m-6 -5l6 5 -6 5" fill="none" stroke="#222" stroke-width="1.6"/>
+<text x="142" y="249" font-size="19" font-weight="700" fill="#191919" text-anchor="middle">Generation 1</text>
+<text x="142" y="276" font-size="17" font-weight="400" fill="#454545" text-anchor="middle">365 days inactive</text>
+<text x="381" y="42" font-size="15" font-weight="700" fill="#575757" text-anchor="middle">SAME BYTES WRITTEN</text>
+<rect x="276" y="83" width="210" height="88" rx="6" fill="#f4f4f4" stroke="#bbb"/>
+<path d="M486 127h27m-6 -5l6 5 -6 5" fill="none" stroke="#222" stroke-width="1.6"/>
+<text x="381" y="119" font-size="19" font-weight="700" fill="#191919" text-anchor="middle">Record a patch</text>
+<text x="381" y="146" font-size="17" font-weight="400" fill="#454545" text-anchor="middle">Generation 2</text>
+<rect x="276" y="213" width="210" height="88" rx="6" fill="#fff" stroke="#282828"/>
+<path d="M486 257h27m-6 -5l6 5 -6 5" fill="none" stroke="#222" stroke-width="1.6"/>
+<text x="381" y="249" font-size="17" font-weight="700" fill="#191919" text-anchor="middle">Skip patch accounting</text>
+<text x="381" y="276" font-size="17" font-weight="400" fill="#454545" text-anchor="middle">Generation 1</text>
+<text x="620" y="42" font-size="15" font-weight="700" fill="#575757" text-anchor="middle">WHAT CURATOR SEES</text>
+<rect x="515" y="83" width="210" height="88" rx="6" fill="#f4f4f4" stroke="#bbb"/>
+<text x="620" y="119" font-size="19" font-weight="700" fill="#191919" text-anchor="middle">Recent activity</text>
+<text x="620" y="146" font-size="17" font-weight="400" fill="#454545" text-anchor="middle">Skill reactivated</text>
+<rect x="515" y="213" width="210" height="88" rx="6" fill="#fff" stroke="#282828"/>
+<text x="620" y="249" font-size="19" font-weight="700" fill="#191919" text-anchor="middle">Original activity</text>
+<text x="620" y="276" font-size="17" font-weight="400" fill="#454545" text-anchor="middle">Still eligible for archive</text>
+<text x="76" y="74" font-size="15" font-weight="700" fill="#191919" text-anchor="middle">BEFORE</text>
+<text x="76" y="204" font-size="15" font-weight="700" fill="#191919" text-anchor="middle">AFTER</text>
+</g></svg>

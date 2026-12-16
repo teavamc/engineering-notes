@@ -8,6 +8,9 @@ from collections import defaultdict
 repo = "https://github.com/teavamc/engineering-notes"
 wiki_url = repo + "/wiki"
 project_descriptions = {
+    "hermes-agent": "An agent runtime with persistent sessions, scheduled work and reusable skills.",
+    "hermes-agent-self-evolution": "An evaluation and optimization toolkit for improving Hermes skills across runs.",
+    "deer-flow": "A multi-agent harness with goal tracking, background workers and persistent batches.",
     "spring-ai": "A Java framework for building applications with AI models and tools.",
     "dubbo": "An RPC framework for building and running Java microservices.",
     "opensandbox": "A runtime for running AI agent code in isolated environments.",
@@ -91,11 +94,28 @@ for slug, entries in sorted(groups.items()):
                 raise ValueError(f"{slug}/{num} needs {heading}")
         if wiki:
             raw = raw.replace("../../docs/figures/", f"{repo.replace('github.com', 'raw.githubusercontent.com')}/main/docs/figures/")
-            raw = raw.replace("# " + title, "# " + title + f"\n\nBy [teavamc]({repo})", 1)
+            heading, meta, article = raw.split("\n\n", 2)
+            raw = f"{heading}\n\n[PR #{num}]({url}) · {name} · {day} · By [teavamc]({repo})\n\n{article}"
             nav = f"[All reports]({wiki_url}) · [{name}]({wiki_url}/{slug})"
             save(wiki / (wiki_name + ".md"), nav + "\n\n" + raw)
     if wiki:
         save(wiki / (slug + ".md"), project_md)
 if wiki:
-    save(wiki / "Home.md", home)
+    # Retain Wiki-only sections such as Deep Agents, in project order.
+    index = wiki / "Home.md"
+    if index.exists():
+        previous = index.read_text().replace("teavamc/bugfix-reports", "teavamc/engineering-notes")
+        chunks = re.split(r"(?=^## )", home, flags=re.M)
+        sections = chunks[1:]
+        for section in re.split(r"(?=^## )", previous, flags=re.M)[1:]:
+            link = re.search(r"/wiki/([a-z0-9-]+)\)", section.splitlines()[0])
+            if link and link[1] not in groups:
+                sections.append(section)
+        home = chunks[0].rstrip() + "\n\n" + "\n\n".join(sorted((s.strip() for s in sections), key=lambda s: s.split("](")[0].lower()))
+    save(index, home)
+    from check_coverage import check, upstream
+    try:
+        check(wiki, upstream())
+    except (OSError, ValueError, KeyError) as exc:
+        print(f"Could not verify PR coverage ({exc})")
 save(Path("README.md"), md + "\n## Publishing\n\nI keep one [Markdown report](reports/) per pull request. See [the publishing guide](PUBLISHING.md) for the template and Wiki publishing steps.")

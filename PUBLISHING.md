@@ -51,3 +51,7 @@ Publish the site whenever an article or a referenced diagram changes, including 
 From the site checkout run `python _build/render.py ../engineering-notes.wiki ../engineering-notes` with the actual paths to those checkouts. The renderer reads the source SVGs, creates the local copies for both sections and checks every illustrated page with external requests blocked. It also simulates an unavailable local image and a failure of both sources. Correct any build failure before publishing.
 
 Review and publish the generated pages, figures, social images, sitemap and RSS feed together. After deployment run `python _build/check_figures.py https://teavamc.github.io` from the site checkout. Share the permanent article URL from the [sitemap](https://teavamc.github.io/sitemap.xml).
+
+## Contribution coverage
+
+Keep the upstream PR link in the first metadata line. The generator places it directly below the Wiki title. A Wiki build also compares indexed reports with public upstream PRs by teavamc. Use `python check_coverage.py ../engineering-notes.wiki` for a standalone check that exits nonzero on missing coverage or unavailable data. A replacement PR keeps its original published page ID in build.py and maps the old submission to the new one in check_coverage.py. Wiki-only local investigations stay in the index and do not count as upstream PRs.

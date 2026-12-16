@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="340" viewBox="0 0 760 340" role="img" aria-labelledby="title desc">
+<title id="title">Where a Dubbo MCP array lost its element type</title>
+<desc id="desc">The outer array survives both resolutions. Preserving the generic component gives the inner resolver its integer argument.</desc>
+<rect width="760" height="340" fill="white"/>
+<g font-family="Arial, sans-serif" fill="#191919">
+<text x="142" y="42" font-size="15" font-weight="700" fill="#575757" text-anchor="middle">METHOD PARAMETER</text>
+<rect x="37" y="83" width="210" height="88" rx="6" fill="#f4f4f4" stroke="#bbb"/>
+<path d="M247 127h27m-6 -5l6 5 -6 5" fill="none" stroke="#222" stroke-width="1.6"/>
+<text x="142" y="119" font-size="19" font-weight="700" fill="#191919" text-anchor="middle">List&lt;Integer&gt;[]</text>
+<text x="142" y="146" font-size="17" font-weight="400" fill="#454545" text-anchor="middle">Reflected parameter</text>
+<rect x="37" y="213" width="210" height="88" rx="6" fill="#fff" stroke="#282828"/>
+<path d="M247 257h27m-6 -5l6 5 -6 5" fill="none" stroke="#222" stroke-width="1.6"/>
+<text x="142" y="249" font-size="19" font-weight="700" fill="#191919" text-anchor="middle">List&lt;Integer&gt;[]</text>
+<text x="142" y="276" font-size="17" font-weight="400" fill="#454545" text-anchor="middle">Reflected parameter</text>
+<text x="381" y="42" font-size="15" font-weight="700" fill="#575757" text-anchor="middle">ARRAY COMPONENT</text>
+<rect x="276" y="83" width="210" height="88" rx="6" fill="#f4f4f4" stroke="#bbb"/>
+<path d="M486 127h27m-6 -5l6 5 -6 5" fill="none" stroke="#222" stroke-width="1.6"/>
+<text x="381" y="119" font-size="19" font-weight="700" fill="#191919" text-anchor="middle">List.class</text>
+<text x="381" y="146" font-size="17" font-weight="400" fill="#454545" text-anchor="middle">Passed twice</text>
+<rect x="276" y="213" width="210" height="88" rx="6" fill="#fff" stroke="#282828"/>
+<path d="M486 257h27m-6 -5l6 5 -6 5" fill="none" stroke="#222" stroke-width="1.6"/>
+<text x="381" y="249" font-size="19" font-weight="700" fill="#191919" text-anchor="middle">List&lt;Integer&gt;</text>
+<text x="381" y="276" font-size="17" font-weight="400" fill="#454545" text-anchor="middle">Generic argument kept</text>
+<text x="620" y="42" font-size="15" font-weight="700" fill="#575757" text-anchor="middle">NESTED ITEM SCHEMA</text>
+<rect x="515" y="83" width="210" height="88" rx="6" fill="#f4f4f4" stroke="#bbb"/>
+<text x="620" y="119" font-size="19" font-weight="700" fill="#191919" text-anchor="middle">String</text>
+<text x="620" y="146" font-size="17" font-weight="400" fill="#454545" text-anchor="middle">Fallback type</text>
+<rect x="515" y="213" width="210" height="88" rx="6" fill="#fff" stroke="#282828"/>
+<text x="620" y="249" font-size="19" font-weight="700" fill="#191919" text-anchor="middle">Integer</text>
+<text x="620" y="276" font-size="17" font-weight="400" fill="#454545" text-anchor="middle">Declared type</text>
+<text x="76" y="74" font-size="15" font-weight="700" fill="#191919" text-anchor="middle">BEFORE</text>
+<text x="76" y="204" font-size="15" font-weight="700" fill="#191919" text-anchor="middle">AFTER</text>
+</g></svg>
