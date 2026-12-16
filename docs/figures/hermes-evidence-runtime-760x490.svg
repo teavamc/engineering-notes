@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="490" viewBox="0 0 760 490" role="img" aria-labelledby="title desc">
+<title id="title">How an edit returns to work</title><desc id="desc">A task leads to review, a possible edit and a later load. The load does not tell us whether the outcome improved.</desc>
+<rect width="760" height="490" fill="white"/>
+<g font-family="Arial, Liberation Sans, sans-serif" fill="#171717">
+<text x="28" y="39" text-anchor="start" font-size="26" font-weight="700" fill="#171717" >When a lesson comes back to work</text>
+<text x="28" y="70" text-anchor="start" font-size="19" font-weight="400" fill="#555" >Hermes Agent  /  One possible path through a running session</text>
+<rect x="28" y="110" width="208" height="80" rx="14" fill="#f1f1f1" />
+<text x="132.0" y="142" text-anchor="middle" font-size="22" font-weight="700" fill="#161616" >Run a task</text>
+<text x="132.0" y="170" text-anchor="middle" font-size="19" font-weight="400" fill="#444" >Record the turn</text>
+<rect x="276" y="110" width="208" height="80" rx="14" fill="#f1f1f1" />
+<text x="380.0" y="142" text-anchor="middle" font-size="22" font-weight="700" fill="#161616" >Review</text>
+<text x="380.0" y="170" text-anchor="middle" font-size="19" font-weight="400" fill="#444" >Look for a lesson</text>
+<rect x="524" y="110" width="208" height="80" rx="14" fill="#f1f1f1" />
+<text x="628.0" y="142" text-anchor="middle" font-size="22" font-weight="700" fill="#161616" >Revise</text>
+<text x="628.0" y="170" text-anchor="middle" font-size="19" font-weight="400" fill="#444" >Save the skill</text>
+<path d="M236 150H273" stroke="#222" stroke-width="2" fill="none"/>
+<path transform="translate(276,150) rotate(0)" d="M0 0l-12 -6v12z"/>
+<path d="M484 150H521" stroke="#222" stroke-width="2" fill="none"/>
+<path transform="translate(524,150) rotate(0)" d="M0 0l-12 -6v12z"/>
+<path d="M628 190V267" stroke="#222" stroke-width="2" fill="none"/>
+<path transform="translate(628,270) rotate(90)" d="M0 0l-12 -6v12z"/>
+<rect x="524" y="270" width="208" height="80" rx="14" fill="#f1f1f1" />
+<text x="628.0" y="302" text-anchor="middle" font-size="22" font-weight="700" fill="#161616" >Load again</text>
+<text x="628.0" y="330" text-anchor="middle" font-size="19" font-weight="400" fill="#444" >A later task</text>
+<rect x="28" y="270" width="208" height="80" rx="14" fill="#f1f1f1" />
+<text x="132.0" y="302" text-anchor="middle" font-size="22" font-weight="700" fill="#161616" >Use the skill</text>
+<text x="132.0" y="330" text-anchor="middle" font-size="19" font-weight="400" fill="#444" >Try the procedure</text>
+<path d="M524 310H239" stroke="#222" stroke-width="2" fill="none"/>
+<path transform="translate(236,310) rotate(180)" d="M0 0l-12 -6v12z"/>
+<text x="380" y="296" text-anchor="middle" font-size="20" font-weight="400" fill="#171717" >If selected</text>
+<path d="M132 270V193" stroke="#222" stroke-width="2" fill="none"/>
+<path transform="translate(132,190) rotate(-90)" d="M0 0l-12 -6v12z"/>
+<path d="M132 350V393" stroke="#222" stroke-width="2" fill="none"/>
+<path transform="translate(132,396) rotate(90)" d="M0 0l-12 -6v12z"/>
+<rect x="28" y="396" width="704" height="56" rx="14" fill="white" stroke="#444" stroke-width="2" stroke-dasharray="6 5"/>
+<text x="380.0" y="432" text-anchor="middle" font-size="22" font-weight="700" fill="#161616" >Did the task go better because of the edit?</text>
+<text x="380" y="476" text-anchor="middle" font-size="18" font-weight="400" fill="#555" >Dashed box = unanswered by the load event</text>
+</g></svg>

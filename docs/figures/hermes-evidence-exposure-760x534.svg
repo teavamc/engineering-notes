@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="534" viewBox="0 0 760 534" role="img" aria-labelledby="title desc">
+<title id="title">One edit, opposite exposure</title><desc id="desc">Only the reference changed. The first load always gets the reuse mark, even if it returns the original body. The second load never gets it in this pair.</desc>
+<rect width="760" height="534" fill="white"/>
+<g font-family="Arial, Liberation Sans, sans-serif" fill="#171717">
+<text x="28" y="39" text-anchor="start" font-size="26" font-weight="700" fill="#171717" >Which call saw revision 2?</text>
+<text x="28" y="70" text-anchor="start" font-size="19" font-weight="400" fill="#555" >Only references/demo.md changed. Each column starts fresh.</text>
+<rect x="30" y="100" width="332" height="56" rx="14" fill="#f1f1f1" />
+<text x="196.0" y="136" text-anchor="middle" font-size="22" font-weight="700" fill="#161616" >A   /   Reference first</text>
+<path d="M196 157V191" stroke="#222" stroke-width="2" fill="none"/>
+<path transform="translate(196,194) rotate(90)" d="M0 0l-12 -6v12z"/>
+<rect x="30" y="194" width="332" height="80" rx="14" fill="#202020" />
+<text x="196.0" y="226" text-anchor="middle" font-size="22" font-weight="700" fill="white" >Reference · revised</text>
+<text x="196.0" y="254" text-anchor="middle" font-size="19" font-weight="400" fill="#eee" >New text returned</text>
+<text x="196" y="304" text-anchor="middle" font-size="21" font-weight="700" fill="#171717" >reused_after_patch</text>
+<path d="M196 324V358" stroke="#222" stroke-width="2" fill="none"/>
+<path transform="translate(196,361) rotate(90)" d="M0 0l-12 -6v12z"/>
+<rect x="30" y="361" width="332" height="80" rx="14" fill="#f1f1f1" />
+<text x="196.0" y="393" text-anchor="middle" font-size="22" font-weight="700" fill="#161616" >SKILL.md · unchanged</text>
+<text x="196.0" y="421" text-anchor="middle" font-size="19" font-weight="400" fill="#444" >Old text returned</text>
+<text x="196" y="471" text-anchor="middle" font-size="21" font-weight="700" fill="#171717" >no_new_patch</text>
+<rect x="398" y="100" width="332" height="56" rx="14" fill="#f1f1f1" />
+<text x="564.0" y="136" text-anchor="middle" font-size="22" font-weight="700" fill="#161616" >B   /   Body first</text>
+<path d="M564 157V191" stroke="#222" stroke-width="2" fill="none"/>
+<path transform="translate(564,194) rotate(90)" d="M0 0l-12 -6v12z"/>
+<rect x="398" y="194" width="332" height="80" rx="14" fill="#f1f1f1" />
+<text x="564.0" y="226" text-anchor="middle" font-size="22" font-weight="700" fill="#161616" >SKILL.md · unchanged</text>
+<text x="564.0" y="254" text-anchor="middle" font-size="19" font-weight="400" fill="#444" >Old text returned</text>
+<text x="564" y="304" text-anchor="middle" font-size="21" font-weight="700" fill="#171717" >reused_after_patch</text>
+<path d="M564 324V358" stroke="#222" stroke-width="2" fill="none"/>
+<path transform="translate(564,361) rotate(90)" d="M0 0l-12 -6v12z"/>
+<rect x="398" y="361" width="332" height="80" rx="14" fill="#202020" />
+<text x="564.0" y="393" text-anchor="middle" font-size="22" font-weight="700" fill="white" >Reference · revised</text>
+<text x="564.0" y="421" text-anchor="middle" font-size="19" font-weight="400" fill="#eee" >New text returned</text>
+<text x="564" y="471" text-anchor="middle" font-size="21" font-weight="700" fill="#171717" >no_new_patch</text>
+<text x="380" y="505" text-anchor="middle" font-size="19" font-weight="400" fill="#555" >Dark box = the tool returned the edited text</text>
+</g></svg>
