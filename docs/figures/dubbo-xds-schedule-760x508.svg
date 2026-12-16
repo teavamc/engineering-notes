@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="508" viewBox="0 0 760 508" role="img" aria-labelledby="title desc">
+<title id="title">How an empty directory gets ahead of the error</title><desc id="desc">Read down. The test can observe the withdrawal before the worker result reaches the discovery state thread.</desc>
+<rect width="760" height="508" fill="white"/>
+<g font-family="Arial, Liberation Sans, sans-serif" fill="#171717">
+<text x="122" y="39" text-anchor="middle" font-size="23" font-weight="700" fill="#171717" >Test</text>
+<path d="M122 58 V475" stroke="#aaa" stroke-width="1.5" fill="none"/>
+<text x="380" y="39" text-anchor="middle" font-size="23" font-weight="700" fill="#171717" >Discovery state</text>
+<path d="M380 58 V475" stroke="#aaa" stroke-width="1.5" fill="none"/>
+<text x="638" y="39" text-anchor="middle" font-size="23" font-weight="700" fill="#171717" >Worker</text>
+<path d="M638 58 V475" stroke="#aaa" stroke-width="1.5" fill="none"/>
+<path d="M122 103 H380 m-10 -6 l10 6 l-10 6" stroke="#222" stroke-width="2" fill="none"/>
+<text x="251.0" y="92" text-anchor="middle" font-size="20" font-weight="400" fill="#171717" >CDS update</text>
+<rect x="269.0" y="123" width="222" height="44" fill="#eee"/>
+<text x="380" y="152" text-anchor="middle" font-size="20" font-weight="700" fill="#171717" >Publish withdrawal</text>
+<path d="M380 205 H638 m-10 -6 l10 6 l-10 6" stroke="#222" stroke-width="2" fill="none"/>
+<text x="509.0" y="194" text-anchor="middle" font-size="20" font-weight="400" fill="#171717" >Fetch metadata</text>
+<rect x="11.0" y="201" width="222" height="44" fill="#eee"/>
+<text x="122" y="230" text-anchor="middle" font-size="20" font-weight="700" fill="#171717" >Directory empty</text>
+<path d="M122 291 H380 m-10 -6 l10 6 l-10 6" stroke="#222" stroke-width="2" fill="none"/>
+<text x="251.0" y="280" text-anchor="middle" font-size="20" font-weight="400" fill="#171717" >Inspect target</text>
+<path d="M380 344 H122 m10 -6 l-10 6 l10 6" stroke="#222" stroke-width="2" fill="none"/>
+<text x="251.0" y="333" text-anchor="middle" font-size="20" font-weight="400" fill="#171717" >Error still null</text>
+<rect x="527.0" y="222" width="222" height="44" fill="#eee"/>
+<text x="638" y="251" text-anchor="middle" font-size="20" font-weight="700" fill="#171717" >Catch exception</text>
+<path d="M638 401 H380 m10 -6 l-10 6 l10 6" stroke="#222" stroke-width="2" fill="none"/>
+<text x="509.0" y="390" text-anchor="middle" font-size="20" font-weight="400" fill="#171717" >Submit result</text>
+<rect x="262.5" y="431" width="235" height="44" fill="#eee"/>
+<text x="380" y="460" text-anchor="middle" font-size="20" font-weight="700" fill="#171717" >Record lastError</text>
+</g></svg>

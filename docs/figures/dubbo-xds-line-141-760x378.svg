@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="378" viewBox="0 0 760 378" role="img" aria-labelledby="title desc">
+<title id="title">One failing assertion across three checkouts</title><desc id="desc">Two unrelated changes and the unchanged upstream branch all reached line 141 with a null error.</desc>
+<rect width="760" height="378" fill="white"/>
+<g font-family="Arial, Liberation Sans, sans-serif" fill="#171717">
+<text x="32" y="46" text-anchor="start" font-size="23" font-weight="700" fill="#171717" >#16716</text>
+<text x="32" y="76" text-anchor="start" font-size="20" font-weight="400" fill="#474747" >Registry rollback   /   JDK 17</text>
+<path d="M385 52 H431" stroke="#222" stroke-width="2" fill="none"/>
+<circle cx="385" cy="52" r="6" fill="#161616" stroke="#161616" stroke-width="3"/>
+<text x="32" y="132" text-anchor="start" font-size="23" font-weight="700" fill="#171717" >#16721</text>
+<text x="32" y="162" text-anchor="start" font-size="20" font-weight="400" fill="#474747" >Micrometer tracing   /   JDK 8</text>
+<path d="M385 138 H431" stroke="#222" stroke-width="2" fill="none"/>
+<circle cx="385" cy="138" r="6" fill="#161616" stroke="#161616" stroke-width="3"/>
+<text x="32" y="218" text-anchor="start" font-size="23" font-weight="700" fill="#171717" >28953c4</text>
+<text x="32" y="248" text-anchor="start" font-size="20" font-weight="400" fill="#474747" >Upstream 3.3   /   JDK 8</text>
+<path d="M385 224 H431" stroke="#222" stroke-width="2" fill="none"/>
+<circle cx="385" cy="224" r="6" fill="#161616" stroke="#161616" stroke-width="3"/>
+<path d="M431 52 V224 M431 138 H481" stroke="#222" stroke-width="2" fill="none"/>
+<path d="M471 131 L481 138 L471 145" stroke="#222" stroke-width="2" fill="none"/>
+<rect x="485" y="69" width="248" height="138" fill="#ededed"/>
+<text x="609" y="109" text-anchor="middle" font-size="25" font-weight="700" fill="#171717" >Line 141</text>
+<text x="609" y="145" text-anchor="middle" font-size="22" font-weight="400" fill="#171717" >getLastError()</text>
+<text x="609" y="178" text-anchor="middle" font-size="23" font-weight="700" fill="#171717" >null</text>
+<path d="M32 287 H728" stroke="#bbb" stroke-width="1" fill="none"/>
+<text x="32" y="328" text-anchor="start" font-size="22" font-weight="400" fill="#171717" >The assertion expected IllegalStateException in all three runs.</text>
+</g></svg>
