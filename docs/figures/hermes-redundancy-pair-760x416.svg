@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="416" viewBox="0 0 760 416" role="img" aria-labelledby="title desc">
+<title id="title">Two ways to pass</title><desc id="desc">Either sentence alone satisfies the phrase check. Removing both makes it fail.</desc>
+<rect width="760" height="416" fill="white"/>
+<g font-family="Arial, Liberation Sans, sans-serif" fill="#171717">
+<text x="28" y="39" text-anchor="start" font-size="26" font-weight="700" fill="#171717" >Which sentence does the check need?</text>
+<text x="28" y="70" text-anchor="start" font-size="19" font-weight="400" fill="#555" >Four versions of the same release helper. The question stays fixed.</text>
+<rect x="220" y="102" width="320" height="80" fill="#f0f0f0"/>
+<text x="380.0" y="134" text-anchor="middle" font-size="22" font-weight="700" fill="#171717" >Both sentences</text>
+<text x="380.0" y="162" text-anchor="middle" font-size="18" font-weight="400" fill="#444" >Pass</text>
+<path d="M380 182V205H191" stroke="#222" stroke-width="2" fill="none"/>
+<path d="M191 205V229" stroke="#222" stroke-width="2" fill="none"/>
+<path transform="translate(191,232) rotate(90)" d="M0 0l-12 -6v12z"/>
+<rect x="30" y="232" width="322" height="80" fill="#f0f0f0"/>
+<text x="191.0" y="264" text-anchor="middle" font-size="22" font-weight="700" fill="#171717" >Keep only A</text>
+<text x="191.0" y="292" text-anchor="middle" font-size="18" font-weight="400" fill="#444" >Pass</text>
+<path d="M191 312V351" stroke="#222" stroke-width="2" fill="none"/>
+<path transform="translate(191,354) rotate(90)" d="M0 0l-12 -6v12z"/>
+<path d="M380 182V205H569" stroke="#222" stroke-width="2" fill="none"/>
+<path d="M569 205V229" stroke="#222" stroke-width="2" fill="none"/>
+<path transform="translate(569,232) rotate(90)" d="M0 0l-12 -6v12z"/>
+<rect x="408" y="232" width="322" height="80" fill="#f0f0f0"/>
+<text x="569.0" y="264" text-anchor="middle" font-size="22" font-weight="700" fill="#171717" >Keep only the paraphrase</text>
+<text x="569.0" y="292" text-anchor="middle" font-size="18" font-weight="400" fill="#444" >Pass</text>
+<path d="M569 312V351" stroke="#222" stroke-width="2" fill="none"/>
+<path transform="translate(569,354) rotate(90)" d="M0 0l-12 -6v12z"/>
+<rect x="30" y="354" width="700" height="46" fill="#1b1b1b"/>
+<text x="380.0" y="384" text-anchor="middle" font-size="20" font-weight="700" fill="white" >Remove both sentences   /   Fail</text>
+</g></svg>

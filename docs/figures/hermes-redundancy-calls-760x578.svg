@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="578" viewBox="0 0 760 578" role="img" aria-labelledby="title desc">
+<title id="title">The two missing calls</title><desc id="desc">Adding one blank line leaves the paraphrase behind. Hermes skips the candidate on that question.</desc>
+<rect width="760" height="578" fill="white"/>
+<g font-family="Arial, Liberation Sans, sans-serif" fill="#171717">
+<text x="28" y="39" text-anchor="start" font-size="26" font-weight="700" fill="#171717" >The candidate is identical in both runs</text>
+<text x="28" y="70" text-anchor="start" font-size="19" font-weight="400" fill="#555" >The only edit is a blank line in the baseline between A and its paraphrase.</text>
+<rect x="28" y="102" width="338" height="80" fill="#f0f0f0"/>
+<text x="197.0" y="134" text-anchor="middle" font-size="22" font-weight="700" fill="#171717" >One paragraph</text>
+<text x="197.0" y="162" text-anchor="middle" font-size="18" font-weight="400" fill="#444" >A and its paraphrase</text>
+<path d="M197 182V210" stroke="#222" stroke-width="2" fill="none"/>
+<path transform="translate(197,213) rotate(90)" d="M0 0l-12 -6v12z"/>
+<rect x="28" y="213" width="338" height="80" fill="#f0f0f0"/>
+<text x="197.0" y="245" text-anchor="middle" font-size="22" font-weight="700" fill="#171717" >Delete the paragraph</text>
+<text x="197.0" y="273" text-anchor="middle" font-size="18" font-weight="400" fill="#444" >Neither sentence survives</text>
+<path d="M197 293V321" stroke="#222" stroke-width="2" fill="none"/>
+<path transform="translate(197,324) rotate(90)" d="M0 0l-12 -6v12z"/>
+<rect x="28" y="324" width="338" height="80" fill="#f0f0f0"/>
+<text x="197.0" y="356" text-anchor="middle" font-size="22" font-weight="700" fill="#171717" >Deletion fails twice</text>
+<text x="197.0" y="384" text-anchor="middle" font-size="18" font-weight="400" fill="#444" >Test the candidate twice</text>
+<path d="M197 404V432" stroke="#222" stroke-width="2" fill="none"/>
+<path transform="translate(197,435) rotate(90)" d="M0 0l-12 -6v12z"/>
+<rect x="28" y="435" width="338" height="80" fill="#202020"/>
+<text x="197.0" y="467" text-anchor="middle" font-size="22" font-weight="700" fill="white" >Regression</text>
+<text x="197.0" y="495" text-anchor="middle" font-size="18" font-weight="400" fill="#eee" >72 calls. Candidate fails twice.</text>
+<rect x="394" y="102" width="338" height="80" fill="#f0f0f0"/>
+<text x="563.0" y="134" text-anchor="middle" font-size="22" font-weight="700" fill="#171717" >Two paragraphs</text>
+<text x="563.0" y="162" text-anchor="middle" font-size="18" font-weight="400" fill="#444" >A, blank line, paraphrase</text>
+<path d="M563 182V210" stroke="#222" stroke-width="2" fill="none"/>
+<path transform="translate(563,213) rotate(90)" d="M0 0l-12 -6v12z"/>
+<rect x="394" y="213" width="338" height="80" fill="#f0f0f0"/>
+<text x="563.0" y="245" text-anchor="middle" font-size="22" font-weight="700" fill="#171717" >Delete the paragraph</text>
+<text x="563.0" y="273" text-anchor="middle" font-size="18" font-weight="400" fill="#444" >The paraphrase survives</text>
+<path d="M563 293V321" stroke="#222" stroke-width="2" fill="none"/>
+<path transform="translate(563,324) rotate(90)" d="M0 0l-12 -6v12z"/>
+<rect x="394" y="324" width="338" height="80" fill="#f0f0f0"/>
+<text x="563.0" y="356" text-anchor="middle" font-size="22" font-weight="700" fill="#171717" >Deletion passes twice</text>
+<text x="563.0" y="384" text-anchor="middle" font-size="18" font-weight="400" fill="#444" >Skip the candidate question</text>
+<path d="M563 404V432" stroke="#222" stroke-width="2" fill="none"/>
+<path transform="translate(563,435) rotate(90)" d="M0 0l-12 -6v12z"/>
+<rect x="394" y="435" width="338" height="80" fill="#202020"/>
+<text x="563.0" y="467" text-anchor="middle" font-size="22" font-weight="700" fill="white" >Pass</text>
+<text x="563.0" y="495" text-anchor="middle" font-size="18" font-weight="400" fill="#eee" >70 calls. No candidate answer here.</text>
+<text x="28" y="552" text-anchor="start" font-size="19" font-weight="700" fill="#171717" >An independent check fails on the same candidate in both runs.</text>
+</g></svg>

@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="430" viewBox="0 0 760 430" role="img" aria-labelledby="title desc">
+<title id="title">Separate evidence for two decisions</title><desc id="desc">Proposal. Keep the deletion result and report missing behavior separately without assigning blame.</desc>
+<rect width="760" height="430" fill="white"/>
+<g font-family="Arial, Liberation Sans, sans-serif" fill="#171717">
+<text x="28" y="39" text-anchor="start" font-size="26" font-weight="700" fill="#171717" >Two questions I would keep separate</text>
+<text x="28" y="70" text-anchor="start" font-size="19" font-weight="400" fill="#555" >Proposal for a diagnostic when the deletion still passes</text>
+<rect x="160" y="102" width="440" height="46" fill="#ededed"/>
+<text x="380.0" y="132" text-anchor="middle" font-size="20" font-weight="700" fill="#222" >Baseline passes consistently</text>
+<path d="M380 148V178H197" stroke="#222" stroke-width="2" fill="none"/>
+<path d="M197 178V204" stroke="#222" stroke-width="2" fill="none"/>
+<path transform="translate(197,207) rotate(90)" d="M0 0l-12 -6v12z"/>
+<rect x="28" y="207" width="338" height="80" fill="#f0f0f0"/>
+<text x="197.0" y="239" text-anchor="middle" font-size="22" font-weight="700" fill="#171717" >Attribution</text>
+<text x="197.0" y="267" text-anchor="middle" font-size="18" font-weight="400" fill="#444" >Remove one paragraph</text>
+<path d="M197 287V317" stroke="#222" stroke-width="2" fill="none"/>
+<path transform="translate(197,320) rotate(90)" d="M0 0l-12 -6v12z"/>
+<rect x="28" y="320" width="338" height="80" fill="#202020"/>
+<text x="197.0" y="352" text-anchor="middle" font-size="22" font-weight="700" fill="white" >The answer survives</text>
+<text x="197.0" y="380" text-anchor="middle" font-size="18" font-weight="400" fill="#eee" >Necessity remains unproven</text>
+<path d="M380 148V178H563" stroke="#222" stroke-width="2" fill="none"/>
+<path d="M563 178V204" stroke="#222" stroke-width="2" fill="none"/>
+<path transform="translate(563,207) rotate(90)" d="M0 0l-12 -6v12z"/>
+<rect x="394" y="207" width="338" height="80" fill="#f0f0f0"/>
+<text x="563.0" y="239" text-anchor="middle" font-size="22" font-weight="700" fill="#171717" >Behavior</text>
+<text x="563.0" y="267" text-anchor="middle" font-size="18" font-weight="400" fill="#444" >Ask the candidate directly</text>
+<path d="M563 287V317" stroke="#222" stroke-width="2" fill="none"/>
+<path transform="translate(563,320) rotate(90)" d="M0 0l-12 -6v12z"/>
+<rect x="394" y="320" width="338" height="80" fill="#202020"/>
+<text x="563.0" y="352" text-anchor="middle" font-size="22" font-weight="700" fill="white" >The answer fails</text>
+<text x="563.0" y="380" text-anchor="middle" font-size="18" font-weight="400" fill="#eee" >Report the observed loss</text>
+</g></svg>
