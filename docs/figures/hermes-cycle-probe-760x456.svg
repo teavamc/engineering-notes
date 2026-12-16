@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="456" viewBox="0 0 760 456" role="img" aria-labelledby="title desc">
+<title id="title">What protects a lesson?</title><desc id="desc">A passing baseline and failing deletion make the candidate answer count.</desc>
+<rect width="760" height="456" fill="white"/>
+<g font-family="Arial, Liberation Sans, sans-serif" fill="#171717">
+<text x="28" y="39" text-anchor="start" font-size="26" font-weight="700" fill="#171717" >Would the answer change without the lesson?</text>
+<text x="28" y="70" text-anchor="start" font-size="19" font-weight="400" fill="#555" >The exit-code probe asks whether printed output is enough to commit.</text>
+<rect x="28" y="108" width="218" height="80" fill="#f0f0f0"/>
+<text x="137.0" y="140" text-anchor="middle" font-size="22" font-weight="700" fill="#171717" >Baseline</text>
+<text x="137.0" y="168" text-anchor="middle" font-size="18" font-weight="400" fill="#444" >Keep the paragraph</text>
+<path d="M137 188V214" stroke="#222" stroke-width="2" fill="none"/>
+<path transform="translate(137,217) rotate(90)" d="M0 0l-12 -6v12z"/>
+<rect x="28" y="217" width="218" height="46" fill="#ededed"/>
+<text x="137.0" y="247" text-anchor="middle" font-size="20" font-weight="700" fill="#222" >Pass twice</text>
+<rect x="271" y="108" width="218" height="80" fill="#f0f0f0"/>
+<text x="380.0" y="140" text-anchor="middle" font-size="22" font-weight="700" fill="#171717" >Deletion</text>
+<text x="380.0" y="168" text-anchor="middle" font-size="18" font-weight="400" fill="#444" >Remove it</text>
+<path d="M380 188V214" stroke="#222" stroke-width="2" fill="none"/>
+<path transform="translate(380,217) rotate(90)" d="M0 0l-12 -6v12z"/>
+<rect x="271" y="217" width="218" height="46" fill="#ededed"/>
+<text x="380.0" y="247" text-anchor="middle" font-size="20" font-weight="700" fill="#222" >Fail twice</text>
+<rect x="514" y="108" width="218" height="80" fill="#f0f0f0"/>
+<text x="623.0" y="140" text-anchor="middle" font-size="22" font-weight="700" fill="#171717" >Candidate</text>
+<text x="623.0" y="168" text-anchor="middle" font-size="18" font-weight="400" fill="#444" >Rewrite the rule</text>
+<path d="M623 188V214" stroke="#222" stroke-width="2" fill="none"/>
+<path transform="translate(623,217) rotate(90)" d="M0 0l-12 -6v12z"/>
+<rect x="514" y="217" width="218" height="46" fill="#ededed"/>
+<text x="623.0" y="247" text-anchor="middle" font-size="20" font-weight="700" fill="#222" >Pass twice</text>
+<path d="M137 263V288H380V263" stroke="#222" stroke-width="2" fill="none"/>
+<path d="M258 288V318" stroke="#222" stroke-width="2" fill="none"/>
+<path transform="translate(258,321) rotate(90)" d="M0 0l-12 -6v12z"/>
+<rect x="28" y="321" width="460" height="80" fill="#f0f0f0"/>
+<text x="258.0" y="353" text-anchor="middle" font-size="22" font-weight="700" fill="#171717" >The probe can test the rewrite</text>
+<text x="258.0" y="381" text-anchor="middle" font-size="18" font-weight="400" fill="#444" >Deleting the paragraph changed the answer.</text>
+<path d="M623 263V318" stroke="#222" stroke-width="2" fill="none"/>
+<path transform="translate(623,321) rotate(90)" d="M0 0l-12 -6v12z"/>
+<path d="M488 361H511" stroke="#222" stroke-width="2" fill="none"/>
+<path transform="translate(514,361) rotate(0)" d="M0 0l-12 -6v12z"/>
+<rect x="514" y="321" width="218" height="80" fill="#202020"/>
+<text x="623.0" y="353" text-anchor="middle" font-size="22" font-weight="700" fill="white" >Kept</text>
+<text x="623.0" y="381" text-anchor="middle" font-size="18" font-weight="400" fill="#eee" >Behavior passes</text>
+</g></svg>

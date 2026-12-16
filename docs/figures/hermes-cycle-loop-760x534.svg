@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="534" viewBox="0 0 760 534" role="img" aria-labelledby="title desc">
+<title id="title">Two questions in a learning loop</title><desc id="desc">Evaluation checks what changed. Selection checks whether the next run can repeat the test.</desc>
+<rect width="760" height="534" fill="white"/>
+<g font-family="Arial, Liberation Sans, sans-serif" fill="#171717">
+<text x="28" y="39" text-anchor="start" font-size="26" font-weight="700" fill="#171717" >What I want a learning loop to preserve</text>
+<text x="28" y="70" text-anchor="start" font-size="19" font-weight="400" fill="#555" >My review checklist for recursive self-improvement</text>
+<rect x="80" y="100" width="277" height="65" fill="#eee"/>
+<text x="218" y="141" text-anchor="middle" font-size="23" font-weight="700" fill="#222" >Experience</text>
+<path d="M218 165V183" stroke="#222" stroke-width="2" fill="none"/>
+<path transform="translate(218,186) rotate(90)" d="M0 0l-12 -6v12z"/>
+<text x="388" y="140" text-anchor="start" font-size="21" font-weight="400" fill="#171717" >Record what happened</text>
+<rect x="80" y="186" width="277" height="65" fill="#eee"/>
+<text x="218" y="227" text-anchor="middle" font-size="23" font-weight="700" fill="#222" >Reflection</text>
+<path d="M218 251V269" stroke="#222" stroke-width="2" fill="none"/>
+<path transform="translate(218,272) rotate(90)" d="M0 0l-12 -6v12z"/>
+<text x="388" y="226" text-anchor="start" font-size="21" font-weight="400" fill="#171717" >Identify a lesson</text>
+<rect x="80" y="272" width="277" height="65" fill="#eee"/>
+<text x="218" y="313" text-anchor="middle" font-size="23" font-weight="700" fill="#222" >Mutation</text>
+<path d="M218 337V355" stroke="#222" stroke-width="2" fill="none"/>
+<path transform="translate(218,358) rotate(90)" d="M0 0l-12 -6v12z"/>
+<text x="388" y="312" text-anchor="start" font-size="21" font-weight="400" fill="#171717" >Rewrite the skill</text>
+<rect x="80" y="358" width="277" height="65" fill="#202020"/>
+<text x="218" y="399" text-anchor="middle" font-size="23" font-weight="700" fill="white" >Evaluation</text>
+<path d="M218 423V441" stroke="#222" stroke-width="2" fill="none"/>
+<path transform="translate(218,444) rotate(90)" d="M0 0l-12 -6v12z"/>
+<text x="388" y="383" text-anchor="start" font-size="21" font-weight="700" fill="#171717" >Test the behavior</text>
+<text x="388" y="411" text-anchor="start" font-size="20" font-weight="400" fill="#555" >What did I remove?</text>
+<rect x="80" y="444" width="277" height="65" fill="#202020"/>
+<text x="218" y="485" text-anchor="middle" font-size="23" font-weight="700" fill="white" >Selection</text>
+<text x="388" y="469" text-anchor="start" font-size="21" font-weight="700" fill="#171717" >Choose what to save</text>
+<text x="388" y="497" text-anchor="start" font-size="20" font-weight="400" fill="#555" >Can I run the test again?</text>
+<path d="M80 477H35V132H76" stroke="#222" stroke-width="2" fill="none"/>
+<path transform="translate(80,132) rotate(0)" d="M0 0l-12 -6v12z"/>
+</g></svg>
