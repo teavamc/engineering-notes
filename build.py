@@ -81,7 +81,8 @@ for slug, entries in sorted(groups.items()):
     for day, name, num, title, body, url, raw in entries:
         wiki_name = f"{slug}-PR-{num}"
         wiki_name = published_ids.get(wiki_name, wiki_name)
-        listing = f"- {day} · [#{num} — {title}]({wiki_url}/{wiki_name})\n"
+        status = " · Merged" if body.startswith("**Merged on ") else ""
+        listing = f"- {day} · [#{num} — {title}{status}]({wiki_url}/{wiki_name})\n"
         home += listing
         md += listing
         project_md += listing
