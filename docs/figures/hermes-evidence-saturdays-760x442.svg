@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="442" viewBox="0 0 760 442" role="img" aria-labelledby="title desc">
+<title id="title">Merge volume varies across Saturdays</title><desc id="desc">Eight successive Saturdays in UTC had 31, 13, 39, 194, 16, 32, 75 and 92 matching merges.</desc>
+<rect width="760" height="442" fill="white"/>
+<g font-family="Arial, Liberation Sans, sans-serif" fill="#171717">
+<text x="28" y="39" text-anchor="start" font-size="26" font-weight="700" fill="#171717" >Which Saturday should I bet on?</text>
+<text x="28" y="70" text-anchor="start" font-size="19" font-weight="400" fill="#555" >Hermes Agent PRs matching “fix” in the title, by UTC merge date</text>
+<rect x="57" y="318" width="50" height="31" fill="#999"/>
+<text x="82" y="306" text-anchor="middle" font-size="22" font-weight="700" fill="#171717" >31</text>
+<text x="82" y="381" text-anchor="middle" font-size="19" font-weight="400" fill="#171717" >Oct 24</text>
+<rect x="142" y="336" width="50" height="13" fill="#999"/>
+<text x="167" y="324" text-anchor="middle" font-size="22" font-weight="700" fill="#171717" >13</text>
+<text x="167" y="381" text-anchor="middle" font-size="19" font-weight="400" fill="#171717" >Oct 31</text>
+<rect x="227" y="310" width="50" height="39" fill="#999"/>
+<text x="252" y="298" text-anchor="middle" font-size="22" font-weight="700" fill="#171717" >39</text>
+<text x="252" y="381" text-anchor="middle" font-size="19" font-weight="400" fill="#171717" >Nov 7</text>
+<rect x="312" y="155" width="50" height="194" fill="#171717"/>
+<text x="337" y="143" text-anchor="middle" font-size="22" font-weight="700" fill="#171717" >194</text>
+<text x="337" y="381" text-anchor="middle" font-size="19" font-weight="400" fill="#171717" >Nov 14</text>
+<rect x="397" y="333" width="50" height="16" fill="#999"/>
+<text x="422" y="321" text-anchor="middle" font-size="22" font-weight="700" fill="#171717" >16</text>
+<text x="422" y="381" text-anchor="middle" font-size="19" font-weight="400" fill="#171717" >Nov 21</text>
+<rect x="482" y="317" width="50" height="32" fill="#999"/>
+<text x="507" y="305" text-anchor="middle" font-size="22" font-weight="700" fill="#171717" >32</text>
+<text x="507" y="381" text-anchor="middle" font-size="19" font-weight="400" fill="#171717" >Nov 28</text>
+<rect x="567" y="274" width="50" height="75" fill="#999"/>
+<text x="592" y="262" text-anchor="middle" font-size="22" font-weight="700" fill="#171717" >75</text>
+<text x="592" y="381" text-anchor="middle" font-size="19" font-weight="400" fill="#171717" >Dec 5</text>
+<rect x="652" y="257" width="50" height="92" fill="#999"/>
+<text x="677" y="245" text-anchor="middle" font-size="22" font-weight="700" fill="#171717" >92</text>
+<text x="677" y="381" text-anchor="middle" font-size="19" font-weight="400" fill="#171717" >Dec 12</text>
+<path d="M34 349H722" stroke="#222" stroke-width="2" fill="none"/>
+<text x="380" y="419" text-anchor="middle" font-size="19" font-weight="400" fill="#555" >Each bar counts merges. Review times are unknown.</text>
+</g></svg>

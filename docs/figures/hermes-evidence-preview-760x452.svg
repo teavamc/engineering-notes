@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="452" viewBox="0 0 760 452" role="img" aria-labelledby="title desc">
+<title id="title">A dry run with a lasting effect</title><desc id="desc">Two identical activity histories. The file opened during preview returns to active. The other is archived.</desc>
+<rect width="760" height="452" fill="white"/>
+<g font-family="Arial, Liberation Sans, sans-serif" fill="#171717">
+<text x="28" y="39" text-anchor="start" font-size="26" font-weight="700" fill="#171717" >What did the preview change?</text>
+<text x="28" y="70" text-anchor="start" font-size="19" font-weight="400" fill="#555" >Two stale skills, each with 365 days of simulated inactivity</text>
+<rect x="30" y="103" width="338" height="80" fill="#f0f0f0"/>
+<text x="199.0" y="135" text-anchor="middle" font-size="22" font-weight="700" fill="#171717" >Inspected</text>
+<text x="199.0" y="163" text-anchor="middle" font-size="18" font-weight="400" fill="#444" >One skill_view call</text>
+<path d="M199 183V214" stroke="#222" stroke-width="2" fill="none"/>
+<path transform="translate(199,217) rotate(90)" d="M0 0l-12 -6v12z"/>
+<rect x="30" y="218" width="338" height="46" fill="#ededed"/>
+<text x="199.0" y="248" text-anchor="middle" font-size="20" font-weight="700" fill="#222" >View and use refreshed</text>
+<path d="M199 264V347" stroke="#222" stroke-width="2" fill="none"/>
+<path transform="translate(199,350) rotate(90)" d="M0 0l-12 -6v12z"/>
+<rect x="30" y="350" width="338" height="46" fill="#1b1b1b"/>
+<text x="199.0" y="380" text-anchor="middle" font-size="20" font-weight="700" fill="white" >Reactivated</text>
+<rect x="392" y="103" width="338" height="80" fill="#f0f0f0"/>
+<text x="561.0" y="135" text-anchor="middle" font-size="22" font-weight="700" fill="#171717" >Untouched</text>
+<text x="561.0" y="163" text-anchor="middle" font-size="18" font-weight="400" fill="#444" >No tool call</text>
+<path d="M561 183V214" stroke="#222" stroke-width="2" fill="none"/>
+<path transform="translate(561,217) rotate(90)" d="M0 0l-12 -6v12z"/>
+<rect x="392" y="218" width="338" height="46" fill="#ededed"/>
+<text x="561.0" y="248" text-anchor="middle" font-size="20" font-weight="700" fill="#222" >Activity dates unchanged</text>
+<path d="M561 264V347" stroke="#222" stroke-width="2" fill="none"/>
+<path transform="translate(561,350) rotate(90)" d="M0 0l-12 -6v12z"/>
+<rect x="392" y="350" width="338" height="46" fill="#ededed"/>
+<text x="561.0" y="380" text-anchor="middle" font-size="20" font-weight="700" fill="#222" >Archived</text>
+<rect x="18" y="289" width="724" height="38" fill="white"/>
+<text x="380" y="315" text-anchor="middle" font-size="21" font-weight="700" fill="#171717" >Next automatic lifecycle check</text>
+</g></svg>

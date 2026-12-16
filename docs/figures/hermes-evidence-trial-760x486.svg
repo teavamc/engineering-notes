@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="486" viewBox="0 0 760 486" role="img" aria-labelledby="title desc">
+<title id="title">A proposed test of a lesson</title><desc id="desc">Hold the request and budget fixed. Compare old, sham and revised versions on independent tasks, then test for regression.</desc>
+<rect width="760" height="486" fill="white"/>
+<g font-family="Arial, Liberation Sans, sans-serif" fill="#171717">
+<text x="28" y="39" text-anchor="start" font-size="26" font-weight="700" fill="#171717" >My next test for a revised skill</text>
+<text x="28" y="70" text-anchor="start" font-size="19" font-weight="400" fill="#555" >Proposed experiment · no task results yet</text>
+<rect x="100" y="103" width="560" height="46" fill="#ededed"/>
+<text x="380.0" y="133" text-anchor="middle" font-size="20" font-weight="700" fill="#222" >Same held-out tasks, model and tool budget</text>
+<path d="M138 149V197" stroke="#222" stroke-width="2" fill="none"/>
+<path transform="translate(138,200) rotate(90)" d="M0 0l-12 -6v12z"/>
+<rect x="28" y="200" width="220" height="80" fill="#f0f0f0"/>
+<text x="138.0" y="232" text-anchor="middle" font-size="22" font-weight="700" fill="#171717" >Baseline</text>
+<text x="138.0" y="260" text-anchor="middle" font-size="18" font-weight="400" fill="#444" >Original procedure</text>
+<path d="M138 280V330" stroke="#222" stroke-width="2" fill="none"/>
+<path transform="translate(138,333) rotate(90)" d="M0 0l-12 -6v12z"/>
+<path d="M380 149V197" stroke="#222" stroke-width="2" fill="none"/>
+<path transform="translate(380,200) rotate(90)" d="M0 0l-12 -6v12z"/>
+<rect x="270" y="200" width="220" height="80" fill="#f0f0f0"/>
+<text x="380.0" y="232" text-anchor="middle" font-size="22" font-weight="700" fill="#171717" >Sham save</text>
+<text x="380.0" y="260" text-anchor="middle" font-size="18" font-weight="400" fill="#444" >Same bytes, resaved</text>
+<path d="M380 280V330" stroke="#222" stroke-width="2" fill="none"/>
+<path transform="translate(380,333) rotate(90)" d="M0 0l-12 -6v12z"/>
+<path d="M622 149V197" stroke="#222" stroke-width="2" fill="none"/>
+<path transform="translate(622,200) rotate(90)" d="M0 0l-12 -6v12z"/>
+<rect x="512" y="200" width="220" height="80" fill="#f0f0f0"/>
+<text x="622.0" y="232" text-anchor="middle" font-size="22" font-weight="700" fill="#171717" >Candidate</text>
+<text x="622.0" y="260" text-anchor="middle" font-size="18" font-weight="400" fill="#444" >Revised procedure</text>
+<path d="M622 280V330" stroke="#222" stroke-width="2" fill="none"/>
+<path transform="translate(622,333) rotate(90)" d="M0 0l-12 -6v12z"/>
+<rect x="43" y="333" width="674" height="46" fill="#1b1b1b"/>
+<text x="380.0" y="363" text-anchor="middle" font-size="20" font-weight="700" fill="white" >Check the final state of each task independently</text>
+<path d="M380 379V408" stroke="#222" stroke-width="2" fill="none"/>
+<path transform="translate(380,411) rotate(90)" d="M0 0l-12 -6v12z"/>
+<rect x="43" y="411" width="674" height="46" fill="#ededed"/>
+<text x="380.0" y="441" text-anchor="middle" font-size="20" font-weight="700" fill="#222" >Compare wins, regressions and cost on matched tasks</text>
+</g></svg>
