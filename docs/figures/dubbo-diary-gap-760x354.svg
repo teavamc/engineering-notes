@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="354" viewBox="0 0 760 354" role="img" aria-labelledby="title desc">
+<title id="title">Two missing releases</title><desc id="desc">The reviewer checked 1.16.2 and 1.16.5. Testing both intervening releases located the first failing release in the 1.16 line at 1.16.3.</desc>
+<rect width="760" height="354" fill="white"/>
+<g font-family="Arial, Liberation Sans, sans-serif" fill="#171717">
+<text x="26" y="37" text-anchor="start" font-size="24" font-weight="700" fill="#171717" >The two releases inside the gap</text>
+<text x="26" y="65" text-anchor="start" font-size="17" font-weight="400" fill="#555" >Each result counts the provider and consumer activation tests.</text>
+<text x="252" y="124" text-anchor="middle" font-size="22" font-weight="700" fill="#171717" >1.16.2</text>
+<text x="252" y="171" text-anchor="middle" font-size="20" font-weight="400" fill="#171717" >Present</text>
+<text x="252" y="228" text-anchor="middle" font-size="21" font-weight="700" fill="#171717" >2 pass</text>
+<text x="252" y="284" text-anchor="middle" font-size="21" font-weight="400" fill="#171717" >2 pass</text>
+<rect x="324" y="89" width="126" height="213" fill="#ededed"/>
+<text x="387" y="124" text-anchor="middle" font-size="22" font-weight="700" fill="#171717" >1.16.3</text>
+<text x="387" y="171" text-anchor="middle" font-size="20" font-weight="400" fill="#171717" >Absent</text>
+<text x="387" y="228" text-anchor="middle" font-size="21" font-weight="700" fill="#171717" >2 fail</text>
+<text x="387" y="284" text-anchor="middle" font-size="21" font-weight="400" fill="#171717" >2 pass</text>
+<rect x="459" y="89" width="126" height="213" fill="#ededed"/>
+<text x="522" y="124" text-anchor="middle" font-size="22" font-weight="700" fill="#171717" >1.16.4</text>
+<text x="522" y="171" text-anchor="middle" font-size="20" font-weight="400" fill="#171717" >Absent</text>
+<text x="522" y="228" text-anchor="middle" font-size="21" font-weight="700" fill="#171717" >2 fail</text>
+<text x="522" y="284" text-anchor="middle" font-size="21" font-weight="400" fill="#171717" >2 pass</text>
+<text x="657" y="124" text-anchor="middle" font-size="22" font-weight="700" fill="#171717" >1.16.5</text>
+<text x="657" y="171" text-anchor="middle" font-size="20" font-weight="400" fill="#171717" >Absent</text>
+<text x="657" y="228" text-anchor="middle" font-size="21" font-weight="700" fill="#171717" >2 fail</text>
+<text x="657" y="284" text-anchor="middle" font-size="21" font-weight="400" fill="#171717" >2 pass</text>
+<text x="25" y="171" text-anchor="start" font-size="20" font-weight="700" fill="#171717" >Internal class</text>
+<text x="25" y="228" text-anchor="start" font-size="20" font-weight="700" fill="#171717" >Original filters</text>
+<text x="25" y="284" text-anchor="start" font-size="20" font-weight="700" fill="#171717" >Public API fix</text>
+<path d="M24 194H735" stroke="#999" stroke-width="1" fill="none"/>
+<text x="26" y="335" text-anchor="start" font-size="19" font-weight="400" fill="#171717" >Shaded releases fill the gap in the original JAR comparison.</text>
+</g></svg>

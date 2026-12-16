@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="438" viewBox="0 0 760 438" role="img" aria-labelledby="title desc">
+<title id="title">What the fixture waits for</title><desc id="desc">A local baseline reached two available invokers 1695 milliseconds after the wait began. Sampling times are observations, not phase durations.</desc>
+<rect width="760" height="438" fill="white"/>
+<g font-family="Arial, Liberation Sans, sans-serif" fill="#171717">
+<text x="26" y="37" text-anchor="start" font-size="24" font-weight="700" fill="#171717" >Five seconds for the entire chain</text>
+<text x="26" y="65" text-anchor="start" font-size="17" font-weight="400" fill="#555" >One Java 11 run. Time starts after ads.endpoints returns.</text>
+<path d="M161 115v86" stroke="#aaa" stroke-width="3" fill="none"/>
+<rect x="154" y="108" width="14" height="14" fill="#222"/>
+<text x="133" y="122" text-anchor="end" font-size="21" font-weight="700" fill="#171717" >0 ms</text>
+<text x="190" y="122" text-anchor="start" font-size="23" font-weight="700" fill="#171717" >Start polling</text>
+<text x="190" y="151" text-anchor="start" font-size="20" font-weight="400" fill="#444" >Three providers already exported</text>
+<path d="M161 201v86" stroke="#aaa" stroke-width="3" fill="none"/>
+<rect x="154" y="194" width="14" height="14" fill="#222"/>
+<text x="133" y="208" text-anchor="end" font-size="21" font-weight="700" fill="#171717" >1,020 ms</text>
+<text x="190" y="208" text-anchor="start" font-size="23" font-weight="700" fill="#171717" >Resource graph ready</text>
+<text x="190" y="237" text-anchor="start" font-size="20" font-weight="400" fill="#444" >Two endpoints, zero published instances</text>
+<path d="M161 287v86" stroke="#aaa" stroke-width="3" fill="none"/>
+<rect x="154" y="280" width="14" height="14" fill="#222"/>
+<text x="133" y="294" text-anchor="end" font-size="21" font-weight="700" fill="#171717" >1,538 ms</text>
+<text x="190" y="294" text-anchor="start" font-size="23" font-weight="700" fill="#171717" >Both metadata handlers entered</text>
+<text x="190" y="323" text-anchor="start" font-size="20" font-weight="400" fill="#444" >The business clients still need to connect</text>
+<rect x="154" y="366" width="14" height="14" fill="#222"/>
+<text x="133" y="380" text-anchor="end" font-size="21" font-weight="700" fill="#171717" >1,695 ms</text>
+<text x="190" y="380" text-anchor="start" font-size="23" font-weight="700" fill="#171717" >Both invokers available</text>
+<text x="190" y="409" text-anchor="start" font-size="20" font-weight="400" fill="#444" >The test can now send a malformed update</text>
+</g></svg>

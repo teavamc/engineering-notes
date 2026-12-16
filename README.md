@@ -25,6 +25,8 @@ An RPC framework for building and running Java microservices.
 
 [Upstream repository](https://github.com/apache/dubbo)
 
+- 2026-12-16 · [#16735 — Why the xDS retry fixture timed out before its first update](https://github.com/teavamc/engineering-notes/wiki/dubbo-PR-16735)
+- 2026-12-16 · [#16733 — Three metadata writes and a wait that stopped after one](https://github.com/teavamc/engineering-notes/wiki/dubbo-PR-16733)
 - 2026-12-16 · [#16731 — Why an empty xDS directory was too early to read the error](https://github.com/teavamc/engineering-notes/wiki/dubbo-PR-16731)
 - 2026-12-16 · [#16730 — Where a Dubbo MCP array lost its element type](https://github.com/teavamc/engineering-notes/wiki/dubbo-PR-16730)
 - 2026-12-16 · [#16729 — A tool name outlived its Dubbo service](https://github.com/teavamc/engineering-notes/wiki/dubbo-PR-16729)

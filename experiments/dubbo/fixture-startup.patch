@@ -1,0 +1,24 @@
+--- a/dubbo-xds/src/test/java/org/apache/dubbo/xds/registry/XdsRetryTest.java
++++ b/dubbo-xds/src/test/java/org/apache/dubbo/xds/registry/XdsRetryTest.java
+@@ -717,7 +717,7 @@
+             directory.subscribe(reference);
+             ads.endpoints("127.0.0.1");
+             try {
+-                await(() -> directory.getAllInvokers().size() == 2
++                await(15, () -> directory.getAllInvokers().size() == 2
+                         && directory.getAllInvokers().stream().allMatch(Invoker::isAvailable));
+             } catch (AssertionError error) {
+                 System.err.println("Retry fixture ADS rejection: " + ads.lastRejection);
+@@ -874,7 +874,11 @@
+     }
+
+     private static void await(BooleanSupplier condition) throws Exception {
+-        long deadline = System.nanoTime() + TimeUnit.SECONDS.toNanos(5);
++        await(5, condition);
++    }
++
++    private static void await(int seconds, BooleanSupplier condition) throws Exception {
++        long deadline = System.nanoTime() + TimeUnit.SECONDS.toNanos(seconds);
+         while (!condition.getAsBoolean()) {
+             if (System.nanoTime() > deadline) {
+                 fail("Condition did not become true");

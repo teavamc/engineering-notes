@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="414" viewBox="0 0 760 414" role="img" aria-labelledby="title desc">
+<title id="title">How two red checks led to three test fixes</title><desc id="desc">Two unrelated jobs hit the same assertion. The pull request for that assertion exposed separate failures in two other jobs.</desc>
+<rect width="760" height="414" fill="white"/>
+<g font-family="Arial, Liberation Sans, sans-serif" fill="#171717">
+<text x="26" y="37" text-anchor="start" font-size="24" font-weight="700" fill="#171717" >I went in to fix one red check</text>
+<text x="26" y="65" text-anchor="start" font-size="17" font-weight="400" fill="#555" >Three test changes grew out of two unrelated pull requests.</text>
+<rect x="20" y="90" width="350" height="78" fill="#eee"/>
+<text x="38" y="121" text-anchor="start" font-size="20" font-weight="700" fill="#171717" >#16716   Registry</text>
+<text x="38" y="149" text-anchor="start" font-size="19" font-weight="400" fill="#171717" >Java 17</text>
+<rect x="390" y="90" width="350" height="78" fill="#eee"/>
+<text x="408" y="121" text-anchor="start" font-size="20" font-weight="700" fill="#171717" >#16721   Tracing</text>
+<text x="408" y="149" text-anchor="start" font-size="19" font-weight="400" fill="#171717" >Java 8</text>
+<path d="M195 168V201" stroke="#222" stroke-width="2" fill="none"/>
+<path d="M189 195h12l-6 9z"/>
+<path d="M565 168V201" stroke="#222" stroke-width="2" fill="none"/>
+<path d="M559 195h12l-6 9z"/>
+<rect x="20" y="204" width="720" height="67" fill="#222"/>
+<text x="380" y="245" text-anchor="middle" font-size="22" font-weight="700" fill="#fff" >#16731     Both hit XdsDualProtocolTest at line 141</text>
+<path d="M195 271v36" stroke="#222" stroke-width="2" fill="none"/>
+<path d="M189 301h12l-6 9z"/>
+<rect x="20" y="310" width="350" height="83" fill="#eee"/>
+<text x="36" y="342" text-anchor="start" font-size="20" font-weight="700" fill="#171717" >Java 21   /   #16733</text>
+<text x="36" y="374" text-anchor="start" font-size="20" font-weight="400" fill="#171717" >Two of three writes visible</text>
+<path d="M565 271v36" stroke="#222" stroke-width="2" fill="none"/>
+<path d="M559 301h12l-6 9z"/>
+<rect x="390" y="310" width="350" height="83" fill="#eee"/>
+<text x="406" y="342" text-anchor="start" font-size="20" font-weight="700" fill="#171717" >Java 11   /   #16735</text>
+<text x="406" y="374" text-anchor="start" font-size="20" font-weight="400" fill="#171717" >Fixture still starting at 5 s</text>
+</g></svg>

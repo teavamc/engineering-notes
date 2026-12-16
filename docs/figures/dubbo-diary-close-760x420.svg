@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="420" viewBox="0 0 760 420" role="img" aria-labelledby="title desc">
+<title id="title">When cleanup also throws</title><desc id="desc">After a readiness timeout, a thrown cleanup exception used to replace the failure. The follow-up retains the snapshot and attaches the exception to the original cause.</desc>
+<rect width="760" height="420" fill="white"/>
+<g font-family="Arial, Liberation Sans, sans-serif" fill="#171717">
+<text x="26" y="37" text-anchor="start" font-size="24" font-weight="700" fill="#171717" >One timeout, two exceptions</text>
+<text x="26" y="65" text-anchor="start" font-size="17" font-weight="400" fill="#555" >I gave Green the wrong port and made cleanup throw.</text>
+<rect x="20" y="87" width="720" height="62" fill="#eee"/>
+<text x="380" y="126" text-anchor="middle" font-size="23" font-weight="700" fill="#171717" >2 endpoints     /     1 instance     /     1 invoker</text>
+<path d="M164 149v33" stroke="#222" stroke-width="2" fill="none"/>
+<path d="M158 176h12l-6 9z"/>
+<path d="M545 149v33" stroke="#222" stroke-width="2" fill="none"/>
+<path d="M539 176h12l-6 9z"/>
+<text x="28" y="217" text-anchor="start" font-size="20" font-weight="700" fill="#171717" >Before the follow-up</text>
+<text x="363" y="217" text-anchor="start" font-size="20" font-weight="700" fill="#171717" >After the follow-up</text>
+<rect x="20" y="239" width="295" height="70" fill="#eee"/>
+<text x="167" y="268" text-anchor="middle" font-size="21" font-weight="700" fill="#171717" >Cleanup exception</text>
+<text x="167" y="294" text-anchor="middle" font-size="19" font-weight="400" fill="#171717" >replaces the timeout</text>
+<rect x="345" y="239" width="395" height="58" fill="#222"/>
+<text x="543" y="275" text-anchor="middle" font-size="21" font-weight="700" fill="#fff" >Timeout + discovery snapshot</text>
+<path d="M368 297v32h18M401 337v44h18" stroke="#777" stroke-width="2" fill="none"/>
+<text x="394" y="335" text-anchor="start" font-size="19" font-weight="700" fill="#171717" >Cause   Original assertion</text>
+<text x="427" y="380" text-anchor="start" font-size="19" font-weight="700" fill="#171717" >Suppressed   Cleanup error</text>
+</g></svg>
