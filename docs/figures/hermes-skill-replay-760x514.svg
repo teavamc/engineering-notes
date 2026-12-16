@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="514" viewBox="0 0 760 514" role="img" aria-labelledby="title desc">
+<title id="title">The correction expires</title><desc id="desc">A cached description stays in the system prompt. One edit produces a new turn note. Keeping the edit across a restart sends no duplicate. Restoring the original description cancels the earlier correction.</desc>
+<rect width="760" height="514" fill="white"/>
+<g font-family="Arial, Liberation Sans, sans-serif" fill="#171717">
+<text x="28" y="39" text-anchor="start" font-size="26" font-weight="700" fill="#171717" >A correction has a lifetime</text>
+<text x="28" y="70" text-anchor="start" font-size="19" font-weight="400" fill="#555" >The original prompt still says “Plan infra.” throughout.</text>
+<path d="M53 126V435" stroke="#777" stroke-width="2" fill="none"/>
+<circle cx="53" cy="122" r="9" fill="#222"/>
+<text x="84" y="127" text-anchor="start" font-size="21" font-weight="700" fill="#171717" >Load the prompt</text>
+<text x="84" y="154" text-anchor="start" font-size="19" font-weight="400" fill="#555" >No change to announce.</text>
+<circle cx="53" cy="201" r="9" fill="#222"/>
+<text x="84" y="206" text-anchor="start" font-size="21" font-weight="700" fill="#171717" >Edit the description</text>
+<text x="84" y="233" text-anchor="start" font-size="19" font-weight="400" fill="#555" >Send “Diagnose deployment rollbacks.”</text>
+<rect x="585" y="178" width="144" height="46" fill="#1b1b1b"/>
+<text x="657.0" y="208" text-anchor="middle" font-size="20" font-weight="700" fill="white" >One note</text>
+<circle cx="53" cy="280" r="9" fill="#222"/>
+<text x="84" y="285" text-anchor="start" font-size="21" font-weight="700" fill="#171717" >Reconstruct the agent</text>
+<text x="84" y="312" text-anchor="start" font-size="19" font-weight="400" fill="#555" >Read the note from history. Stay silent.</text>
+<circle cx="53" cy="359" r="9" fill="#222"/>
+<text x="84" y="364" text-anchor="start" font-size="21" font-weight="700" fill="#171717" >Restore “Plan infra.”</text>
+<text x="84" y="391" text-anchor="start" font-size="19" font-weight="400" fill="#555" >Tell the model the original index is accurate again.</text>
+<rect x="585" y="336" width="144" height="46" fill="#1b1b1b"/>
+<text x="657.0" y="366" text-anchor="middle" font-size="20" font-weight="700" fill="white" >One note</text>
+<circle cx="53" cy="438" r="9" fill="#222"/>
+<text x="84" y="443" text-anchor="start" font-size="21" font-weight="700" fill="#171717" >Continue</text>
+<text x="84" y="470" text-anchor="start" font-size="19" font-weight="400" fill="#555" >No further note.</text>
+</g></svg>

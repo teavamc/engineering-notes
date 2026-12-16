@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="457" viewBox="0 0 760 457" role="img" aria-labelledby="title desc">
+<title id="title">Two review counters over four turns</title><desc id="desc">The test sets both intervals to two. The skill count at the hook is 1, 4, 1, 2. The memory counter reads 1, 0, 1, 0. Both reviews are due on turns two and four.</desc>
+<rect width="760" height="457" fill="white"/>
+<g font-family="Arial, Liberation Sans, sans-serif" fill="#171717">
+<text x="28" y="39" text-anchor="start" font-size="26" font-weight="700" fill="#171717" >Two clocks, four turns</text>
+<text x="28" y="70" text-anchor="start" font-size="19" font-weight="400" fill="#555" >Upstream test fixture with both review intervals set to two</text>
+<text x="315" y="128" text-anchor="middle" font-size="19" font-weight="700" fill="#171717" >Turn 1</text>
+<rect x="282" y="252" width="66" height="21" fill="#222"/>
+<text x="315" y="243" text-anchor="middle" font-size="19" font-weight="700" fill="#171717" >1</text>
+<text x="315" y="323" text-anchor="middle" font-size="22" font-weight="700" fill="#171717" >1</text>
+<text x="315" y="376" text-anchor="middle" font-size="21" font-weight="400" fill="#171717" >—</text>
+<rect x="375" y="97" width="102" height="294" fill="#f0f0f0"/>
+<text x="426" y="128" text-anchor="middle" font-size="19" font-weight="700" fill="#171717" >Turn 2</text>
+<rect x="393" y="252" width="66" height="21" fill="#222"/>
+<rect x="393" y="226" width="66" height="21" fill="#222"/>
+<rect x="393" y="200" width="66" height="21" fill="#222"/>
+<rect x="393" y="174" width="66" height="21" fill="#222"/>
+<text x="426" y="165" text-anchor="middle" font-size="19" font-weight="700" fill="#171717" >4</text>
+<text x="426" y="323" text-anchor="middle" font-size="22" font-weight="700" fill="#171717" >0</text>
+<text x="426" y="376" text-anchor="middle" font-size="21" font-weight="700" fill="#171717" >Due</text>
+<text x="537" y="128" text-anchor="middle" font-size="19" font-weight="700" fill="#171717" >Turn 3</text>
+<rect x="504" y="252" width="66" height="21" fill="#222"/>
+<text x="537" y="243" text-anchor="middle" font-size="19" font-weight="700" fill="#171717" >1</text>
+<text x="537" y="323" text-anchor="middle" font-size="22" font-weight="700" fill="#171717" >1</text>
+<text x="537" y="376" text-anchor="middle" font-size="21" font-weight="400" fill="#171717" >—</text>
+<rect x="597" y="97" width="102" height="294" fill="#f0f0f0"/>
+<text x="648" y="128" text-anchor="middle" font-size="19" font-weight="700" fill="#171717" >Turn 4</text>
+<rect x="615" y="252" width="66" height="21" fill="#222"/>
+<rect x="615" y="226" width="66" height="21" fill="#222"/>
+<text x="648" y="217" text-anchor="middle" font-size="19" font-weight="700" fill="#171717" >2</text>
+<text x="648" y="323" text-anchor="middle" font-size="22" font-weight="700" fill="#171717" >0</text>
+<text x="648" y="376" text-anchor="middle" font-size="21" font-weight="700" fill="#171717" >Due</text>
+<text x="30" y="204" text-anchor="start" font-size="21" font-weight="700" fill="#171717" >Skill counter</text>
+<text x="30" y="231" text-anchor="start" font-size="18" font-weight="400" fill="#555" >At the output hook</text>
+<text x="30" y="323" text-anchor="start" font-size="21" font-weight="700" fill="#171717" >Memory counter</text>
+<text x="30" y="376" text-anchor="start" font-size="21" font-weight="700" fill="#171717" >Both reviews</text>
+<path d="M26 274H734 M26 343H734" stroke="#aaa" stroke-width="1" fill="none"/>
+<text x="30" y="429" text-anchor="start" font-size="20" font-weight="400" fill="#171717" >Memory resets before the hook. Skills reset afterward.</text>
+</g></svg>

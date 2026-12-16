@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="447" viewBox="0 0 760 447" role="img" aria-labelledby="title desc">
+<title id="title">A comparison that loses the edit</title><desc id="desc">Before and after have equal skill names and different descriptions. The baseline compares only names. The patch compares the visible index rows.</desc>
+<rect width="760" height="447" fill="white"/>
+<g font-family="Arial, Liberation Sans, sans-serif" fill="#171717">
+<text x="28" y="39" text-anchor="start" font-size="26" font-weight="700" fill="#171717" >The answer depends on what you compare</text>
+<text x="28" y="70" text-anchor="start" font-size="19" font-weight="400" fill="#555" >The same two versions pass through both checks.</text>
+<text x="200" y="125" text-anchor="middle" font-size="23" font-weight="700" fill="#171717" >Original check</text>
+<rect x="32" y="149" width="336" height="70" fill="#f0f0f0"/>
+<text x="200" y="177" text-anchor="middle" font-size="20" font-weight="700" fill="#171717" >terraform-ops</text>
+<text x="200" y="203" text-anchor="middle" font-size="18" font-weight="400" fill="#555" >Name only</text>
+<rect x="32" y="259" width="336" height="70" fill="#f0f0f0"/>
+<text x="200" y="287" text-anchor="middle" font-size="20" font-weight="700" fill="#171717" >terraform-ops</text>
+<text x="200" y="313" text-anchor="middle" font-size="18" font-weight="400" fill="#555" >Name only</text>
+<path d="M200 220V252" stroke="#222" stroke-width="2" fill="none"/>
+<path transform="translate(200,255) rotate(90)" d="M0 0l-12 -6v12z"/>
+<path d="M200 330V362" stroke="#222" stroke-width="2" fill="none"/>
+<path transform="translate(200,365) rotate(90)" d="M0 0l-12 -6v12z"/>
+<text x="560" y="125" text-anchor="middle" font-size="23" font-weight="700" fill="#171717" >Proposed check</text>
+<rect x="392" y="149" width="336" height="70" fill="#f0f0f0"/>
+<text x="560" y="177" text-anchor="middle" font-size="20" font-weight="700" fill="#171717" >terraform-ops</text>
+<text x="560" y="203" text-anchor="middle" font-size="18" font-weight="400" fill="#555" >Plan infra.</text>
+<rect x="392" y="259" width="336" height="70" fill="#f0f0f0"/>
+<text x="560" y="287" text-anchor="middle" font-size="20" font-weight="700" fill="#171717" >terraform-ops</text>
+<text x="560" y="313" text-anchor="middle" font-size="18" font-weight="400" fill="#555" >Diagnose deployment rollbacks.</text>
+<path d="M560 220V252" stroke="#222" stroke-width="2" fill="none"/>
+<path transform="translate(560,255) rotate(90)" d="M0 0l-12 -6v12z"/>
+<path d="M560 330V362" stroke="#222" stroke-width="2" fill="none"/>
+<path transform="translate(560,365) rotate(90)" d="M0 0l-12 -6v12z"/>
+<rect x="32" y="369" width="336" height="46" fill="#ededed"/>
+<text x="200.0" y="399" text-anchor="middle" font-size="20" font-weight="700" fill="#222" >Equal   /   Stay silent</text>
+<rect x="392" y="369" width="336" height="46" fill="#1b1b1b"/>
+<text x="560.0" y="399" text-anchor="middle" font-size="20" font-weight="700" fill="white" >Different   /   Send note</text>
+</g></svg>

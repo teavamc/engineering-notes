@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="436" viewBox="0 0 760 436" role="img" aria-labelledby="title desc">
+<title id="title">One name, two descriptions</title><desc id="desc">The disk and fresh index say Diagnose deployment rollbacks. The old prompt still says Plan infra. No correction reached the next turn on the baseline.</desc>
+<rect width="760" height="436" fill="white"/>
+<g font-family="Arial, Liberation Sans, sans-serif" fill="#171717">
+<text x="28" y="39" text-anchor="start" font-size="26" font-weight="700" fill="#171717" >Which description reaches the next turn?</text>
+<text x="28" y="70" text-anchor="start" font-size="19" font-weight="400" fill="#555" >One skill, terraform-ops, on the original revision f62d4c15</text>
+<rect x="26" y="100" width="708" height="66" fill="#f1f1f1"/>
+<text x="45" y="141" text-anchor="start" font-size="21" font-weight="700" fill="#222" >Edited file</text>
+<text x="265" y="141" text-anchor="start" font-size="23" font-weight="400" fill="#222" >Diagnose deployment rollbacks.</text>
+<rect x="26" y="178" width="708" height="66" fill="#f1f1f1"/>
+<text x="45" y="219" text-anchor="start" font-size="21" font-weight="700" fill="#222" >Fresh index</text>
+<text x="265" y="219" text-anchor="start" font-size="23" font-weight="400" fill="#222" >Diagnose deployment rollbacks.</text>
+<rect x="26" y="256" width="708" height="66" fill="#f1f1f1"/>
+<text x="45" y="297" text-anchor="start" font-size="21" font-weight="700" fill="#222" >Cached prompt</text>
+<text x="265" y="297" text-anchor="start" font-size="23" font-weight="400" fill="#222" >Plan infra.</text>
+<rect x="26" y="334" width="708" height="66" fill="#202020"/>
+<text x="45" y="375" text-anchor="start" font-size="21" font-weight="700" fill="white" >Next turn note</text>
+<text x="265" y="375" text-anchor="start" font-size="23" font-weight="400" fill="white" >Empty</text>
+</g></svg>

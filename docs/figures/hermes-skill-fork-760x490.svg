@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="490" viewBox="0 0 760 490" role="img" aria-labelledby="title desc">
+<title id="title">A bounded review fork</title><desc id="desc">A completed turn may start a review of a snapshot. That fork can patch a skill, but cannot recursively trigger another automatic review. A later turn compares its index with the stored prompt.</desc>
+<rect width="760" height="490" fill="white"/>
+<g font-family="Arial, Liberation Sans, sans-serif" fill="#171717">
+<text x="28" y="39" text-anchor="start" font-size="26" font-weight="700" fill="#171717" >What survives the review?</text>
+<text x="28" y="70" text-anchor="start" font-size="19" font-weight="400" fill="#555" >The two paths meet again at the next index check.</text>
+<rect x="26" y="106" width="295" height="80" fill="#f0f0f0"/>
+<text x="173.5" y="138" text-anchor="middle" font-size="22" font-weight="700" fill="#171717" >Conversation</text>
+<text x="173.5" y="166" text-anchor="middle" font-size="18" font-weight="400" fill="#444" >A turn finishes</text>
+<rect x="439" y="106" width="295" height="80" fill="#202020"/>
+<text x="586.5" y="138" text-anchor="middle" font-size="22" font-weight="700" fill="white" >Background review</text>
+<text x="586.5" y="166" text-anchor="middle" font-size="18" font-weight="400" fill="#eee" >Inspect a snapshot</text>
+<path d="M321 146H430" stroke="#222" stroke-width="2" fill="none"/>
+<path transform="translate(433,146) rotate(0)" d="M0 0l-12 -6v12z"/>
+<text x="380" y="131" text-anchor="middle" font-size="17" font-weight="400" fill="#171717" >If due</text>
+<path d="M586 186V238" stroke="#222" stroke-width="2" fill="none"/>
+<path transform="translate(586,241) rotate(90)" d="M0 0l-12 -6v12z"/>
+<text x="604" y="220" text-anchor="start" font-size="17" font-weight="400" fill="#171717" >If useful</text>
+<rect x="439" y="246" width="295" height="80" fill="#f0f0f0"/>
+<text x="586.5" y="278" text-anchor="middle" font-size="22" font-weight="700" fill="#171717" >Skill store</text>
+<text x="586.5" y="306" text-anchor="middle" font-size="18" font-weight="400" fill="#444" >Write a revision</text>
+<path d="M173 186V238" stroke="#222" stroke-width="2" fill="none"/>
+<path transform="translate(173,241) rotate(90)" d="M0 0l-12 -6v12z"/>
+<rect x="26" y="246" width="295" height="80" fill="#f0f0f0"/>
+<text x="173.5" y="278" text-anchor="middle" font-size="22" font-weight="700" fill="#171717" >Cached prompt</text>
+<text x="173.5" y="306" text-anchor="middle" font-size="18" font-weight="400" fill="#444" >Keep the original index</text>
+<path d="M173 326V363H586V326" stroke="#222" stroke-width="2" fill="none"/>
+<path d="M380 363V393" stroke="#222" stroke-width="2" fill="none"/>
+<path transform="translate(380,396) rotate(90)" d="M0 0l-12 -6v12z"/>
+<rect x="140" y="400" width="480" height="46" fill="#1b1b1b"/>
+<text x="380.0" y="430" text-anchor="middle" font-size="20" font-weight="700" fill="white" >Next turn compares the two views</text>
+</g></svg>
