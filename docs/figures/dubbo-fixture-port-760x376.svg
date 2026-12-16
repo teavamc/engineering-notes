@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="376" viewBox="0 0 760 376" role="img" aria-labelledby="title desc">
+<title id="title">Which port failed last?</title><desc id="desc">In a local test only Green was misdirected. Blue responded, then its port appeared in an error after cleanup began.</desc>
+<rect width="760" height="376" fill="white"/>
+<g font-family="Arial, Liberation Sans, sans-serif" fill="#171717">
+<text x="26" y="37" text-anchor="start" font-size="24" font-weight="700" fill="#171717" >The last error named the healthy port</text>
+<text x="26" y="65" text-anchor="start" font-size="17" font-weight="400" fill="#555" >Controlled run with one incorrect EDS port</text>
+<text x="274" y="112" text-anchor="middle" font-size="24" font-weight="700" fill="#171717" >Blue</text>
+<text x="571" y="112" text-anchor="middle" font-size="24" font-weight="700" fill="#171717" >Green</text>
+<rect x="18" y="129" width="724" height="55" fill="#eee"/>
+<text x="30" y="164" text-anchor="start" font-size="19" font-weight="700" fill="#171717" >EDS</text>
+<text x="274" y="164" text-anchor="middle" font-size="20" font-weight="400" fill="#171717" >Correct port</text>
+<text x="571" y="164" text-anchor="middle" font-size="20" font-weight="400" fill="#171717" >Unused port</text>
+<rect x="18" y="188" width="724" height="55" fill="#fafafa"/>
+<text x="30" y="223" text-anchor="start" font-size="19" font-weight="700" fill="#171717" >Metadata</text>
+<text x="274" y="223" text-anchor="middle" font-size="20" font-weight="400" fill="#171717" >Handler called</text>
+<text x="571" y="223" text-anchor="middle" font-size="20" font-weight="400" fill="#171717" >No handler call</text>
+<rect x="18" y="247" width="724" height="55" fill="#eee"/>
+<text x="30" y="282" text-anchor="start" font-size="19" font-weight="700" fill="#171717" >5 seconds</text>
+<text x="442" y="282" text-anchor="middle" font-size="20" font-weight="400" fill="#171717" >One published instance across both endpoints</text>
+<text x="571" y="282" text-anchor="middle" font-size="20" font-weight="400" fill="#171717" ></text>
+<rect x="18" y="306" width="724" height="55" fill="#fafafa"/>
+<text x="30" y="341" text-anchor="start" font-size="19" font-weight="700" fill="#171717" >Cleanup</text>
+<text x="274" y="341" text-anchor="middle" font-size="20" font-weight="700" fill="#171717" >Connection error</text>
+<text x="571" y="341" text-anchor="middle" font-size="20" font-weight="400" fill="#171717" ></text>
+</g></svg>
