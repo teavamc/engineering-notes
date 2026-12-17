@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="410" viewBox="0 0 760 410" role="img" aria-labelledby="title desc">
+<title id="title">Go receives just the reply from each result</title>
+<desc id="desc">Go allocation per timeline request for 100 runs, in MB. The response is 55,602 bytes in every case. Median of seven calls per output size.</desc>
+<rect width="760" height="410" fill="white"/>
+<g font-family="Liberation Sans, Arial, sans-serif" fill="#111">
+<text x="32" y="37" font-size="17" font-weight="700" text-anchor="start" fill="#555">TIMELINE   /   AFTER</text>
+<text x="728" y="37" font-size="17" font-weight="400" text-anchor="end" fill="#555">100 runs   ·   PostgreSQL 17</text>
+<text x="32" y="81" font-size="30" font-weight="700" text-anchor="start" fill="#111">Go receives just the reply from each result</text>
+<path d="M32 103H728" stroke="#bbb"/>
+<text x="32" y="134" font-size="18" font-weight="700" text-anchor="start" fill="#111">Output per run</text>
+<text x="205" y="134" font-size="18" font-weight="700" text-anchor="start" fill="#111">Go allocation per request</text>
+<text x="728" y="134" font-size="18" font-weight="700" text-anchor="end" fill="#111">Median</text>
+<text x="32" y="172" font-size="21" font-weight="400" text-anchor="start" fill="#111">Empty</text>
+<rect x="205" y="153" width="385.00" height="22" fill="#eee"/>
+<rect x="205" y="153" width="15.53" height="22" fill="#626262"/>
+<text x="728" y="172" font-size="21" font-weight="400" text-anchor="end" fill="#111">1.21 MB</text>
+<text x="32" y="216" font-size="21" font-weight="400" text-anchor="start" fill="#111">8 KiB</text>
+<rect x="205" y="197" width="385.00" height="22" fill="#eee"/>
+<rect x="205" y="197" width="15.53" height="22" fill="#626262"/>
+<text x="728" y="216" font-size="21" font-weight="400" text-anchor="end" fill="#111">1.21 MB</text>
+<text x="32" y="260" font-size="21" font-weight="700" text-anchor="start" fill="#111">64 KiB</text>
+<rect x="205" y="241" width="385.00" height="22" fill="#eee"/>
+<rect x="205" y="241" width="15.53" height="22" fill="#111"/>
+<text x="728" y="260" font-size="21" font-weight="700" text-anchor="end" fill="#111">1.21 MB</text>
+<text x="32" y="304" font-size="21" font-weight="400" text-anchor="start" fill="#111">128 KiB</text>
+<rect x="205" y="285" width="385.00" height="22" fill="#eee"/>
+<rect x="205" y="285" width="15.53" height="22" fill="#626262"/>
+<text x="728" y="304" font-size="21" font-weight="400" text-anchor="end" fill="#111">1.21 MB</text>
+<text x="205" y="345" font-size="16" font-weight="400" text-anchor="start" fill="#555">0</text>
+<text x="590" y="345" font-size="16" font-weight="400" text-anchor="end" fill="#555">30 MB</text>
+<path d="M32 360H728" stroke="#bbb"/>
+<text x="32" y="392" font-size="21" font-weight="400" text-anchor="start" fill="#111">Response at every size</text>
+<text x="728" y="392" font-size="22" font-weight="700" text-anchor="end" fill="#111">55,602 bytes</text>
+</g>
+</svg>
