@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="230" viewBox="0 0 760 230" role="img" aria-labelledby="title desc">
+<title id="title">Before · Two order IDs reached Dubbo but disappeared from the MCP reply</title><desc id="desc">Before the patch, Triple over HTTP/1.1 with 19 array cases per JDK. Replies preserving RPC values — 0 of 38. Two-ID lookup — Array identity text.</desc>
+<rect width="760" height="230" fill="white"/>
+<g font-family="Arial, sans-serif" fill="#171717">
+<text x="30" y="36" font-size="17" font-weight="700">BEFORE   /   Apache Dubbo #16752</text>
+<text x="30" y="74" font-size="22" font-weight="400">Triple over HTTP/1.1 with 19 array cases per JDK</text>
+<path d="M30 96H730" stroke="#999"/>
+<rect x="383" y="111" width="347" height="100" rx="6" fill="#eee" stroke="#333"/>
+<text x="32" y="143" font-size="17" font-weight="400">Replies preserving RPC values</text>
+<text x="32" y="186" font-size="26" font-weight="700">0 of 38</text>
+<text x="400" y="143" font-size="18" font-weight="700">Two-ID lookup</text>
+<text x="400" y="182" font-size="20" font-weight="400">Array identity text</text>
+</g></svg>
