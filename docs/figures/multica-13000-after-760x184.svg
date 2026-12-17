@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 184" width="760" height="184" role="img" aria-labelledby="title desc">
+  <title id="title">Mine · old comment · after</title>
+  <desc id="desc">1 matching call · 6 buffer accesses · 0.019 ms sql execution</desc>
+  <rect width="760" height="184" fill="white"/>
+  <g font-family="Liberation Sans, Arial, sans-serif" fill="#181818">
+    <text x="24" y="34" font-size="18" font-weight="bold">AFTER   /   Mine · old comment</text>
+    <path d="M24 52H736 M254 74V158 M506 74V158" stroke="#aaa"/>
+    <text x="130" y="111" font-size="32" text-anchor="middle" font-weight="bold">1</text>
+    <text x="130" y="145" font-size="20" text-anchor="middle" fill="#484848">Matching call</text>
+    <text x="380" y="111" font-size="32" text-anchor="middle" font-weight="bold">6</text>
+    <text x="380" y="145" font-size="20" text-anchor="middle" fill="#484848">Buffer accesses</text>
+    <text x="630" y="111" font-size="32" text-anchor="middle" font-weight="bold">0.019 ms</text>
+    <text x="630" y="145" font-size="20" text-anchor="middle" fill="#484848">SQL execution</text>
+  </g>
+</svg>
