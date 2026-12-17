@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="368" viewBox="0 0 760 368" role="img" aria-labelledby="title desc">
+<title id="title">Where the regression test stops time</title><desc id="desc">Two IDs enter the store. A real Lua script removes first. Before delivery, one remains. After cancellation the old code made no delete call. With the patch the fake manager records first. Both runs retain second.</desc>
+<defs><marker id="a" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0L7 3.5L0 7Z" fill="#222"/></marker></defs>
+<rect width="760" height="368" fill="white"/>
+<rect x="20" y="15" width="230" height="56" rx="6" fill="#f2f2f2"/>
+<text x="135.0" y="50.0" font-family="Arial, sans-serif" font-size="21" font-weight="700" fill="#222" text-anchor="middle">first + second</text>
+<path d="M258 43 L311 43" stroke="#222" stroke-width="2" marker-end="url(#a)"/>
+<rect x="322" y="15" width="418" height="56" rx="6" fill="#f2f2f2"/>
+<text x="531.0" y="50.0" font-family="Arial, sans-serif" font-size="21" font-weight="700" fill="#222" text-anchor="middle">Redis removes first</text>
+<path d="M530 72 L530 101" stroke="#222" stroke-width="2" marker-end="url(#a)"/>
+<rect x="20" y="108" width="720" height="58" rx="6" fill="#222"/>
+<text x="380.0" y="144.0" font-family="Arial, sans-serif" font-size="21" font-weight="700" fill="white" text-anchor="middle">Hold the reply. One ID remains. Trigger cancellation.</text>
+<path d="M192 166 L192 204" stroke="#222" stroke-width="2" marker-end="url(#a)"/>
+<text x="192" y="235" font-family="Arial, sans-serif" font-size="22" font-weight="700" fill="#222" text-anchor="middle">Original PR</text>
+<rect x="22" y="254" width="340" height="52" rx="6" fill="#f2f2f2"/>
+<text x="192.0" y="287.0" font-family="Arial, sans-serif" font-size="21" font-weight="700" fill="#222" text-anchor="middle">No delete attempt</text>
+<text x="192" y="342" font-family="Arial, sans-serif" font-size="20" font-weight="400" fill="#222" text-anchor="middle">Next claim returns second</text>
+<path d="M568 166 L568 204" stroke="#222" stroke-width="2" marker-end="url(#a)"/>
+<text x="568" y="235" font-family="Arial, sans-serif" font-size="22" font-weight="700" fill="#222" text-anchor="middle">Revised PR</text>
+<rect x="398" y="254" width="340" height="52" rx="6" fill="#f2f2f2"/>
+<text x="568.0" y="287.0" font-family="Arial, sans-serif" font-size="21" font-weight="700" fill="#222" text-anchor="middle">kill_sandbox(first)</text>
+<text x="568" y="342" font-family="Arial, sans-serif" font-size="20" font-weight="400" fill="#222" text-anchor="middle">Next claim returns second</text>
+</svg>

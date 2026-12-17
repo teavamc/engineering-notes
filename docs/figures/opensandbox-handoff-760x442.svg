@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="442" viewBox="0 0 760 442" role="img" aria-labelledby="title desc">
+<title id="title">The missing handoff</title><desc id="desc">The store has removed first. The test holds the reply before the SDK sees it. Shutdown cancels the waiting caller before it can ask the manager to delete first.</desc>
+<defs><marker id="a" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0L7 3.5L0 7Z" fill="#222"/></marker></defs>
+<rect width="760" height="442" fill="white"/>
+<rect x="25" y="14" width="200" height="48" rx="6" fill="#f2f2f2"/>
+<text x="125.0" y="45.0" font-family="Arial, sans-serif" font-size="21" font-weight="700" fill="#222" text-anchor="middle">Pool</text>
+<path d="M125 62 L125 329" stroke="#999" stroke-width="1" />
+<rect x="280" y="14" width="200" height="48" rx="6" fill="#f2f2f2"/>
+<text x="380.0" y="45.0" font-family="Arial, sans-serif" font-size="21" font-weight="700" fill="#222" text-anchor="middle">Redis client</text>
+<path d="M380 62 L380 329" stroke="#999" stroke-width="1" />
+<rect x="535" y="14" width="200" height="48" rx="6" fill="#f2f2f2"/>
+<text x="635.0" y="45.0" font-family="Arial, sans-serif" font-size="21" font-weight="700" fill="#222" text-anchor="middle">Redis server</text>
+<path d="M635 62 L635 329" stroke="#999" stroke-width="1" />
+<text x="252.5" y="96" font-family="Arial, sans-serif" font-size="21" font-weight="400" fill="#222" text-anchor="middle">Take idle ID</text>
+<path d="M125 108 L380 108" stroke="#222" stroke-width="2" marker-end="url(#a)"/>
+<text x="507.5" y="154" font-family="Arial, sans-serif" font-size="21" font-weight="400" fill="#222" text-anchor="middle">Run Lua</text>
+<path d="M380 166 L635 166" stroke="#222" stroke-width="2" marker-end="url(#a)"/>
+<text x="507.5" y="244" font-family="Arial, sans-serif" font-size="21" font-weight="400" fill="#222" text-anchor="middle">Return first</text>
+<path d="M635 256 L380 256" stroke="#222" stroke-width="2" marker-end="url(#a)"/>
+<rect x="532" y="181" width="206" height="40" rx="6" fill="#f2f2f2"/>
+<text x="635.0" y="208.0" font-family="Arial, sans-serif" font-size="21" font-weight="700" fill="#222" text-anchor="middle">ID removed</text>
+<rect x="258" y="279" width="244" height="50" rx="6" fill="#222"/>
+<text x="380.0" y="311.0" font-family="Arial, sans-serif" font-size="21" font-weight="700" fill="white" text-anchor="middle">Test holds reply</text>
+<rect x="18" y="279" width="212" height="50" rx="6" fill="#f2f2f2"/>
+<text x="124.0" y="311.0" font-family="Arial, sans-serif" font-size="21" font-weight="700" fill="#222" text-anchor="middle">Caller cancelled</text>
+<text x="380" y="368" font-family="Arial, sans-serif" font-size="21" font-weight="700" fill="#222" text-anchor="middle">The SDK never gets the ID</text>
+<rect x="25" y="392" width="710" height="44" rx="6" fill="#f2f2f2"/>
+<text x="380.0" y="421.0" font-family="Arial, sans-serif" font-size="21" font-weight="700" fill="#222" text-anchor="middle">Calls to kill_sandbox for first = 0</text>
+</svg>
