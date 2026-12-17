@@ -1,5 +1,7 @@
 # Why PostgreSQL filtered 995,000 rows to read 10,000 Multica messages
 
+[Multica #12976](https://github.com/multica-ai/multica/pull/12976) · [Multica #12977](https://github.com/multica-ai/multica/pull/12977)
+
 The number that convinced me was 995,000. I could account for every row with a pencil.
 
 I read a chat session in pages of 50, newest first. On page one there was nothing to skip. On page two PostgreSQL threw away 50 messages I'd already read. On page three it threw away 100. By the time I asked for the last 50 messages, it had to get past the other 9,950.

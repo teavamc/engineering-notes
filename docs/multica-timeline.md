@@ -1,5 +1,7 @@
 # Why a 55,602-byte Multica timeline allocated 15 MB
 
+[Multica #12975](https://github.com/multica-ai/multica/pull/12975)
+
 I doubled the output of every agent run on an issue. The timeline came back byte for byte identical. The median Go allocation per request went up by 13.75 MB.
 
 That was the useful part of this experiment. I could make a refresh more expensive by changing text that nobody reading the timeline would ever see.
