@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="230" viewBox="0 0 760 230" role="img" aria-labelledby="title desc">
+<title id="title">Before · A 43-byte acknowledgement blocked Java MCP initialization</title><desc id="desc">Before the patch, Two SDK configurations on JDK 17 and 21. Notification response — 200 · 43 bytes. Clients initialized — 0 of 4.</desc>
+<rect width="760" height="230" fill="white"/>
+<g font-family="Arial, sans-serif" fill="#171717">
+<text x="30" y="36" font-size="17" font-weight="700">BEFORE   /   Apache Dubbo #16748</text>
+<text x="30" y="74" font-size="22" font-weight="400">Two SDK configurations on JDK 17 and 21</text>
+<path d="M30 96H730" stroke="#999"/>
+<rect x="383" y="111" width="347" height="100" rx="6" fill="#eee" stroke="#333"/>
+<text x="32" y="143" font-size="17" font-weight="400">Notification response</text>
+<text x="32" y="186" font-size="26" font-weight="700">200 · 43 bytes</text>
+<text x="400" y="143" font-size="18" font-weight="700">Clients initialized</text>
+<text x="400" y="182" font-size="20" font-weight="400">0 of 4</text>
+</g></svg>

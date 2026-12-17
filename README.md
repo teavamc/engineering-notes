@@ -25,6 +25,9 @@ An RPC framework for building and running Java microservices.
 
 [Upstream repository](https://github.com/apache/dubbo)
 
+- 2026-12-17 · [#16750 — Twenty completed tool calls lost their HTTP/2 replies](https://github.com/teavamc/engineering-notes/wiki/dubbo-PR-16750)
+- 2026-12-17 · [#16748 — A 43-byte acknowledgement blocked Java MCP initialization](https://github.com/teavamc/engineering-notes/wiki/dubbo-PR-16748)
+- 2026-12-17 · [#16747 — Adding a second Dubbo tool hid an inherited lookup](https://github.com/teavamc/engineering-notes/wiki/dubbo-PR-16747)
 - 2026-12-16 · [#16735 — Why the xDS retry fixture timed out before its first update](https://github.com/teavamc/engineering-notes/wiki/dubbo-PR-16735)
 - 2026-12-16 · [#16733 — Three metadata writes and a wait that stopped after one](https://github.com/teavamc/engineering-notes/wiki/dubbo-PR-16733)
 - 2026-12-16 · [#16731 — Why an empty xDS directory was too early to read the error](https://github.com/teavamc/engineering-notes/wiki/dubbo-PR-16731)
@@ -52,6 +55,21 @@ An evaluation and optimization toolkit for improving Hermes skills across runs.
 [Upstream repository](https://github.com/NousResearch/hermes-agent-self-evolution)
 
 - 2026-12-16 · [#354 — A winning skill left the next probe without an anchor](https://github.com/teavamc/engineering-notes/wiki/hermes-agent-self-evolution-PR-354)
+
+## [Multica](https://github.com/teavamc/engineering-notes/wiki/multica)
+
+A platform for coordinating work across issues, conversations and agent runs.
+
+[Upstream repository](https://github.com/multica-ai/multica)
+
+- 2026-12-17 · [#12977 — Manual unread markers scanned 50,000 comments for empty links](https://github.com/teavamc/engineering-notes/wiki/multica-PR-12977)
+- 2026-12-17 · [#12976 — Reading 10,000 messages discarded 995,000 rows](https://github.com/teavamc/engineering-notes/wiki/multica-PR-12976)
+- 2026-12-17 · [#12975 — A 55,602-byte timeline allocated 15.47 MB in Go](https://github.com/teavamc/engineering-notes/wiki/multica-PR-12975)
+- 2026-12-17 · [#12968 — A batch preview walked the same parent path 100 times](https://github.com/teavamc/engineering-notes/wiki/multica-PR-12968)
+- 2026-12-17 · [#12967 — Preparing 100 replies for an agent took 300 queries](https://github.com/teavamc/engineering-notes/wiki/multica-PR-12967)
+- 2026-12-17 · [#12964 — A 51-thread page kept fetching 2,000 summaries](https://github.com/teavamc/engineering-notes/wiki/multica-PR-12964)
+- 2026-12-17 · [#12962 — One private project triggered 500 search sync lookups](https://github.com/teavamc/engineering-notes/wiki/multica-PR-12962)
+- 2026-12-17 · [#12961 — Older replies slowed down the newest page of a thread](https://github.com/teavamc/engineering-notes/wiki/multica-PR-12961)
 
 ## [OpenSandbox](https://github.com/teavamc/engineering-notes/wiki/opensandbox)
 

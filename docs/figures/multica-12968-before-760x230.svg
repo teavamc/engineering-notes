@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="230" viewBox="0 0 760 230" role="img" aria-labelledby="title desc">
+<title id="title">Before · A batch preview walked the same parent path 100 times</title><desc id="desc">Before the patch, Preview of 100 issues under one parent at depth ten. Parent queries — 1,100. Median handler time — 79.8 ms.</desc>
+<rect width="760" height="230" fill="white"/>
+<g font-family="Arial, sans-serif" fill="#171717">
+<text x="30" y="36" font-size="17" font-weight="700">BEFORE   /   Multica #12968</text>
+<text x="30" y="74" font-size="22" font-weight="400">Preview of 100 issues under one parent at depth ten</text>
+<path d="M30 96H730" stroke="#999"/>
+<rect x="383" y="111" width="347" height="100" rx="6" fill="#eee" stroke="#333"/>
+<text x="32" y="143" font-size="17" font-weight="400">Parent queries</text>
+<text x="32" y="186" font-size="26" font-weight="700">1,100</text>
+<text x="400" y="143" font-size="18" font-weight="700">Median handler time</text>
+<text x="400" y="182" font-size="20" font-weight="400">79.8 ms</text>
+</g></svg>

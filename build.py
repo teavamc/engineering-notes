@@ -8,6 +8,7 @@ from collections import defaultdict
 repo = "https://github.com/teavamc/engineering-notes"
 wiki_url = repo + "/wiki"
 project_descriptions = {
+    "multica": "A platform for coordinating work across issues, conversations and agent runs.",
     "hermes-agent": "An agent runtime with persistent sessions, scheduled work and reusable skills.",
     "hermes-agent-self-evolution": "An evaluation and optimization toolkit for improving Hermes skills across runs.",
     "deer-flow": "A multi-agent harness with goal tracking, background workers and persistent batches.",

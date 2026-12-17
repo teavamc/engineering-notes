@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="230" viewBox="0 0 760 230" role="img" aria-labelledby="title desc">
+<title id="title">Before · A 55,602-byte timeline allocated 15.47 MB in Go</title><desc id="desc">Before the patch, 100 runs at 64 KiB each, 55,602 response bytes. Go allocation per request — 15.47 MB. Median handler time — 107.15 ms.</desc>
+<rect width="760" height="230" fill="white"/>
+<g font-family="Arial, sans-serif" fill="#171717">
+<text x="30" y="36" font-size="17" font-weight="700">BEFORE   /   Multica #12975</text>
+<text x="30" y="74" font-size="22" font-weight="400">100 runs at 64 KiB each, 55,602 response bytes</text>
+<path d="M30 96H730" stroke="#999"/>
+<rect x="383" y="111" width="347" height="100" rx="6" fill="#eee" stroke="#333"/>
+<text x="32" y="143" font-size="17" font-weight="400">Go allocation per request</text>
+<text x="32" y="186" font-size="26" font-weight="700">15.47 MB</text>
+<text x="400" y="143" font-size="18" font-weight="700">Median handler time</text>
+<text x="400" y="182" font-size="20" font-weight="400">107.15 ms</text>
+</g></svg>
