@@ -1,0 +1,86 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="452" viewBox="0 0 760 452" role="img" aria-labelledby="title desc">
+<title id="title">Completed lookups and matching results</title>
+<desc id="desc">Each row records twenty completed provider calls. Only the fix with lowercase names and no Connection field delivers all twenty results.</desc>
+<defs><marker id="tip" markerWidth="7" markerHeight="7" refX="6.5" refY="3.5" orient="auto"><path d="M0 0L7 3.5L0 7Z" fill="#202020"/></marker></defs>
+<rect width="760" height="452" fill="#fff"/>
+<text x="22" y="37" font-family="Arial, sans-serif" font-size="28" font-weight="700" fill="#171717" text-anchor="start">20 provider returns per configuration</text>
+<text x="22" y="69" font-family="Arial, sans-serif" font-size="20" font-weight="400" fill="#494949" text-anchor="start">Each circle represents one call. A filled circle means its result arrived.</text>
+<text x="369" y="117" font-family="Arial, sans-serif" font-size="21" font-weight="700" fill="#171717" text-anchor="middle">JDK 17</text>
+<text x="589" y="117" font-family="Arial, sans-serif" font-size="21" font-weight="700" fill="#171717" text-anchor="middle">JDK 21</text>
+<path d="M20 130L740 130" fill="none" stroke="#bbbbbb" stroke-width="1"/>
+<text x="21" y="167" font-family="Arial, sans-serif" font-size="22" font-weight="700" fill="#171717" text-anchor="start">Original</text>
+<text x="21" y="199" font-family="Arial, sans-serif" font-size="19" font-weight="400" fill="#454545" text-anchor="start">Content-Type rejected</text>
+<circle cx="283.5" cy="162" r="6.6" fill="#fff" stroke="#191919" stroke-width="1.6"/>
+<circle cx="302.5" cy="162" r="6.6" fill="#fff" stroke="#191919" stroke-width="1.6"/>
+<circle cx="321.5" cy="162" r="6.6" fill="#fff" stroke="#191919" stroke-width="1.6"/>
+<circle cx="340.5" cy="162" r="6.6" fill="#fff" stroke="#191919" stroke-width="1.6"/>
+<circle cx="359.5" cy="162" r="6.6" fill="#fff" stroke="#191919" stroke-width="1.6"/>
+<circle cx="378.5" cy="162" r="6.6" fill="#fff" stroke="#191919" stroke-width="1.6"/>
+<circle cx="397.5" cy="162" r="6.6" fill="#fff" stroke="#191919" stroke-width="1.6"/>
+<circle cx="416.5" cy="162" r="6.6" fill="#fff" stroke="#191919" stroke-width="1.6"/>
+<circle cx="435.5" cy="162" r="6.6" fill="#fff" stroke="#191919" stroke-width="1.6"/>
+<circle cx="454.5" cy="162" r="6.6" fill="#fff" stroke="#191919" stroke-width="1.6"/>
+<text x="369" y="203" font-family="Arial, sans-serif" font-size="22" font-weight="700" fill="#171717" text-anchor="middle">0 / 10</text>
+<circle cx="503.5" cy="162" r="6.6" fill="#fff" stroke="#191919" stroke-width="1.6"/>
+<circle cx="522.5" cy="162" r="6.6" fill="#fff" stroke="#191919" stroke-width="1.6"/>
+<circle cx="541.5" cy="162" r="6.6" fill="#fff" stroke="#191919" stroke-width="1.6"/>
+<circle cx="560.5" cy="162" r="6.6" fill="#fff" stroke="#191919" stroke-width="1.6"/>
+<circle cx="579.5" cy="162" r="6.6" fill="#fff" stroke="#191919" stroke-width="1.6"/>
+<circle cx="598.5" cy="162" r="6.6" fill="#fff" stroke="#191919" stroke-width="1.6"/>
+<circle cx="617.5" cy="162" r="6.6" fill="#fff" stroke="#191919" stroke-width="1.6"/>
+<circle cx="636.5" cy="162" r="6.6" fill="#fff" stroke="#191919" stroke-width="1.6"/>
+<circle cx="655.5" cy="162" r="6.6" fill="#fff" stroke="#191919" stroke-width="1.6"/>
+<circle cx="674.5" cy="162" r="6.6" fill="#fff" stroke="#191919" stroke-width="1.6"/>
+<text x="589" y="203" font-family="Arial, sans-serif" font-size="22" font-weight="700" fill="#171717" text-anchor="middle">0 / 10</text>
+<path d="M20 231L740 231" fill="none" stroke="#bbbbbb" stroke-width="1"/>
+<text x="21" y="268" font-family="Arial, sans-serif" font-size="22" font-weight="700" fill="#171717" text-anchor="start">Lowercase only</text>
+<text x="21" y="300" font-family="Arial, sans-serif" font-size="19" font-weight="400" fill="#454545" text-anchor="start">connection rejected</text>
+<circle cx="283.5" cy="263" r="6.6" fill="#fff" stroke="#191919" stroke-width="1.6"/>
+<circle cx="302.5" cy="263" r="6.6" fill="#fff" stroke="#191919" stroke-width="1.6"/>
+<circle cx="321.5" cy="263" r="6.6" fill="#fff" stroke="#191919" stroke-width="1.6"/>
+<circle cx="340.5" cy="263" r="6.6" fill="#fff" stroke="#191919" stroke-width="1.6"/>
+<circle cx="359.5" cy="263" r="6.6" fill="#fff" stroke="#191919" stroke-width="1.6"/>
+<circle cx="378.5" cy="263" r="6.6" fill="#fff" stroke="#191919" stroke-width="1.6"/>
+<circle cx="397.5" cy="263" r="6.6" fill="#fff" stroke="#191919" stroke-width="1.6"/>
+<circle cx="416.5" cy="263" r="6.6" fill="#fff" stroke="#191919" stroke-width="1.6"/>
+<circle cx="435.5" cy="263" r="6.6" fill="#fff" stroke="#191919" stroke-width="1.6"/>
+<circle cx="454.5" cy="263" r="6.6" fill="#fff" stroke="#191919" stroke-width="1.6"/>
+<text x="369" y="304" font-family="Arial, sans-serif" font-size="22" font-weight="700" fill="#171717" text-anchor="middle">0 / 10</text>
+<circle cx="503.5" cy="263" r="6.6" fill="#fff" stroke="#191919" stroke-width="1.6"/>
+<circle cx="522.5" cy="263" r="6.6" fill="#fff" stroke="#191919" stroke-width="1.6"/>
+<circle cx="541.5" cy="263" r="6.6" fill="#fff" stroke="#191919" stroke-width="1.6"/>
+<circle cx="560.5" cy="263" r="6.6" fill="#fff" stroke="#191919" stroke-width="1.6"/>
+<circle cx="579.5" cy="263" r="6.6" fill="#fff" stroke="#191919" stroke-width="1.6"/>
+<circle cx="598.5" cy="263" r="6.6" fill="#fff" stroke="#191919" stroke-width="1.6"/>
+<circle cx="617.5" cy="263" r="6.6" fill="#fff" stroke="#191919" stroke-width="1.6"/>
+<circle cx="636.5" cy="263" r="6.6" fill="#fff" stroke="#191919" stroke-width="1.6"/>
+<circle cx="655.5" cy="263" r="6.6" fill="#fff" stroke="#191919" stroke-width="1.6"/>
+<circle cx="674.5" cy="263" r="6.6" fill="#fff" stroke="#191919" stroke-width="1.6"/>
+<text x="589" y="304" font-family="Arial, sans-serif" font-size="22" font-weight="700" fill="#171717" text-anchor="middle">0 / 10</text>
+<path d="M20 332L740 332" fill="none" stroke="#bbbbbb" stroke-width="1"/>
+<text x="21" y="369" font-family="Arial, sans-serif" font-size="22" font-weight="700" fill="#171717" text-anchor="start">Both changes</text>
+<text x="21" y="401" font-family="Arial, sans-serif" font-size="19" font-weight="400" fill="#454545" text-anchor="start">All results arrived</text>
+<circle cx="283.5" cy="364" r="6.6" fill="#191919" stroke="#191919" stroke-width="1.6"/>
+<circle cx="302.5" cy="364" r="6.6" fill="#191919" stroke="#191919" stroke-width="1.6"/>
+<circle cx="321.5" cy="364" r="6.6" fill="#191919" stroke="#191919" stroke-width="1.6"/>
+<circle cx="340.5" cy="364" r="6.6" fill="#191919" stroke="#191919" stroke-width="1.6"/>
+<circle cx="359.5" cy="364" r="6.6" fill="#191919" stroke="#191919" stroke-width="1.6"/>
+<circle cx="378.5" cy="364" r="6.6" fill="#191919" stroke="#191919" stroke-width="1.6"/>
+<circle cx="397.5" cy="364" r="6.6" fill="#191919" stroke="#191919" stroke-width="1.6"/>
+<circle cx="416.5" cy="364" r="6.6" fill="#191919" stroke="#191919" stroke-width="1.6"/>
+<circle cx="435.5" cy="364" r="6.6" fill="#191919" stroke="#191919" stroke-width="1.6"/>
+<circle cx="454.5" cy="364" r="6.6" fill="#191919" stroke="#191919" stroke-width="1.6"/>
+<text x="369" y="405" font-family="Arial, sans-serif" font-size="22" font-weight="700" fill="#171717" text-anchor="middle">10 / 10</text>
+<circle cx="503.5" cy="364" r="6.6" fill="#191919" stroke="#191919" stroke-width="1.6"/>
+<circle cx="522.5" cy="364" r="6.6" fill="#191919" stroke="#191919" stroke-width="1.6"/>
+<circle cx="541.5" cy="364" r="6.6" fill="#191919" stroke="#191919" stroke-width="1.6"/>
+<circle cx="560.5" cy="364" r="6.6" fill="#191919" stroke="#191919" stroke-width="1.6"/>
+<circle cx="579.5" cy="364" r="6.6" fill="#191919" stroke="#191919" stroke-width="1.6"/>
+<circle cx="598.5" cy="364" r="6.6" fill="#191919" stroke="#191919" stroke-width="1.6"/>
+<circle cx="617.5" cy="364" r="6.6" fill="#191919" stroke="#191919" stroke-width="1.6"/>
+<circle cx="636.5" cy="364" r="6.6" fill="#191919" stroke="#191919" stroke-width="1.6"/>
+<circle cx="655.5" cy="364" r="6.6" fill="#191919" stroke="#191919" stroke-width="1.6"/>
+<circle cx="674.5" cy="364" r="6.6" fill="#191919" stroke="#191919" stroke-width="1.6"/>
+<text x="589" y="405" font-family="Arial, sans-serif" font-size="22" font-weight="700" fill="#171717" text-anchor="middle">10 / 10</text>
+<path d="M20 433L740 433" fill="none" stroke="#bbbbbb" stroke-width="1"/>
+</svg>

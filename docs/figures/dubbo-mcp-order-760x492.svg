@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="492" viewBox="0 0 760 492" role="img" aria-labelledby="title desc">
+<title id="title">Order h2-731 on the original code</title>
+<desc id="desc">An HTTP/1.1 handshake lets a subsequent HTTP/2 call reach the lookup. The provider returns found-h2-731 but curl rejects Content-Type.</desc>
+<defs><marker id="tip" markerWidth="7" markerHeight="7" refX="6.5" refY="3.5" orient="auto"><path d="M0 0L7 3.5L0 7Z" fill="#202020"/></marker></defs>
+<rect width="760" height="492" fill="#fff"/>
+<text x="22" y="37" font-family="Arial, sans-serif" font-size="28" font-weight="700" fill="#171717" text-anchor="start">One lookup, observed at both ends</text>
+<text x="22" y="69" font-family="Arial, sans-serif" font-size="20" font-weight="400" fill="#494949" text-anchor="start">Order h2-731   /   One tools/call POST   /   Retries off</text>
+<rect x="20" y="91" width="184" height="48" rx="7" fill="#202020"/>
+<text x="112" y="122" font-family="Arial, sans-serif" font-size="22" font-weight="700" fill="white" text-anchor="middle">curl</text>
+<path d="M112 139L112 413" fill="none" stroke="#bbbbbb" stroke-width="1.5"/>
+<rect x="288" y="91" width="184" height="48" rx="7" fill="#202020"/>
+<text x="380" y="122" font-family="Arial, sans-serif" font-size="22" font-weight="700" fill="white" text-anchor="middle">Dubbo MCP</text>
+<path d="M380 139L380 413" fill="none" stroke="#bbbbbb" stroke-width="1.5"/>
+<rect x="556" y="91" width="184" height="48" rx="7" fill="#202020"/>
+<text x="648" y="122" font-family="Arial, sans-serif" font-size="22" font-weight="700" fill="white" text-anchor="middle">Provider</text>
+<path d="M648 139L648 413" fill="none" stroke="#bbbbbb" stroke-width="1.5"/>
+<text x="246.0" y="175" font-family="Arial, sans-serif" font-size="20" font-weight="700" fill="#171717" text-anchor="middle">HTTP/1.1 setup</text>
+<path d="M112 187L380 187" fill="none" stroke="#202020" stroke-width="2.4" marker-end="url(#tip)"/>
+<text x="246.0" y="221" font-family="Arial, sans-serif" font-size="20" font-weight="700" fill="#171717" text-anchor="middle">Session ready</text>
+<path d="M380 233L112 233" fill="none" stroke="#202020" stroke-width="2.4" marker-end="url(#tip)"/>
+<path d="M24 253L736 253" fill="none" stroke="#bbbbbb" stroke-width="1"/>
+<text x="246.0" y="283" font-family="Arial, sans-serif" font-size="20" font-weight="700" fill="#171717" text-anchor="middle">HTTP/2 call</text>
+<path d="M112 295L380 295" fill="none" stroke="#202020" stroke-width="2.4" marker-end="url(#tip)"/>
+<text x="514.0" y="319" font-family="Arial, sans-serif" font-size="20" font-weight="700" fill="#171717" text-anchor="middle">lookup(h2-731)</text>
+<path d="M380 331L648 331" fill="none" stroke="#202020" stroke-width="2.4" marker-end="url(#tip)"/>
+<text x="514.0" y="369" font-family="Arial, sans-serif" font-size="20" font-weight="700" fill="#171717" text-anchor="middle">found-h2-731</text>
+<path d="M648 381L380 381" fill="none" stroke="#202020" stroke-width="2.4" marker-end="url(#tip)"/>
+<text x="246.0" y="402" font-family="Arial, sans-serif" font-size="20" font-weight="700" fill="#171717" text-anchor="middle">Response headers</text>
+<path d="M380 414L112 414" fill="none" stroke="#202020" stroke-width="2.4" marker-end="url(#tip)"/>
+<circle cx="112" cy="414" r="6" fill="#191919" stroke="#191919" stroke-width="1.6"/>
+<rect x="20" y="431" width="720" height="50" rx="7" fill="#f1f1f1"/>
+<text x="380" y="463" font-family="Arial, sans-serif" font-size="22" font-weight="700" fill="#171717" text-anchor="middle">curl exits 92 before reading the result body.</text>
+</svg>

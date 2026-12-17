@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="430" viewBox="0 0 760 430" role="img" aria-labelledby="title desc">
+<title id="title">Does isError change whether curl receives the payload?</title>
+<desc id="desc">JDK 17. The original headers block all ten replies regardless of the flag. After the header fix the client receives ten replies per variant and can inspect the flag.</desc>
+<defs><marker id="tip" markerWidth="7" markerHeight="7" refX="6.5" refY="3.5" orient="auto"><path d="M0 0L7 3.5L0 7Z" fill="#202020"/></marker></defs>
+<rect width="760" height="430" fill="#fff"/>
+<text x="22" y="37" font-family="Arial, sans-serif" font-size="28" font-weight="700" fill="#171717" text-anchor="start">When can the client read isError?</text>
+<text x="22" y="69" font-family="Arial, sans-serif" font-size="20" font-weight="400" fill="#494949" text-anchor="start">JDK 17   /   Ten lookups per combination   /   All returned on the server</text>
+<text x="343" y="122" font-family="Arial, sans-serif" font-size="21" font-weight="700" fill="#171717" text-anchor="middle">Original headers</text>
+<text x="602" y="122" font-family="Arial, sans-serif" font-size="21" font-weight="700" fill="#171717" text-anchor="middle">With #16750</text>
+<text x="20" y="190" font-family="Arial, sans-serif" font-size="22" font-weight="700" fill="#171717" text-anchor="start">Original</text>
+<text x="20" y="218" font-family="Arial, sans-serif" font-size="20" font-weight="400" fill="#171717" text-anchor="start">tool adapter</text>
+<rect x="219" y="144" width="248" height="111" rx="7" fill="#f0f0f0"/>
+<text x="343" y="188" font-family="Arial, sans-serif" font-size="23" font-weight="700" fill="#191919" text-anchor="middle">0 received</text>
+<text x="343" y="224" font-family="Arial, sans-serif" font-size="20" font-weight="400" fill="#424242" text-anchor="middle">No flag to read</text>
+<rect x="478" y="144" width="248" height="111" rx="7" fill="#222"/>
+<text x="602" y="188" font-family="Arial, sans-serif" font-size="23" font-weight="700" fill="#fff" text-anchor="middle">10 received</text>
+<text x="602" y="224" font-family="Liberation Mono, monospace" font-size="20" font-weight="400" fill="#fff" text-anchor="middle">isError=true</text>
+<text x="20" y="314" font-family="Arial, sans-serif" font-size="22" font-weight="700" fill="#171717" text-anchor="start">With #16723</text>
+<text x="20" y="342" font-family="Arial, sans-serif" font-size="20" font-weight="400" fill="#171717" text-anchor="start">flag fix</text>
+<rect x="219" y="268" width="248" height="111" rx="7" fill="#f0f0f0"/>
+<text x="343" y="312" font-family="Arial, sans-serif" font-size="23" font-weight="700" fill="#191919" text-anchor="middle">0 received</text>
+<text x="343" y="348" font-family="Arial, sans-serif" font-size="20" font-weight="400" fill="#424242" text-anchor="middle">No flag to read</text>
+<rect x="478" y="268" width="248" height="111" rx="7" fill="#222"/>
+<text x="602" y="312" font-family="Arial, sans-serif" font-size="23" font-weight="700" fill="#fff" text-anchor="middle">10 received</text>
+<text x="602" y="348" font-family="Liberation Mono, monospace" font-size="20" font-weight="400" fill="#fff" text-anchor="middle">isError=false</text>
+<text x="380" y="416" font-family="Arial, sans-serif" font-size="20" font-weight="400" fill="#333" text-anchor="middle">Only the bottom right combines both patches.</text>
+</svg>

@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="490" viewBox="0 0 760 490" role="img" aria-labelledby="title desc">
+<title id="title">Four acknowledgements for the same notification</title>
+<desc id="desc">Only the last response lets this client proceed and satisfies the protocol requirement for an empty HTTP 202.</desc>
+<defs><marker id="tip" markerWidth="7" markerHeight="7" refX="6.5" refY="3.5" orient="auto"><path d="M0 0L7 3.5L0 7Z" fill="#202020"/></marker></defs>
+<rect width="760" height="490" fill="#fff"/>
+<text x="22" y="37" font-family="Arial, sans-serif" font-size="28" font-weight="700" fill="#171717" text-anchor="start">What did the Java client do next?</text>
+<text x="22" y="69" font-family="Arial, sans-serif" font-size="20" font-weight="400" fill="#494949" text-anchor="start">Same initialized notification   /   Four local HTTP/1.1 responses</text>
+<rect x="20" y="94" width="720" height="85" rx="7" fill="#f2f2f2"/>
+<text x="39" y="127" font-family="Arial, sans-serif" font-size="22" font-weight="700" fill="#171717" text-anchor="start">Original event</text>
+<text x="39" y="158" font-family="Arial, sans-serif" font-size="20" font-weight="400" fill="#414141" text-anchor="start">200  ·  43 bytes  ·  SSE</text>
+<path d="M436 108L436 165" fill="none" stroke="#aaa" stroke-width="1"/>
+<text x="464" y="127" font-family="Arial, sans-serif" font-size="22" font-weight="700" fill="#171717" text-anchor="start">Decode error</text>
+<text x="464" y="158" font-family="Arial, sans-serif" font-size="20" font-weight="400" fill="#414141" text-anchor="start">Unexpected JSON</text>
+<rect x="20" y="191" width="720" height="85" rx="7" fill="#f2f2f2"/>
+<text x="39" y="224" font-family="Arial, sans-serif" font-size="22" font-weight="700" fill="#171717" text-anchor="start">Only complete the stream</text>
+<text x="39" y="255" font-family="Arial, sans-serif" font-size="20" font-weight="400" fill="#414141" text-anchor="start">200  ·  0 bytes  ·  no type</text>
+<path d="M436 205L436 262" fill="none" stroke="#aaa" stroke-width="1"/>
+<text x="464" y="224" font-family="Arial, sans-serif" font-size="22" font-weight="700" fill="#171717" text-anchor="start">Listed tools</text>
+<text x="464" y="255" font-family="Arial, sans-serif" font-size="20" font-weight="400" fill="#414141" text-anchor="start">Wrong HTTP status</text>
+<rect x="20" y="288" width="720" height="85" rx="7" fill="#f2f2f2"/>
+<text x="39" y="321" font-family="Arial, sans-serif" font-size="22" font-weight="700" fill="#171717" text-anchor="start">Send 202, keep the type</text>
+<text x="39" y="352" font-family="Arial, sans-serif" font-size="20" font-weight="400" fill="#414141" text-anchor="start">202  ·  0 bytes  ·  SSE</text>
+<path d="M436 302L436 359" fill="none" stroke="#aaa" stroke-width="1"/>
+<text x="464" y="321" font-family="Arial, sans-serif" font-size="22" font-weight="700" fill="#171717" text-anchor="start">Timed out</text>
+<text x="464" y="352" font-family="Arial, sans-serif" font-size="20" font-weight="400" fill="#414141" text-anchor="start">Waited 20 seconds</text>
+<rect x="20" y="385" width="720" height="85" rx="7" fill="#202020"/>
+<text x="39" y="418" font-family="Arial, sans-serif" font-size="22" font-weight="700" fill="#fff" text-anchor="start">Clear the type as well</text>
+<text x="39" y="449" font-family="Arial, sans-serif" font-size="20" font-weight="400" fill="#e8e8e8" text-anchor="start">202  ·  0 bytes  ·  no type</text>
+<path d="M436 399L436 456" fill="none" stroke="#aaa" stroke-width="1"/>
+<text x="464" y="418" font-family="Arial, sans-serif" font-size="22" font-weight="700" fill="#fff" text-anchor="start">Listed tools</text>
+<text x="464" y="449" font-family="Arial, sans-serif" font-size="20" font-weight="400" fill="#e8e8e8" text-anchor="start">Empty 202 received</text>
+</svg>

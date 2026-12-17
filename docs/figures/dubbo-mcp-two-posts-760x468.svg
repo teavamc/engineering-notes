@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="468" viewBox="0 0 760 468" role="img" aria-labelledby="title desc">
+<title id="title">The two POSTs inside initialize()</title>
+<desc id="desc">The SDK receives a valid initialize result, then fails decoding the event sent in response to its initialized notification.</desc>
+<defs><marker id="tip" markerWidth="7" markerHeight="7" refX="6.5" refY="3.5" orient="auto"><path d="M0 0L7 3.5L0 7Z" fill="#202020"/></marker></defs>
+<rect width="760" height="468" fill="#fff"/>
+<text x="22" y="37" font-family="Arial, sans-serif" font-size="28" font-weight="700" fill="#171717" text-anchor="start">One call to initialize()</text>
+<text x="22" y="69" font-family="Arial, sans-serif" font-size="20" font-weight="400" fill="#494949" text-anchor="start">HTTP/1.1   /   Original Dubbo MCP provider</text>
+<rect x="21" y="93" width="192" height="46" rx="7" fill="#202020"/>
+<text x="117" y="123" font-family="Arial, sans-serif" font-size="22" font-weight="700" fill="white" text-anchor="middle">Java SDK</text>
+<path d="M117 139L117 386" fill="none" stroke="#bbbbbb" stroke-width="1.6"/>
+<rect x="547" y="93" width="192" height="46" rx="7" fill="#202020"/>
+<text x="643" y="123" font-family="Arial, sans-serif" font-size="22" font-weight="700" fill="white" text-anchor="middle">Triple server</text>
+<path d="M643 139L643 386" fill="none" stroke="#bbbbbb" stroke-width="1.6"/>
+<text x="380.0" y="174" font-family="Arial, sans-serif" font-size="21" font-weight="700" fill="#171717" text-anchor="middle">1    initialize</text>
+<path d="M117 186L643 186" fill="none" stroke="#202020" stroke-width="2.4" marker-end="url(#tip)"/>
+<text x="380.0" y="230" font-family="Arial, sans-serif" font-size="21" font-weight="700" fill="#171717" text-anchor="middle">Session ID and capabilities</text>
+<path d="M643 242L117 242" fill="none" stroke="#202020" stroke-width="2.4" marker-end="url(#tip)"/>
+<path d="M24 266L736 266" fill="none" stroke="#bbbbbb" stroke-width="1"/>
+<text x="380.0" y="301" font-family="Arial, sans-serif" font-size="21" font-weight="700" fill="#171717" text-anchor="middle">2    notifications/initialized</text>
+<path d="M117 313L643 313" fill="none" stroke="#202020" stroke-width="2.4" marker-end="url(#tip)"/>
+<text x="380.0" y="357" font-family="Arial, sans-serif" font-size="21" font-weight="700" fill="#171717" text-anchor="middle">200 OK   ·   43-byte SSE body</text>
+<path d="M643 369L117 369" fill="none" stroke="#202020" stroke-width="2.4" marker-end="url(#tip)"/>
+<rect x="20" y="389" width="720" height="63" rx="7" fill="#f1f1f1"/>
+<text x="380" y="428" font-family="Arial, sans-serif" font-size="23" font-weight="700" fill="#171717" text-anchor="middle">The decoder rejects the event. The SDK stops here.</text>
+</svg>
