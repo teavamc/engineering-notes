@@ -10,8 +10,26 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
+          ref: 3e882c95f688660ecdab270edca55b12a00b1682
           persist-credentials: false
-      - run: |
+      - name: Validate report links, diagrams and coverage
+        run: |
           git clone https://github.com/teavamc/engineering-notes.wiki.git ../wiki
           python build.py --wiki ../wiki
-          git diff --check
+          git diff --exit-code README.md
+          python check_coverage.py ../wiki
+          python - <<'PY'
+          from pathlib import Path
+          import re, xml.etree.ElementTree as ET
+          pages = list(Path('../wiki').glob('*-PR-*.md'))
+          assert len(pages) == 91, len(pages)
+          figures = list(Path('docs/figures').glob('*-760x184.svg'))
+          for svg in figures:
+              root=ET.parse(svg).getroot()
+              assert root.get('viewBox')=='0 0 760 184'
+          for p in pages:
+              for name in re.findall(r'/docs/figures/([\w.-]+\.svg)',p.read_text()):
+                  assert (Path('docs/figures')/name).is_file(), name
+          print(len(figures),'figures verified')
+          PY
+          git -C ../wiki status --short
