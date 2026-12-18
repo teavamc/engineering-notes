@@ -8,6 +8,28 @@ How the bug showed up, what changed, and how I checked the fix.
 
 [Read the GitHub Wiki](https://github.com/teavamc/engineering-notes/wiki)
 
+## [AgentTeams](https://github.com/teavamc/engineering-notes/wiki/agent-teams)
+
+A system for coordinating agent assignments, progress reports and task recovery.
+
+[Upstream repository](https://github.com/agentscope-ai/AgentTeams)
+
+- 2026-12-18 · [#1940 — A second Matrix room outlasted the history round](https://github.com/teavamc/engineering-notes/wiki/agent-teams-PR-1940)
+- 2026-12-18 · [#1939 — Deleted tasks occupied every recovery cache slot](https://github.com/teavamc/engineering-notes/wiki/agent-teams-PR-1939)
+- 2026-12-18 · [#1938 — Two successful progress reports left one note in history](https://github.com/teavamc/engineering-notes/wiki/agent-teams-PR-1938)
+- 2026-12-18 · [#1937 — A reassignment retry notified Bob but left Alice in the plan](https://github.com/teavamc/engineering-notes/wiki/agent-teams-PR-1937)
+- 2026-12-18 · [#1936 — A cancelled assignment still emitted task completion](https://github.com/teavamc/engineering-notes/wiki/agent-teams-PR-1936)
+
+## [AgentScope](https://github.com/teavamc/engineering-notes/wiki/agentscope)
+
+A framework for building agents with tools, sessions and external execution.
+
+[Upstream repository](https://github.com/agentscope-ai/agentscope)
+
+- 2026-12-18 · [#4895 — A 20-session page waited for every indexed Redis record](https://github.com/teavamc/engineering-notes/wiki/agentscope-PR-4895)
+- 2026-12-18 · [#4894 — Four ranges decoded the same file four times](https://github.com/teavamc/engineering-notes/wiki/agentscope-PR-4894)
+- 2026-12-18 · [#4893 — A late tool result was attached to a different reply](https://github.com/teavamc/engineering-notes/wiki/agentscope-PR-4893)
+
 ## [DeerFlow](https://github.com/teavamc/engineering-notes/wiki/deer-flow)
 
 A multi-agent harness with goal tracking, background workers and persistent batches.
@@ -25,6 +47,7 @@ An RPC framework for building and running Java microservices.
 
 [Upstream repository](https://github.com/apache/dubbo)
 
+- 2026-12-17 · [#16757 — A forking read spun before the RPC timeout could start](https://github.com/teavamc/engineering-notes/wiki/dubbo-PR-16757)
 - 2026-12-17 · [#16752 — Two order IDs reached Dubbo but disappeared from the MCP reply](https://github.com/teavamc/engineering-notes/wiki/dubbo-PR-16752)
 - 2026-12-17 · [#16750 — Twenty completed tool calls lost their HTTP/2 replies](https://github.com/teavamc/engineering-notes/wiki/dubbo-PR-16750)
 - 2026-12-17 · [#16748 — A 43-byte acknowledgement blocked Java MCP initialization](https://github.com/teavamc/engineering-notes/wiki/dubbo-PR-16748)
@@ -63,10 +86,28 @@ A platform for coordinating work across issues, conversations and agent runs.
 
 [Upstream repository](https://github.com/multica-ai/multica)
 
-- 2026-12-17 · [#13000 — One MCP comment lookup touched 11,368 buffers](https://github.com/teavamc/engineering-notes/wiki/multica-PR-13000)
-- 2026-12-17 · [#12998 — Loading 50 older MCP calls rebuilt the client dropdown](https://github.com/teavamc/engineering-notes/wiki/multica-PR-12998)
+- 2026-12-17 · [#13040 — Closing settings cancelled a complete conversation starter](https://github.com/teavamc/engineering-notes/wiki/multica-PR-13040)
+- 2026-12-17 · [#13039 — Escape kept the issue title but lost the latest description](https://github.com/teavamc/engineering-notes/wiki/multica-PR-13039)
+- 2026-12-17 · [#13038 — Project creation cleared edits typed after submission](https://github.com/teavamc/engineering-notes/wiki/multica-PR-13038)
+- 2026-12-17 · [#13037 — A save response closed the editor over newer instructions](https://github.com/teavamc/engineering-notes/wiki/multica-PR-13037)
+- 2026-12-17 · [#13036 — Undoing an instruction edit saved the discarded text · Merged](https://github.com/teavamc/engineering-notes/wiki/multica-PR-13036)
+- 2026-12-17 · [#13034 — Sending one reply erased the next draft · Merged](https://github.com/teavamc/engineering-notes/wiki/multica-PR-13034)
+- 2026-12-17 · [#13033 — A quick paste saved blank squad instructions](https://github.com/teavamc/engineering-notes/wiki/multica-PR-13033)
+- 2026-12-17 · [#13032 — Saving a pasted runbook stored an empty value · Merged](https://github.com/teavamc/engineering-notes/wiki/multica-PR-13032)
+- 2026-12-17 · [#13031 — An error message extended the cleanup retry to fifteen minutes](https://github.com/teavamc/engineering-notes/wiki/multica-PR-13031)
+- 2026-12-17 · [#13030 — The Gantt marker stayed on yesterday after midnight · Merged](https://github.com/teavamc/engineering-notes/wiki/multica-PR-13030)
+- 2026-12-17 · [#13029 — A split UTF-8 character left a failed execution running](https://github.com/teavamc/engineering-notes/wiki/multica-PR-13029)
+- 2026-12-17 · [#13021 — Restoring a project silently reactivated an autopilot](https://github.com/teavamc/engineering-notes/wiki/multica-PR-13021)
+- 2026-12-17 · [#13020 — A postponed trigger still created an issue at the old time](https://github.com/teavamc/engineering-notes/wiki/multica-PR-13020)
+- 2026-12-17 · [#13019 — Editing a daily trigger created a run in the past](https://github.com/teavamc/engineering-notes/wiki/multica-PR-13019)
+- 2026-12-17 · [#13014 — Crossing out an agent still queued work for it](https://github.com/teavamc/engineering-notes/wiki/multica-PR-13014)
+- 2026-12-17 · [#13013 — A default-only temperature broke quick action suggestions](https://github.com/teavamc/engineering-notes/wiki/multica-PR-13013)
+- 2026-12-17 · [#13012 — A reasoning block displaced the chat title · Merged](https://github.com/teavamc/engineering-notes/wiki/multica-PR-13012)
+- 2026-12-17 · [#13008 — A successful rename rolled back a schedule change · Merged](https://github.com/teavamc/engineering-notes/wiki/multica-PR-13008)
+- 2026-12-17 · [#13000 — One MCP comment lookup touched 11,368 buffers · Closed without merge](https://github.com/teavamc/engineering-notes/wiki/multica-PR-13000)
+- 2026-12-17 · [#12998 — Loading 50 older MCP calls rebuilt the client dropdown · Merged](https://github.com/teavamc/engineering-notes/wiki/multica-PR-12998)
 - 2026-12-17 · [#12997 — A null webhook field cost 49 MiB per run-list request](https://github.com/teavamc/engineering-notes/wiki/multica-PR-12997)
-- 2026-12-17 · [#12994 — Fifty latest statuses took 250,000 run reads](https://github.com/teavamc/engineering-notes/wiki/multica-PR-12994)
+- 2026-12-17 · [#12994 — Fifty latest statuses took 250,000 run reads · Merged](https://github.com/teavamc/engineering-notes/wiki/multica-PR-12994)
 - 2026-12-17 · [#12988 — An idle scheduler made 5,003 SQL calls in one tick · Merged](https://github.com/teavamc/engineering-notes/wiki/multica-PR-12988)
 - 2026-12-17 · [#12987 — A five-minute lease expired before the worker claimed the job](https://github.com/teavamc/engineering-notes/wiki/multica-PR-12987)
 - 2026-12-17 · [#12977 — Manual unread markers scanned 50,000 comments for empty links · Merged](https://github.com/teavamc/engineering-notes/wiki/multica-PR-12977)
@@ -84,6 +125,14 @@ A runtime for running AI agent code in isolated environments.
 
 [Upstream repository](https://github.com/opensandbox-group/OpenSandbox)
 
+- 2026-12-18 · [#3886 — A full update queue gave callers no retry delay](https://github.com/teavamc/engineering-notes/wiki/opensandbox-PR-3886)
+- 2026-12-18 · [#3885 — An invalid readiness timeout still sent a resume request](https://github.com/teavamc/engineering-notes/wiki/opensandbox-PR-3885)
+- 2026-12-18 · [#3884 — An empty chunked acknowledgement stopped JavaScript resume](https://github.com/teavamc/engineering-notes/wiki/opensandbox-PR-3884)
+- 2026-12-18 · [#3883 — A sub-millisecond endpoint lookup waited behind unrelated work](https://github.com/teavamc/engineering-notes/wiki/opensandbox-PR-3883)
+- 2026-12-18 · [#3882 — Interrupting a Kotlin drain removed two IDs without a DELETE](https://github.com/teavamc/engineering-notes/wiki/opensandbox-PR-3882)
+- 2026-12-18 · [#3881 — Graceful shutdown dropped a reaped sandbox before deletion](https://github.com/teavamc/engineering-notes/wiki/opensandbox-PR-3881)
+- 2026-12-18 · [#3880 — A Kotlin retry outlived its wake deadline](https://github.com/teavamc/engineering-notes/wiki/opensandbox-PR-3880)
+- 2026-12-18 · [#3879 — A valid Resuming filter failed to compile in Kotlin and Java](https://github.com/teavamc/engineering-notes/wiki/opensandbox-PR-3879)
 - 2026-12-15 · [#3758 — Graceful shutdown could leave a sandbox running after shrink](https://github.com/teavamc/engineering-notes/wiki/opensandbox-PR-3758)
 - 2026-12-15 · [#3753 — A cancelled cleanup left an empty pool and a live record](https://github.com/teavamc/engineering-notes/wiki/opensandbox-PR-3753)
 - 2026-12-15 · [#3752 — A sandbox state the CLI could display but could not filter](https://github.com/teavamc/engineering-notes/wiki/opensandbox-PR-3752)
@@ -93,12 +142,27 @@ A runtime for running AI agent code in isolated environments.
 - 2026-12-15 · [#3728 — A committed snapshot that stayed in Creating · Merged](https://github.com/teavamc/engineering-notes/wiki/opensandbox-PR-3728)
 - 2026-12-15 · [#3726 — When a database lock turns a ready snapshot into a failed one · Merged](https://github.com/teavamc/engineering-notes/wiki/opensandbox-PR-3726)
 
+## [Paperclip](https://github.com/teavamc/engineering-notes/wiki/paperclip)
+
+An orchestration platform for agent tasks, dependencies and scheduled work.
+
+[Upstream repository](https://github.com/paperclipai/paperclip)
+
+- 2026-12-17 · [#25839 — Skipping an offered run repeatedly rescanned the queue](https://github.com/teavamc/engineering-notes/wiki/paperclip-PR-25839)
+- 2026-12-17 · [#25838 — Checking 100 blockers repeated the same graph traversal](https://github.com/teavamc/engineering-notes/wiki/paperclip-PR-25838)
+- 2026-12-17 · [#25837 — An annual cron search formatted half a million minutes](https://github.com/teavamc/engineering-notes/wiki/paperclip-PR-25837)
+- 2026-12-17 · [#25823 — An activity chart skipped a UTC day across a clock change](https://github.com/teavamc/engineering-notes/wiki/paperclip-PR-25823)
+- 2026-12-17 · [#25822 — A ready successor sent the workflow sorter back through its queue](https://github.com/teavamc/engineering-notes/wiki/paperclip-PR-25822)
+
 ## [Spring AI](https://github.com/teavamc/engineering-notes/wiki/spring-ai)
 
 A Java framework for building applications with AI models and tools.
 
 [Upstream repository](https://github.com/spring-projects/spring-ai)
 
+- 2026-12-17 · [#7655 — Keeping provider fields distinct during the OpenAI Java SDK 5 migration](https://github.com/teavamc/engineering-notes/wiki/spring-ai-PR-7655)
+- 2026-12-17 · [#7654 — Closing a Google Gen AI stream waited for its blocked reader](https://github.com/teavamc/engineering-notes/wiki/spring-ai-PR-7654)
+- 2026-12-17 · [#7653 — One extra character exceeded the Anthropic SDK JSON limit](https://github.com/teavamc/engineering-notes/wiki/spring-ai-PR-7653)
 - 2026-12-15 · [#7628 — Two subscribers saw the right chunks and the wrong final answers](https://github.com/teavamc/engineering-notes/wiki/spring-ai-PR-7628)
 - 2026-12-15 · [#7627 — A denied booking used up the weather lookup budget](https://github.com/teavamc/engineering-notes/wiki/spring-ai-PR-7627)
 - 2026-12-15 · [#7626 — A paused tool call lost its payload on the way to memory](https://github.com/teavamc/engineering-notes/wiki/spring-ai-PR-7626)

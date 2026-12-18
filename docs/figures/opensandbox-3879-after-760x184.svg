@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="184" viewBox="0 0 760 184" role="img" aria-labelledby="title desc">
+<title id="title">After · A valid Resuming filter failed to compile in Kotlin and Java</title><desc id="desc">Mixed Paused and Resuming filter using constants. After the change, Compiles.</desc>
+<rect width="760" height="184" fill="#fff"/>
+<g fill="#181818" font-family="Arial, sans-serif">
+<text x="26" y="34" font-size="17" font-weight="700">AFTER   /   OpenSandbox #3879</text>
+<path d="M26 48H734" stroke="#888"/>
+<text x="26" y="78" font-size="20">Mixed Paused and Resuming filter using constants</text>
+<text x="26" y="132" font-size="18">Outcome</text>
+<path d="M126 126H213m-10 -8 10 8 -10 8" fill="none" stroke="#444" stroke-width="2"/>
+<rect x="240" y="92" width="494" height="70" rx="6" fill="#f2f2f2" stroke="#555"/>
+<text x="487" y="136" text-anchor="middle" font-size="30" font-weight="700">Compiles</text>
+</g>
+</svg>

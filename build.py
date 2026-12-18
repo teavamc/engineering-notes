@@ -8,6 +8,9 @@ from collections import defaultdict
 repo = "https://github.com/teavamc/engineering-notes"
 wiki_url = repo + "/wiki"
 project_descriptions = {
+    "paperclip": "An orchestration platform for agent tasks, dependencies and scheduled work.",
+    "agentscope": "A framework for building agents with tools, sessions and external execution.",
+    "agent-teams": "A system for coordinating agent assignments, progress reports and task recovery.",
     "multica": "A platform for coordinating work across issues, conversations and agent runs.",
     "hermes-agent": "An agent runtime with persistent sessions, scheduled work and reusable skills.",
     "hermes-agent-self-evolution": "An evaluation and optimization toolkit for improving Hermes skills across runs.",
@@ -86,6 +89,8 @@ for slug, entries in sorted(groups.items()):
         wiki_name = f"{slug}-PR-{num}"
         wiki_name = published_ids.get(wiki_name, wiki_name)
         status = " · Merged" if body.startswith("**Merged on ") else ""
+        if body.startswith("**Closed without merge on "):
+            status = " · Closed without merge"
         listing = f"- {day} · [#{num} — {title}{status}]({wiki_url}/{wiki_name})\n"
         home += listing
         md += listing

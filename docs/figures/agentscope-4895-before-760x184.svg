@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="184" viewBox="0 0 760 184" role="img" aria-labelledby="title desc">
+<title id="title">Before · A 20-session page waited for every indexed Redis record</title><desc id="desc">256 indexed sessions and a page size of 20. Before the change, 278 redis-py sends.</desc>
+<rect width="760" height="184" fill="#fff"/>
+<g fill="#181818" font-family="Arial, sans-serif">
+<text x="26" y="34" font-size="17" font-weight="700">BEFORE   /   AgentScope #4895</text>
+<path d="M26 48H734" stroke="#888"/>
+<text x="26" y="78" font-size="22">256 indexed sessions and a page size of 20</text>
+<text x="26" y="132" font-size="18">Outcome</text>
+<path d="M126 126H213m-10 -8 10 8 -10 8" fill="none" stroke="#444" stroke-width="2"/>
+<rect x="240" y="92" width="494" height="70" rx="6" fill="#f2f2f2" stroke="#555"/>
+<text x="487" y="136" text-anchor="middle" font-size="30" font-weight="700">278 redis-py sends</text>
+</g>
+</svg>
