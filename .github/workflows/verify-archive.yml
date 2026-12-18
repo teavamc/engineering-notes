@@ -1,0 +1,73 @@
+name: Check the public site against the published Wiki
+on:
+  push:
+    branches: [docs/pr-wiki-20261218]
+permissions:
+  contents: read
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 3e882c95f688660ecdab270edca55b12a00b1682
+          persist-credentials: false
+      - name: Verify Wiki and build public pages
+        run: |
+          git clone -q https://github.com/teavamc/engineering-notes.wiki.git ../wiki
+          test "$(git -C ../wiki rev-parse HEAD)" = 66db604baea8d4510799b91de4f181ffa06d646d
+          python build.py --wiki ../wiki
+          test -z "$(git -C ../wiki status --porcelain)"
+          python check_coverage.py ../wiki
+          git clone --quiet https://github.com/teavamc/teavamc.github.io.git ../site
+          git -C ../site checkout -q 01b168ac2709e139270073684a0df65591ff3ecd
+          python -m venv "$RUNNER_TEMP/preview"
+          source "$RUNNER_TEMP/preview/bin/activate"
+          pip install -q playwright Pillow
+          python -m playwright install chromium > /dev/null
+          mkdir -p "$RUNNER_TEMP/bin"
+          ln -s "$(python -c 'from playwright.sync_api import sync_playwright; print(sync_playwright().start().chromium.executable_path)')" "$RUNNER_TEMP/bin/chromium"
+          export PATH="$RUNNER_TEMP/bin:$PATH"
+          python -u ../site/_build/render.py ../wiki .
+          cd ../site
+          python - <<'PY'
+          import json,pathlib
+          from playwright.sync_api import sync_playwright
+          P=pathlib.Path
+          with sync_playwright() as pw:
+              b=pw.chromium.launch(args=['--no-sandbox'])
+              p=b.new_page()
+              for slug in ["multica-pr-13012","multica-pr-13036","multica-pr-13030","multica-pr-13032","multica-pr-13034","multica-pr-13008","multica-pr-13020","opensandbox-pr-3885","opensandbox-pr-3883","multica-pr-13029","agent-teams-pr-1940","agent-teams-pr-1939","dubbo-pr-16757","opensandbox-pr-3884","opensandbox-pr-3886","agent-teams-pr-1938","agent-teams-pr-1937","agent-teams-pr-1936","opensandbox-pr-3880","opensandbox-pr-3881","opensandbox-pr-3882","agentscope-pr-4895","paperclip-pr-25839","paperclip-pr-25837","opensandbox-pr-3879","agentscope-pr-4894","agentscope-pr-4893","paperclip-pr-25838","multica-pr-13038","multica-pr-13039","multica-pr-13037","multica-pr-13040","multica-pr-13033","multica-pr-13031","multica-pr-13019","multica-pr-13021","multica-pr-13013","multica-pr-13014","paperclip-pr-25823","paperclip-pr-25822","spring-ai-pr-7654","spring-ai-pr-7655","spring-ai-pr-7653"]:
+                  url='/contributions/'+slug+'/'
+                  assert all(url in P(f).read_text() for f in ['search.json','feed.xml','sitemap.xml']),url
+                  assert P('social/'+slug+'.png').stat().st_size>0
+                  assert P(url.strip('/')+'/index.html').read_text().count('<img ')==2
+                  for mode in ['before','after']:
+                      f=P('figures/'+slug.replace('-pr-','-')+'-'+mode+'-760x184.svg')
+                      for width in [760,360]:
+                          p.set_content('<style>svg{width:'+str(width)+'px;height:auto}</style>'+f.read_text())
+                          assert p.evaluate("() => [...document.querySelectorAll('text')].every(t=>{let r=t.getBBox();return r.x>=0&&r.x+r.width<=760&&r.y>=0&&r.y+r.height<=184})"),f
+              b.close()
+          print('43 pages and 86 illustrations verified at two widths')
+          PY
+          git restore --worktree analytics/readership.json
+          git add index.html search.json feed.xml sitemap.xml notes contributions figures
+          git ls-files -o --exclude-standard -- 'social/*.png' | xargs -r git add --
+          git diff --cached --check
+          git diff --cached --stat | tail -1
+          git write-tree
+      - name: Prepare public static assets for the GitHub connector
+        working-directory: ../site
+        run: |
+          python - <<'PY'
+          import subprocess, base64, json, re, pathlib
+          files = {}
+          for f in subprocess.check_output(['git','diff','--cached','--name-only'],text=True).splitlines():
+              assert re.fullmatch(r'((notes|contributions)/([a-z0-9_-]+/)?index.html|index.html|search.json|feed.xml|sitemap.xml|figures/[a-z0-9_-]+\.svg|social/[a-z0-9_-]+\.png)',f),f
+              p=pathlib.Path(f)
+              files[f]=base64.b64encode(p.read_bytes()).decode() if f.endswith('.png') else p.read_text()
+          out=json.dumps(files,ensure_ascii=True,separators=(',',':'))
+          print('PUBLIC-TREE',subprocess.check_output(['git','write-tree'],text=True).strip(),len(out))
+          for i in range(0,len(out),6000):
+              print('PUBLIC-PAGE',i,out[i:i+6000]+'<END>')
+          PY
