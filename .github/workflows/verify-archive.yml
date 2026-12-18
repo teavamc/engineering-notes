@@ -1,0 +1,17 @@
+name: Verify contribution archive
+on:
+  push:
+    branches: [docs/pr-wiki-20261218]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: |
+          git clone https://github.com/teavamc/engineering-notes.wiki.git ../wiki
+          python build.py --wiki ../wiki
+          git diff --check
