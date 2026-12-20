@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 772" width="960" height="772" role="img" aria-labelledby="title desc" font-family="Arial, Noto Sans CJK SC, Microsoft YaHei, sans-serif"><title id="title">Bob got the message. Why is Alice still assigned?</title><desc id="desc">After a failed write, recheck the receipt and plan, then repair the project only.</desc>
+<defs><marker id="end" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L9 5L0 10Z" fill="#222"/></marker></defs>
+<rect x="0" y="0" width="960" height="772" rx="0" fill="#fff" stroke="none" stroke-width="2"/>
+<text x="32" y="41" text-anchor="start" font-size="18" fill="#555" font-weight="700" data-limit="920">02    /    ASSIGNMENT    #1937</text>
+<text x="928" y="41" text-anchor="end" font-size="18" fill="#555" font-weight="500" data-limit="920">AgentTeams   /   teavamc</text>
+<text x="32" y="92" text-anchor="start" font-size="34" fill="#111" font-weight="700" data-limit="896">Bob got the message. Why is Alice still assigned?</text>
+<path d="M32 116H928" fill="none" stroke="#222" stroke-width="2"/>
+<text x="155" y="164" text-anchor="middle" font-size="23" fill="#111" font-weight="700" data-limit="920">Leader</text>
+<text x="155" y="195" text-anchor="middle" font-size="18" fill="#555" font-weight="500" data-limit="920">Reassign</text>
+<path d="M155 216V548" fill="none" stroke="#999" stroke-width="1.7" stroke-dasharray="6 6"/>
+<text x="480" y="164" text-anchor="middle" font-size="23" fill="#111" font-weight="700" data-limit="920">Bob</text>
+<text x="480" y="195" text-anchor="middle" font-size="18" fill="#555" font-weight="500" data-limit="920">Worker</text>
+<path d="M480 216V548" fill="none" stroke="#999" stroke-width="1.7" stroke-dasharray="6 6"/>
+<text x="805" y="164" text-anchor="middle" font-size="23" fill="#111" font-weight="700" data-limit="920">Project plan</text>
+<text x="805" y="195" text-anchor="middle" font-size="18" fill="#555" font-weight="500" data-limit="920">Alice assigned</text>
+<path d="M805 216V548" fill="none" stroke="#999" stroke-width="1.7" stroke-dasharray="6 6"/>
+<path d="M155 254H478" fill="none" stroke="#222" stroke-width="2.5" marker-end="url(#end)"/>
+<text x="317.5" y="242" text-anchor="middle" font-size="20" fill="#111" font-weight="600" data-limit="310">Notify Bob once</text>
+<path d="M155 314H803" fill="none" stroke="#222" stroke-width="2.5" marker-end="url(#end)"/>
+<text x="480.0" y="302" text-anchor="middle" font-size="20" fill="#111" font-weight="600" data-limit="635">Project write fails with HTTP 503</text>
+<rect x="32" y="342" width="896" height="55" rx="2" fill="#eee" stroke="none" stroke-width="2"/>
+<text x="480" y="378" text-anchor="middle" font-size="21" fill="#111" font-weight="700" data-limit="920">Fresh workspace   /   Recheck the task receipt and original plan</text>
+<rect x="205" y="422" width="550" height="38" rx="0" fill="#fff" stroke="none" stroke-width="2"/>
+<text x="480" y="449" text-anchor="middle" font-size="20" fill="#111" font-weight="600" data-limit="920">Reuse the receipt and skip the second send</text>
+<path d="M155 516H803" fill="none" stroke="#222" stroke-width="2.5" marker-end="url(#end)"/>
+<text x="480.0" y="504" text-anchor="middle" font-size="20" fill="#111" font-weight="600" data-limit="635">Plan still matches. Repair the assignee to Bob.</text>
+<path d="M32 560H928" fill="none" stroke="#aaa" stroke-width="1.5"/>
+<text x="32" y="598" text-anchor="start" font-size="21" fill="#333" font-weight="600" data-limit="920">Ten injected failures, each checked against the remote plan</text>
+<rect x="32" y="626" width="432" height="92" rx="7" fill="#fff" stroke="#222" stroke-width="2"/>
+<text x="248.0" y="663" text-anchor="middle" font-size="23" fill="#111" font-weight="700" data-limit="416">Before    0 / 10    matched</text>
+<text x="248.0" y="696" text-anchor="middle" font-size="19" fill="#444" font-weight="500" data-limit="418">Alice in the plan · one message per run</text>
+<rect x="496" y="626" width="432" height="92" rx="7" fill="#191919" stroke="#222" stroke-width="2"/>
+<text x="712.0" y="663" text-anchor="middle" font-size="23" fill="white" font-weight="700" data-limit="416">After    10 / 10    matched</text>
+<text x="712.0" y="696" text-anchor="middle" font-size="19" fill="#eee" font-weight="500" data-limit="418">Bob in the plan · one message per run</text>
+</svg>

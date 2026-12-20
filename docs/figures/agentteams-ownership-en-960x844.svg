@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 844" width="960" height="844" role="img" aria-labelledby="title desc" font-family="Arial, Noto Sans CJK SC, Microsoft YaHei, sans-serif"><title id="title">Who assigns work and who records it?</title><desc id="desc">Request and delivery above the task, project and Matrix paths.</desc>
+<defs><marker id="end" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L9 5L0 10Z" fill="#222"/></marker></defs>
+<rect x="0" y="0" width="960" height="844" rx="0" fill="#fff" stroke="none" stroke-width="2"/>
+<text x="32" y="41" text-anchor="start" font-size="18" fill="#555" font-weight="700" data-limit="920">01    /    OWNERSHIP</text>
+<text x="928" y="41" text-anchor="end" font-size="18" fill="#555" font-weight="500" data-limit="920">AgentTeams   /   teavamc</text>
+<text x="32" y="92" text-anchor="start" font-size="34" fill="#111" font-weight="700" data-limit="896">Who assigns work and who records it?</text>
+<path d="M32 116H928" fill="none" stroke="#222" stroke-width="2"/>
+<rect x="32" y="186" width="208" height="92" rx="7" fill="#fff" stroke="#222" stroke-width="2"/>
+<text x="136.0" y="223" text-anchor="middle" font-size="23" fill="#111" font-weight="700" data-limit="192">Requester</text>
+<text x="136.0" y="256" text-anchor="middle" font-size="19" fill="#444" font-weight="500" data-limit="194">Human / Manager</text>
+<rect x="365" y="186" width="230" height="92" rx="7" fill="#191919" stroke="#222" stroke-width="2"/>
+<text x="480.0" y="223" text-anchor="middle" font-size="23" fill="white" font-weight="700" data-limit="214">Leader</text>
+<text x="480.0" y="256" text-anchor="middle" font-size="19" fill="#eee" font-weight="500" data-limit="216">Assign &amp; review</text>
+<rect x="720" y="186" width="208" height="92" rx="7" fill="#fff" stroke="#222" stroke-width="2"/>
+<text x="824.0" y="223" text-anchor="middle" font-size="23" fill="#111" font-weight="700" data-limit="192">Worker</text>
+<text x="824.0" y="256" text-anchor="middle" font-size="19" fill="#444" font-weight="500" data-limit="194">ACK &amp; submit</text>
+<path d="M240 207H363" fill="none" stroke="#222" stroke-width="2.5" marker-end="url(#end)"/>
+<path d="M365 257H242" fill="none" stroke="#222" stroke-width="2.5" marker-end="url(#end)"/>
+<path d="M595 207H718" fill="none" stroke="#222" stroke-width="2.5" marker-end="url(#end)"/>
+<path d="M720 257H597" fill="none" stroke="#222" stroke-width="2.5" marker-end="url(#end)"/>
+<text x="302" y="194" text-anchor="middle" font-size="18" fill="#111" font-weight="500" data-limit="920">Request</text>
+<text x="302" y="243" text-anchor="middle" font-size="18" fill="#111" font-weight="500" data-limit="920">Report</text>
+<text x="658" y="194" text-anchor="middle" font-size="18" fill="#111" font-weight="500" data-limit="920">Assign</text>
+<text x="658" y="243" text-anchor="middle" font-size="18" fill="#111" font-weight="500" data-limit="920">Result</text>
+<text x="32" y="152" text-anchor="start" font-size="18" fill="#555" font-weight="700" data-limit="920">WORKFLOW   /   TeamHarness</text>
+<path d="M32 311H928" fill="none" stroke="#999" stroke-width="1.6"/>
+<text x="32" y="352" text-anchor="start" font-size="18" fill="#555" font-weight="700" data-limit="920">PLANS &amp; EXECUTION RECORDS</text>
+<text x="788" y="352" text-anchor="middle" font-size="18" fill="#555" font-weight="700" data-limit="920">MATRIX INGRESS</text>
+<rect x="32" y="375" width="272" height="92" rx="7" fill="#fff" stroke="#222" stroke-width="2"/>
+<text x="168.0" y="412" text-anchor="middle" font-size="23" fill="#111" font-weight="700" data-limit="256">Main task</text>
+<text x="168.0" y="445" text-anchor="middle" font-size="19" fill="#444" font-weight="500" data-limit="258">taskflow · start_task</text>
+<rect x="334" y="375" width="272" height="92" rx="7" fill="#fff" stroke="#222" stroke-width="2"/>
+<text x="470.0" y="412" text-anchor="middle" font-size="23" fill="#111" font-weight="700" data-limit="256">Explicit project</text>
+<text x="470.0" y="445" text-anchor="middle" font-size="19" fill="#444" font-weight="500" data-limit="258">projectflow · DAG / Loop</text>
+<rect x="648" y="375" width="280" height="92" rx="7" fill="#fff" stroke="#222" stroke-width="2"/>
+<text x="788.0" y="412" text-anchor="middle" font-size="23" fill="#111" font-weight="700" data-limit="264">Matrix rooms</text>
+<text x="788.0" y="445" text-anchor="middle" font-size="19" fill="#444" font-weight="500" data-limit="266">Live events &amp; history</text>
+<path d="M168 467V542" fill="none" stroke="#222" stroke-width="2.5" marker-end="url(#end)"/>
+<path d="M470 467V542" fill="none" stroke="#222" stroke-width="2.5" marker-end="url(#end)"/>
+<path d="M788 467V542" fill="none" stroke="#222" stroke-width="2.5" marker-end="url(#end)"/>
+<rect x="68" y="488" width="200" height="32" rx="0" fill="#fff" stroke="none" stroke-width="2"/>
+<text x="168" y="512" text-anchor="middle" font-size="20" fill="#111" font-weight="500" data-limit="920">Task state</text>
+<rect x="370" y="488" width="200" height="32" rx="0" fill="#fff" stroke="none" stroke-width="2"/>
+<text x="470" y="512" text-anchor="middle" font-size="20" fill="#111" font-weight="500" data-limit="920">Project plan</text>
+<rect x="688" y="488" width="200" height="32" rx="0" fill="#fff" stroke="none" stroke-width="2"/>
+<text x="788" y="512" text-anchor="middle" font-size="20" fill="#111" font-weight="500" data-limit="920">Sync window</text>
+<rect x="32" y="544" width="574" height="92" rx="7" fill="#191919" stroke="#222" stroke-width="2"/>
+<text x="319.0" y="581" text-anchor="middle" font-size="23" fill="white" font-weight="700" data-limit="558">Task &amp; project metadata</text>
+<text x="319.0" y="614" text-anchor="middle" font-size="19" fill="#eee" font-weight="500" data-limit="560">Conditional writes · reread on conflict</text>
+<rect x="648" y="544" width="280" height="92" rx="7" fill="#191919" stroke="#222" stroke-width="2"/>
+<text x="788.0" y="581" text-anchor="middle" font-size="23" fill="white" font-weight="700" data-limit="264">WorkerMatrix</text>
+<text x="788.0" y="614" text-anchor="middle" font-size="19" fill="#eee" font-weight="500" data-limit="266">History &amp; receipts</text>
+<path d="M319 636V680" fill="none" stroke="#222" stroke-width="2.5" marker-end="url(#end)"/>
+<path d="M788 636V680" fill="none" stroke="#222" stroke-width="2.5" marker-end="url(#end)"/>
+<rect x="32" y="682" width="896" height="77" rx="5" fill="#eee" stroke="none" stroke-width="2"/>
+<text x="319" y="715" text-anchor="middle" font-size="22" fill="#111" font-weight="700" data-limit="920">Controller   /   Task · Project</text>
+<text x="319" y="744" text-anchor="middle" font-size="18" fill="#111" font-weight="500" data-limit="920">Plans and decisions in object storage</text>
+<text x="788" y="715" text-anchor="middle" font-size="22" fill="#111" font-weight="700" data-limit="920">Controller   /   Matrix</text>
+<text x="788" y="744" text-anchor="middle" font-size="18" fill="#111" font-weight="500" data-limit="920">Intake and gaps</text>
+<path d="M625 697V746" fill="none" stroke="#999" stroke-width="1.5"/>
+<text x="319" y="804" text-anchor="middle" font-size="19" fill="#111" font-weight="700" data-limit="920">#1936–39   ·   #1942–45   ·   #1948–49   ·   #1955 (draft)</text>
+<text x="788" y="804" text-anchor="middle" font-size="17" fill="#111" font-weight="700" data-limit="920">#1940–41   ·   #1946–47   ·   #1950–52</text>
+</svg>
