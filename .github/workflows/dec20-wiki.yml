@@ -1,0 +1,47 @@
+name: Publish December contribution reports
+on:
+  push:
+    branches: [publish/dec20-wiki]
+permissions:
+  contents: write
+jobs:
+  publish:
+    if: github.repository == 'teavamc/engineering-notes'
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 9f6e914529e4c5e492b743570d5b36806dca8617
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: teavamc/engineering-notes.wiki
+          ref: master
+          path: wiki
+          fetch-depth: 0
+      - name: Check the source reports and publish only their pages and indexes
+        run: |
+          set -euo pipefail
+          python - <<'PY'
+          import xml.etree.ElementTree as ET
+          from pathlib import Path
+          figures = list(Path('docs/figures').glob('*-comparison-800x204.svg'))
+          assert len(figures) >= 21
+          for file in figures:
+              root = ET.parse(file).getroot()
+              assert root.attrib['viewBox'] == '0 0 800 204'
+          PY
+          python build.py --wiki wiki
+          git diff --exit-code README.md
+          python check_coverage.py wiki
+          cd wiki
+          git add Home.md agent-teams.md deer-flow.md opensandbox.md
+          for n in 1941 1942 1943 1944 1945 1946 1947 1948 1949 1950 1951 1952 1955; do git add "agent-teams-PR-$n.md"; done
+          for n in 3903 3926 3927 3928; do git add "opensandbox-PR-$n.md"; done
+          for n in 9470 9471 9485 9543; do git add "deer-flow-PR-$n.md"; done
+          git diff --cached --stat
+          git diff --cached --check
+          git diff --cached --quiet && exit 0
+          git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m 'Publish 21 contribution reports and refresh their indexes'
+          git push origin HEAD:master
