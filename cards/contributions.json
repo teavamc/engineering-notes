@@ -1,0 +1,618 @@
+{
+  "https://github.com/agentscope-ai/AgentTeams/pull/1936": {
+    "title": "Cancelled assignments",
+    "outcome": "Cancellation stops the completion notice."
+  },
+  "https://github.com/agentscope-ai/AgentTeams/pull/1937": {
+    "title": "Reassignment retries",
+    "outcome": "A retry repairs the plan without notifying the worker twice."
+  },
+  "https://github.com/agentscope-ai/AgentTeams/pull/1938": {
+    "title": "20 concurrent reports",
+    "metric": "Missing notes",
+    "before": 20,
+    "after": 0,
+    "unit": "count",
+    "direction": "lower",
+    "evidence": [
+      "20 missing notes",
+      "0 missing notes"
+    ]
+  },
+  "https://github.com/agentscope-ai/AgentTeams/pull/1939": {
+    "title": "Deleted tasks",
+    "outcome": "Recovery frees cache slots for pending tasks."
+  },
+  "https://github.com/agentscope-ai/AgentTeams/pull/1940": {
+    "title": "Two slow Matrix rooms",
+    "outcome": "Both rooms share one deadline for history reads."
+  },
+  "https://github.com/agentscope-ai/AgentTeams/pull/1941": {
+    "title": "Matrix room fairness",
+    "outcome": "An interrupted room gets the first turn next time."
+  },
+  "https://github.com/agentscope-ai/AgentTeams/pull/1942": {
+    "title": "Conflicting report retries",
+    "outcome": "The original report stays intact."
+  },
+  "https://github.com/agentscope-ai/AgentTeams/pull/1943": {
+    "title": "Invalid project plans",
+    "metric": "Rooms created",
+    "before": 14,
+    "after": 0,
+    "unit": "count",
+    "direction": "lower",
+    "evidence": [
+      "14 rooms",
+      "0 rooms"
+    ]
+  },
+  "https://github.com/agentscope-ai/AgentTeams/pull/1944": {
+    "title": "Outdated task results",
+    "metric": "Accepted as final",
+    "before": 42,
+    "after": 0,
+    "unit": "count",
+    "direction": "lower",
+    "evidence": [
+      "42 stale reports",
+      "0 stale reports"
+    ]
+  },
+  "https://github.com/agentscope-ai/AgentTeams/pull/1945": {
+    "title": "10 failed project writes",
+    "metric": "Reported as successful",
+    "before": 10,
+    "after": 0,
+    "unit": "count",
+    "direction": "lower",
+    "evidence": [
+      "10 false successes",
+      "0 false successes"
+    ]
+  },
+  "https://github.com/agentscope-ai/AgentTeams/pull/1946": {
+    "title": "Matrix timeouts",
+    "metric": "Median poll time",
+    "before": 16.006,
+    "after": 13.01,
+    "unit": "s",
+    "direction": "lower",
+    "evidence": [
+      "16.006 s",
+      "13.010 s"
+    ]
+  },
+  "https://github.com/agentscope-ai/AgentTeams/pull/1947": {
+    "title": "6 missing message tests",
+    "metric": "Sent for storage",
+    "before": 0,
+    "after": 6,
+    "unit": "count",
+    "direction": "higher",
+    "evidence": [
+      "0 of 6 offered",
+      "6 of 6 offered"
+    ]
+  },
+  "https://github.com/agentscope-ai/AgentTeams/pull/1948": {
+    "title": "2 task assignments",
+    "metric": "Worker acknowledgments",
+    "before": 0,
+    "after": 2,
+    "unit": "count",
+    "direction": "higher",
+    "evidence": [
+      "0 of 2 ACKs",
+      "2 of 2 ACKs"
+    ]
+  },
+  "https://github.com/agentscope-ai/AgentTeams/pull/1949": {
+    "title": "Competing report writers",
+    "metric": "Wrong files saved",
+    "before": 10,
+    "after": 0,
+    "unit": "count",
+    "direction": "lower",
+    "evidence": [
+      "10 wrong files",
+      "0 wrong files"
+    ]
+  },
+  "https://github.com/agentscope-ai/AgentTeams/pull/1950": {
+    "title": "120 Matrix messages",
+    "outcome": "Both writes fit under the 1 MiB request limit."
+  },
+  "https://github.com/agentscope-ai/AgentTeams/pull/1951": {
+    "title": "50 pending read receipts",
+    "metric": "Time to return",
+    "before": 5010.48,
+    "after": 50.86,
+    "unit": "ms",
+    "direction": "lower",
+    "evidence": [
+      "5,010.48 ms",
+      "50.86 ms"
+    ]
+  },
+  "https://github.com/agentscope-ai/AgentTeams/pull/1952": {
+    "title": "Slow history reads",
+    "metric": "Median poll time",
+    "before": 13.0224,
+    "after": 10.003,
+    "unit": "s",
+    "direction": "lower",
+    "evidence": [
+      "13.0224 s",
+      "10.0030 s"
+    ]
+  },
+  "https://github.com/agentscope-ai/AgentTeams/pull/1955": {
+    "title": "Cancellation retries",
+    "outcome": "The draft recovered all ten cancellations in replay."
+  },
+  "https://github.com/agentscope-ai/agentscope/pull/4893": {
+    "title": "Late tool results",
+    "outcome": "A result cannot attach to a different reply."
+  },
+  "https://github.com/agentscope-ai/agentscope/pull/4894": {
+    "title": "4 parallel file ranges",
+    "metric": "Full file reads",
+    "before": 4,
+    "after": 1,
+    "unit": "count",
+    "direction": "lower",
+    "evidence": [
+      "4 full reads",
+      "1 full read"
+    ]
+  },
+  "https://github.com/agentscope-ai/agentscope/pull/4895": {
+    "title": "Redis session pages",
+    "outcome": "Pipelining cuts round trips while retaining full records."
+  },
+  "https://github.com/bytedance/deer-flow/pull/9345": {
+    "title": "Automatic goal retries",
+    "outcome": "An old reply no longer triggers another turn."
+  },
+  "https://github.com/bytedance/deer-flow/pull/9346": {
+    "title": "Manual worker retries",
+    "outcome": "Polling no longer changes which worker restarts."
+  },
+  "https://github.com/bytedance/deer-flow/pull/9348": {
+    "title": "Completed batch",
+    "outcome": "One wake triggers a single status check."
+  },
+  "https://github.com/bytedance/deer-flow/pull/9353": {
+    "title": "Paused batch",
+    "outcome": "A failed dependency no longer leaves the batch waiting."
+  },
+  "https://github.com/bytedance/deer-flow/pull/9470": {
+    "title": "Worker claims",
+    "outcome": "Other workers can still claim the remaining work."
+  },
+  "https://github.com/bytedance/deer-flow/pull/9471": {
+    "title": "20 batches",
+    "metric": "SQL queries",
+    "before": 21,
+    "after": 2,
+    "unit": "count",
+    "direction": "lower",
+    "evidence": [
+      "21 queries",
+      "2 queries"
+    ]
+  },
+  "https://github.com/bytedance/deer-flow/pull/9485": {
+    "title": "Older run durations",
+    "outcome": "One lookup now covers up to 500 remaining run IDs."
+  },
+  "https://github.com/bytedance/deer-flow/pull/9543": {
+    "title": "JSONL exports",
+    "outcome": "Each page resumes from the last exported position."
+  },
+  "https://github.com/apache/dubbo/pull/16716": {
+    "title": "Registry rollback",
+    "outcome": "A failed export leaves the other listener active."
+  },
+  "https://github.com/apache/dubbo/pull/16721": {
+    "title": "Triple request tracing",
+    "outcome": "The server records the request on Spring Boot 4."
+  },
+  "https://github.com/apache/dubbo/pull/16729": {
+    "title": "Retired Dubbo services",
+    "outcome": "Removing a service also unregisters its tools."
+  },
+  "https://github.com/apache/dubbo/pull/16730": {
+    "title": "Generic array parameters",
+    "outcome": "The schema retains the element type."
+  },
+  "https://github.com/apache/dubbo/pull/16731": {
+    "title": "xDS error checks",
+    "outcome": "The test waits for the metadata error before reading it."
+  },
+  "https://github.com/apache/dubbo/pull/16733": {
+    "title": "Metadata writes",
+    "outcome": "The test waits for all three writes."
+  },
+  "https://github.com/apache/dubbo/pull/16735": {
+    "title": "xDS retry fixture",
+    "outcome": "Setup allows the first update time to arrive."
+  },
+  "https://github.com/apache/dubbo/pull/16747": {
+    "title": "Inherited tools",
+    "outcome": "Adding a tool keeps annotated parent methods visible."
+  },
+  "https://github.com/apache/dubbo/pull/16748": {
+    "title": "4 Java MCP clients",
+    "metric": "Clients initialized",
+    "before": 0,
+    "after": 4,
+    "unit": "count",
+    "direction": "higher",
+    "evidence": [
+      "Clients initialized — 0 of 4",
+      "Clients initialized — 4 of 4"
+    ]
+  },
+  "https://github.com/apache/dubbo/pull/16750": {
+    "title": "20 HTTP/2 tool calls",
+    "metric": "Replies received",
+    "before": 0,
+    "after": 20,
+    "unit": "count",
+    "direction": "higher",
+    "evidence": [
+      "Results received by curl — 0 of 20",
+      "Results received by curl — 20 of 20"
+    ]
+  },
+  "https://github.com/apache/dubbo/pull/16752": {
+    "title": "Array replies",
+    "outcome": "Both order IDs reach the MCP client."
+  },
+  "https://github.com/apache/dubbo/pull/16757": {
+    "title": "Forking reads",
+    "outcome": "Duplicate peer selections cannot stall dispatch."
+  },
+  "https://github.com/NousResearch/hermes-agent-self-evolution/pull/354": {
+    "title": "Skill updates",
+    "outcome": "An ambiguous edit blocks automatic installation."
+  },
+  "https://github.com/NousResearch/hermes-agent/pull/170836": {
+    "title": "Parked goals",
+    "outcome": "A due loop leaves the goal wakeup available."
+  },
+  "https://github.com/NousResearch/hermes-agent/pull/170848": {
+    "title": "Skill descriptions",
+    "outcome": "The next turn sees the revised description."
+  },
+  "https://github.com/NousResearch/hermes-agent/pull/170864": {
+    "title": "Identical saves",
+    "outcome": "Saving unchanged text preserves the activity clock."
+  },
+  "https://github.com/NousResearch/hermes-agent/pull/170877": {
+    "title": "Skill removal notices",
+    "outcome": "User text stays separate from the removal notice."
+  },
+  "https://github.com/NousResearch/hermes-agent/pull/170916": {
+    "title": "Rolled back edits",
+    "outcome": "Only committed edits count as skill activity."
+  },
+  "https://github.com/multica-ai/multica/pull/12961": {
+    "title": "Long reply threads",
+    "outcome": "The query skips hashing every reply body."
+  },
+  "https://github.com/multica-ai/multica/pull/12962": {
+    "title": "500 visible comments",
+    "metric": "Project lookups",
+    "before": 500,
+    "after": 1,
+    "unit": "count",
+    "direction": "lower",
+    "evidence": [
+      "Project reads — 500",
+      "Project reads — 1."
+    ]
+  },
+  "https://github.com/multica-ai/multica/pull/12964": {
+    "title": "Thread pagination",
+    "outcome": "The next page resumes at the last summary that fit."
+  },
+  "https://github.com/multica-ai/multica/pull/12967": {
+    "title": "100 agent replies",
+    "metric": "Input queries",
+    "before": 300,
+    "after": 1,
+    "unit": "count",
+    "direction": "lower",
+    "evidence": [
+      "Input queries — 300",
+      "Input queries — 1."
+    ]
+  },
+  "https://github.com/multica-ai/multica/pull/12968": {
+    "title": "Batch move preview",
+    "outcome": "The preview shares one ancestor lookup."
+  },
+  "https://github.com/multica-ai/multica/pull/12975": {
+    "title": "55,602-byte timeline",
+    "metric": "Allocation per request",
+    "before": 15.47,
+    "after": 1.21,
+    "unit": "MB",
+    "direction": "lower",
+    "evidence": [
+      "15.47 MB",
+      "1.21 MB"
+    ]
+  },
+  "https://github.com/multica-ai/multica/pull/12976": {
+    "title": "10,000 chat messages",
+    "metric": "Rows filtered out",
+    "before": 995000,
+    "after": 397,
+    "unit": "count",
+    "direction": "lower",
+    "evidence": [
+      "Rows filtered — 995,000",
+      "Rows filtered — 397"
+    ]
+  },
+  "https://github.com/multica-ai/multica/pull/12977": {
+    "title": "Manual unread markers",
+    "outcome": "Empty task links skip the comment scan."
+  },
+  "https://github.com/multica-ai/multica/pull/12987": {
+    "title": "Delayed job claims",
+    "outcome": "The worker gets a full lease starting at claim time."
+  },
+  "https://github.com/multica-ai/multica/pull/12988": {
+    "title": "5,000 idle triggers",
+    "metric": "SQL calls per tick",
+    "before": 5003,
+    "after": 4,
+    "unit": "count",
+    "direction": "lower",
+    "evidence": [
+      "5,003 total sql calls",
+      "4 total sql calls"
+    ]
+  },
+  "https://github.com/multica-ai/multica/pull/12994": {
+    "title": "50 latest statuses",
+    "metric": "Run rows read",
+    "before": 250000,
+    "after": 50,
+    "unit": "count",
+    "direction": "lower",
+    "evidence": [
+      "250,000 run rows read",
+      "50 run rows read"
+    ]
+  },
+  "https://github.com/multica-ai/multica/pull/12997": {
+    "title": "Run lists",
+    "outcome": "Lists skip webhook bodies while details retain them."
+  },
+  "https://github.com/multica-ai/multica/pull/12998": {
+    "title": "Older MCP calls",
+    "outcome": "Loading more calls keeps the current client options."
+  },
+  "https://github.com/multica-ai/multica/pull/13000": {
+    "title": "One MCP comment",
+    "metric": "Buffer accesses",
+    "before": 11368,
+    "after": 6,
+    "unit": "count",
+    "direction": "lower",
+    "evidence": [
+      "11,368 buffer accesses",
+      "6 buffer accesses"
+    ]
+  },
+  "https://github.com/multica-ai/multica/pull/13008": {
+    "title": "Trigger renames",
+    "outcome": "Renaming a trigger preserves concurrent schedule edits."
+  },
+  "https://github.com/multica-ai/multica/pull/13012": {
+    "title": "Chat titles",
+    "outcome": "The answer supplies the title instead of reasoning text."
+  },
+  "https://github.com/multica-ai/multica/pull/13013": {
+    "title": "Quick actions",
+    "outcome": "Default-only models can return suggestions again."
+  },
+  "https://github.com/multica-ai/multica/pull/13014": {
+    "title": "Crossed-out mentions",
+    "outcome": "A crossed-out agent receives no new work."
+  },
+  "https://github.com/multica-ai/multica/pull/13019": {
+    "title": "Daily trigger edits",
+    "outcome": "A new schedule skips slots before the edit."
+  },
+  "https://github.com/multica-ai/multica/pull/13020": {
+    "title": "Postponed triggers",
+    "outcome": "An obsolete slot can no longer dispatch work."
+  },
+  "https://github.com/multica-ai/multica/pull/13021": {
+    "title": "Project restoration",
+    "outcome": "An archive that wins the race keeps automation paused."
+  },
+  "https://github.com/multica-ai/multica/pull/13029": {
+    "title": "Split UTF-8 characters",
+    "outcome": "A truncated error can still mark execution as failed."
+  },
+  "https://github.com/multica-ai/multica/pull/13030": {
+    "title": "Gantt dates",
+    "outcome": "The marker advances at local midnight."
+  },
+  "https://github.com/multica-ai/multica/pull/13031": {
+    "title": "Cleanup retries",
+    "outcome": "A truncated error no longer delays the retry."
+  },
+  "https://github.com/multica-ai/multica/pull/13032": {
+    "title": "Pasted runbooks",
+    "outcome": "Save includes Markdown still waiting in the editor."
+  },
+  "https://github.com/multica-ai/multica/pull/13033": {
+    "title": "Squad instructions",
+    "outcome": "A quick save retains the pasted instructions."
+  },
+  "https://github.com/multica-ai/multica/pull/13034": {
+    "title": "Overlapping replies",
+    "outcome": "Sending one reply preserves the next draft."
+  },
+  "https://github.com/multica-ai/multica/pull/13036": {
+    "title": "Undoing an edit",
+    "outcome": "The discarded instructions stay discarded."
+  },
+  "https://github.com/multica-ai/multica/pull/13037": {
+    "title": "Slow save responses",
+    "outcome": "The editor stays open for more recent changes."
+  },
+  "https://github.com/multica-ai/multica/pull/13038": {
+    "title": "Project creation",
+    "outcome": "Edits made after submission stay in the draft."
+  },
+  "https://github.com/multica-ai/multica/pull/13039": {
+    "title": "Closing an issue draft",
+    "outcome": "Escape preserves the latest description."
+  },
+  "https://github.com/multica-ai/multica/pull/13040": {
+    "title": "Conversation starters",
+    "outcome": "Closing settings flushes the pending edit."
+  },
+  "https://github.com/opensandbox-group/OpenSandbox/pull/3726": {
+    "title": "Snapshot write failures",
+    "outcome": "A temporary lock leaves the snapshot eligible for retry."
+  },
+  "https://github.com/opensandbox-group/OpenSandbox/pull/3728": {
+    "title": "Committed snapshots",
+    "outcome": "A later read can save a pending worker result."
+  },
+  "https://github.com/opensandbox-group/OpenSandbox/pull/3729": {
+    "title": "Wake deadlines",
+    "outcome": "A retry that would exceed the deadline never starts."
+  },
+  "https://github.com/opensandbox-group/OpenSandbox/pull/3730": {
+    "title": "Cold Python imports",
+    "outcome": "The repository loads in a fresh interpreter."
+  },
+  "https://github.com/opensandbox-group/OpenSandbox/pull/3751": {
+    "title": "CLI metrics warnings",
+    "outcome": "Warnings go to stderr and leave the data stream clean."
+  },
+  "https://github.com/opensandbox-group/OpenSandbox/pull/3752": {
+    "title": "Sandbox filters",
+    "outcome": "The CLI accepts Resuming as a filter."
+  },
+  "https://github.com/opensandbox-group/OpenSandbox/pull/3753": {
+    "title": "Cancelled pool cleanup",
+    "outcome": "The sandbox is deleted before cancellation returns."
+  },
+  "https://github.com/opensandbox-group/OpenSandbox/pull/3758": {
+    "title": "Pool shutdown",
+    "outcome": "An active shrink gets time to finish deletion."
+  },
+  "https://github.com/opensandbox-group/OpenSandbox/pull/3879": {
+    "title": "JVM state filters",
+    "outcome": "Kotlin and Java clients can select Resuming."
+  },
+  "https://github.com/opensandbox-group/OpenSandbox/pull/3880": {
+    "title": "Kotlin wake retries",
+    "outcome": "The client rechecks the deadline before dispatch."
+  },
+  "https://github.com/opensandbox-group/OpenSandbox/pull/3881": {
+    "title": "Graceful pool drain",
+    "outcome": "Reaped sandboxes still reach deletion."
+  },
+  "https://github.com/opensandbox-group/OpenSandbox/pull/3882": {
+    "title": "Interrupted drains",
+    "outcome": "Each deletion finishes before the next ID is taken."
+  },
+  "https://github.com/opensandbox-group/OpenSandbox/pull/3883": {
+    "title": "Fast Sandbox endpoints",
+    "outcome": "Local endpoint lookup bypasses unrelated queued work."
+  },
+  "https://github.com/opensandbox-group/OpenSandbox/pull/3884": {
+    "title": "Chunked resume replies",
+    "outcome": "An empty success response no longer requires JSON."
+  },
+  "https://github.com/opensandbox-group/OpenSandbox/pull/3885": {
+    "title": "Invalid readiness timeouts",
+    "outcome": "Validation runs before Python or JS sends a resume."
+  },
+  "https://github.com/opensandbox-group/OpenSandbox/pull/3886": {
+    "title": "Full update queues",
+    "outcome": "Rejected requests get a one-second retry hint."
+  },
+  "https://github.com/opensandbox-group/OpenSandbox/pull/3903": {
+    "title": "Invalid .NET timeouts",
+    "outcome": "Both entry points reject invalid waits before transport."
+  },
+  "https://github.com/opensandbox-group/OpenSandbox/pull/3926": {
+    "title": "Console resume",
+    "outcome": "Proposed status checks refresh Shell after resume."
+  },
+  "https://github.com/opensandbox-group/OpenSandbox/pull/3927": {
+    "title": "Pod annotations",
+    "outcome": "Proposal limits tenant annotations to approved keys."
+  },
+  "https://github.com/opensandbox-group/OpenSandbox/pull/3928": {
+    "title": "Snapshot status",
+    "outcome": "Proposed polling protects final state from stale lists."
+  },
+  "https://github.com/paperclipai/paperclip/pull/25822": {
+    "title": "Workflow sorting",
+    "outcome": "A sole ready successor bypasses the sorted queue."
+  },
+  "https://github.com/paperclipai/paperclip/pull/25823": {
+    "title": "Activity across clock changes",
+    "outcome": "UTC day keys preserve all fourteen dates."
+  },
+  "https://github.com/paperclipai/paperclip/pull/25837": {
+    "title": "Annual cron schedules",
+    "outcome": "The search skips days that cannot match."
+  },
+  "https://github.com/paperclipai/paperclip/pull/25838": {
+    "title": "100 task blockers",
+    "outcome": "One graph traversal checks all candidate blockers."
+  },
+  "https://github.com/paperclipai/paperclip/pull/25839": {
+    "title": "Skipped run offers",
+    "outcome": "Long skip sequences switch to indexed queue lookups."
+  },
+  "https://github.com/spring-projects/spring-ai/pull/7624": {
+    "title": "Tagged tool errors",
+    "outcome": "The response retains its error flag and image."
+  },
+  "https://github.com/spring-projects/spring-ai/pull/7625": {
+    "title": "Tool call limits",
+    "outcome": "The model receives the limit error on its next turn."
+  },
+  "https://github.com/spring-projects/spring-ai/pull/7626": {
+    "title": "Paused tool calls",
+    "outcome": "Memory retains the complete payload after resumption."
+  },
+  "https://github.com/spring-projects/spring-ai/pull/7627": {
+    "title": "Denied bookings",
+    "outcome": "The weather lookup keeps its call allowance."
+  },
+  "https://github.com/spring-projects/spring-ai/pull/7628": {
+    "title": "Concurrent streams",
+    "outcome": "Each subscriber receives its own final answer."
+  },
+  "https://github.com/spring-projects/spring-ai/pull/7653": {
+    "title": "Large Anthropic replies",
+    "outcome": "The SDK parses a 20,000,001-character string."
+  },
+  "https://github.com/spring-projects/spring-ai/pull/7654": {
+    "title": "Blocked stream readers",
+    "outcome": "Closing the response releases the waiting reader."
+  },
+  "https://github.com/spring-projects/spring-ai/pull/7655": {
+    "title": "OpenAI SDK migration",
+    "outcome": "Declared fields stay separate from extensions."
+  }
+}
