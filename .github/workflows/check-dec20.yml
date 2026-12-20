@@ -1,0 +1,27 @@
+name: Validate the existing Wiki and archive
+on:
+  push:
+    branches: [verify/dec20-wiki]
+permissions:
+  contents: read
+jobs:
+  publish:
+    if: github.repository == 'teavamc/engineering-notes'
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: teavamc/engineering-notes.wiki
+          ref: master
+          path: wiki
+          fetch-depth: 0
+      - run: |
+          git -C wiki log -1 --oneline
+          python build.py --wiki wiki
+          git diff --stat README.md
+          git -C wiki diff --stat
