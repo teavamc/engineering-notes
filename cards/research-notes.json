@@ -1,4 +1,10 @@
 {
+  "agentteams-task-reliability": {
+    "project": "AgentTeams",
+    "mark": "agentteams",
+    "summary": "I cut the wait for a new Matrix message from 5 s to 51 ms with 50 receipts pending.",
+    "archiveFirst": true
+  },
   "multica-six-buffers": {
     "project": "Multica",
     "mark": "multica",

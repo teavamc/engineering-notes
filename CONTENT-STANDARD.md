@@ -26,6 +26,8 @@ The preview data describes the report's experiment. Merge status comes from upst
 
 Use the [research-notes skill](.agents/skills/research-notes/SKILL.md). Write a first-person English investigation around one question. Cite primary evidence, separate observation from inference and include what the experiment leaves open. The topic determines the section headings. Use a brief, standalone summary and the project name on the paper. The mark is a local SVG filename stem under the site's brands/notes directory. Use teavamc for a cross-project paper. For example, the page ID agent-infra-localmcp resolves to a different public slug. Never key a card by guessing from its URL.
 
+When an article ships through the archive before the Wiki, use the same stable ID for its card and `docs/<id>.md`. Set `archiveFirst` to true only for that publication path and prepare the corresponding site index entry. The source must exist with a title. Once the Wiki indexes the note, its Markdown and history take precedence and a missing Wiki page fails validation. Keep the same card and route through the transition.
+
 ## Checks and publication
 
 Run from the archive with Python 3.10 or newer.

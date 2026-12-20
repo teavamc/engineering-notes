@@ -14,6 +14,8 @@ A system for coordinating agent assignments, progress reports and task recovery.
 
 [Upstream repository](https://github.com/agentscope-ai/AgentTeams)
 
+Research note · [Keeping task decisions, reports and Matrix delivery consistent in AgentTeams](docs/agentteams-task-reliability.md)
+
 - 2026-12-18 · [#1955 — A Leader retried past a successful cancellation](https://github.com/teavamc/engineering-notes/wiki/agent-teams-PR-1955)
 - 2026-12-18 · [#1952 — A fifth Controller read started after the history deadline](https://github.com/teavamc/engineering-notes/wiki/agent-teams-PR-1952)
 - 2026-12-18 · [#1951 — Fifty pending receipts delayed live work by five seconds](https://github.com/teavamc/engineering-notes/wiki/agent-teams-PR-1951)

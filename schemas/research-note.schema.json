@@ -31,6 +31,10 @@
         "minLength": 20,
         "maxLength": 280,
         "pattern": "^\\S(?:[^\\r\\n]*\\S)?$"
+      },
+      "archiveFirst": {
+        "type": "boolean",
+        "description": "This paper has a matching docs source and can appear before its Wiki index entry."
       }
     }
   }

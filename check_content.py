@@ -61,7 +61,16 @@ def check_reports(cards, reports):
         raise ValueError(f"Cards without reports {sorted(cards.keys() - seen)}")
 
 
-def check_wiki(wiki, reports, notes):
+def archive_notes(notes, root):
+    staged = {key for key, card in notes.items() if card.get("archiveFirst")}
+    for key in staged:
+        path = root / "docs" / f"{key}.md"
+        if not path.is_file() or not path.read_text(encoding="utf-8").startswith("# "):
+            raise ValueError(f"Missing archive article or title for {key}")
+    return staged
+
+
+def check_wiki(wiki, reports, notes, staged=()):
     home = (wiki / "Home.md").read_text(encoding="utf-8")
     found = set()
     for page in wiki.glob("*-PR-*.md"):
@@ -78,9 +87,10 @@ def check_wiki(wiki, reports, notes):
     indexed = set(re.findall(
         r"^[ \t]*(?:[-*+]|\d+[.)])\s+.*?\]\(https://github\.com/teavamc/engineering-notes/wiki/([\w-]+)\)",
         index, re.M))
-    if indexed != notes.keys():
-        raise ValueError(f"Note index and cards disagree {sorted(indexed ^ notes.keys())}")
-    for key in notes:
+    mismatch = (indexed - notes.keys()) | (notes.keys() - indexed - set(staged))
+    if mismatch:
+        raise ValueError(f"Note index and cards disagree {sorted(mismatch)}")
+    for key in indexed:
         if not (wiki / f"{key}.md").is_file():
             raise ValueError(f"Missing note {key}")
 
@@ -89,8 +99,9 @@ def validate(wiki=None, root=ROOT):
     reports = read_cards("contribution", root)
     notes = read_cards("research-note", root)
     check_reports(reports, root / "reports")
+    staged = archive_notes(notes, root)
     if wiki:
-        check_wiki(wiki, reports, notes)
+        check_wiki(wiki, reports, notes, staged)
     return len(reports), len(notes)
 
 
