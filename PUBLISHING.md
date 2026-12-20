@@ -1,5 +1,7 @@
 # Publishing a report
 
+Start with the [content standard](CONTENT-STANDARD.md). Install the validator once with `python -m pip install -r requirements-content.txt`. Add or update the public preview in the same change as the source. For a new or substantively revised PR report include a separate figure under each of the before and after headings. Show the same input, scale, unit and control in both. Preserve historical figure URLs.
+
 I keep the source in `reports/<project-slug>/<PR-number>.md`. The project slug is lowercase and uses hyphens. The first two paragraphs follow this format.
 
 ~~~markdown
@@ -31,6 +33,7 @@ From the root of the archive with Python 3.10 or later, I run the following comm
 ~~~sh
 git clone https://github.com/teavamc/engineering-notes.wiki.git ../engineering-notes.wiki
 python build.py --wiki ../engineering-notes.wiki
+python check_content.py --wiki ../engineering-notes.wiki
 git status --short
 git -C ../engineering-notes.wiki status --short
 ~~~
@@ -42,7 +45,7 @@ The [GitHub Wiki](https://github.com/teavamc/engineering-notes/wiki) is the sour
 
 ## Adding research notes
 
-Edit the [Research Notes index](https://github.com/teavamc/engineering-notes/wiki/Research-Notes) in the GitHub Wiki. Use a second-level heading linked to each project's Wiki page, followed by a list of links to individual notes. The contribution generator does not publish or edit Research Notes.
+Edit the [Research Notes index](https://github.com/teavamc/engineering-notes/wiki/Research-Notes) in the GitHub Wiki. Use a second-level heading linked to each project's Wiki page, followed by a list of links to individual notes. The contribution generator does not publish or edit Research Notes. Pair each indexed note with its Wiki ID in `cards/research-notes.json`. Follow the [research guide](.agents/skills/research-notes/SKILL.md). Check the finished Wiki against the archive with `python check_content.py --wiki ../engineering-notes.wiki`.
 
 ## Refresh the personal site
 

@@ -11,3 +11,7 @@ Keep diagrams, charts, and tables simple and monochrome throughout the repositor
 Use native SVG by default for new or revised technical diagrams and charts. Apply the [technical-diagrams skill](.agents/skills/technical-diagrams/SKILL.md) when creating, editing, or reviewing figures for this repository, including its Wiki. Keep tabular data in accessible Markdown tables. Preserve existing published asset URLs.
 
 For every publication that changes an article or its figures, complete the personal site steps in PUBLISHING.md. This includes SVG-only edits. The site build manages local copies and checks image delivery automatically.
+
+## Content handoff
+
+Follow [CONTENT-STANDARD.md](CONTENT-STANDARD.md) for new and revised public writing. Use [research-notes](.agents/skills/research-notes/SKILL.md) for research and [site-publisher](.agents/skills/site-publisher/SKILL.md) for verification and publication. For upstream reports use the report template in PUBLISHING.md. Keep private review notes outside this repository. Each public preview travels with its article. Run the checks described in the standard before publication.

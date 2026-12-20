@@ -5,6 +5,8 @@ from datetime import date
 from pathlib import Path
 from collections import defaultdict
 
+from check_content import validate
+
 repo = "https://github.com/teavamc/engineering-notes"
 wiki_url = repo + "/wiki"
 project_descriptions = {
@@ -42,6 +44,7 @@ As agents run longer tasks, the interesting question is less whether a sandbox c
 args = argparse.ArgumentParser()
 args.add_argument("--wiki", type=Path)
 wiki = args.parse_args().wiki
+validate()
 if wiki and not (wiki / ".git").is_dir():
     raise SystemExit("Pass a cloned wiki repository")
 # Keep published Wiki IDs stable when a contribution is resubmitted.
