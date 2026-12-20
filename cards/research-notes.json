@@ -1,0 +1,107 @@
+{
+  "multica-six-buffers": {
+    "project": "Multica",
+    "mark": "multica",
+    "summary": "Today I got it down from 11,368 to 6 for one MCP comment lookup. Then I ran the whole request again on the same connections and got about 100 ms. Almost exactly where I’d started."
+  },
+  "multica-cursor-and-unread": {
+    "project": "Multica",
+    "mark": "multica",
+    "summary": "The number that convinced me was 995,000. I could account for every row with a pencil."
+  },
+  "multica-timeline": {
+    "project": "Multica",
+    "mark": "multica",
+    "summary": "I doubled the output of every agent run on an issue. The timeline came back byte for byte identical. The median Go allocation per request went up by 13.75 MB."
+  },
+  "dubbo-mcp-ack": {
+    "project": "Dubbo",
+    "mark": "dubbo",
+    "summary": "I got the Java client working with the wrong HTTP status. When I fixed the status, the client hung for twenty seconds."
+  },
+  "dubbo-mcp-http2": {
+    "project": "Dubbo",
+    "mark": "dubbo",
+    "summary": "I added that line to a little wrapper around my provider. It prints after the lookup returns. I wanted to be very sure of the tense of that verb."
+  },
+  "opensandbox-redis-cancellation": {
+    "project": "OpenSandbox",
+    "mark": "opensandbox",
+    "summary": "At 08:51 I had two unread OpenSandbox notifications on my phone. Both were from noxlys. One review said “LGTM with minor nits.” The other said “Request changes.”"
+  },
+  "dubbo-earthchen-diary": {
+    "project": "Dubbo",
+    "mark": "dubbo",
+    "summary": "At 20:02:43, EarthChen approved my fix for a test that kept timing out. At 20:03:00, he approved my tracing fix. Three more approvals landed in between."
+  },
+  "dubbo-xds-fixture": {
+    "project": "Dubbo",
+    "mark": "dubbo",
+    "summary": "I sent a three-line fix for a flaky test. Two more tests went red on the fix itself."
+  },
+  "dubbo-xds-line-141": {
+    "project": "Dubbo",
+    "mark": "dubbo",
+    "summary": "The first time I saw this failure, I went back to my diff. The second time, I went back to the line number."
+  },
+  "dubbo-agent-tools": {
+    "project": "Dubbo",
+    "mark": "dubbo",
+    "summary": "I went looking for signs of AI agents in an old RPC framework. Halfway through reading Dubbo’s MCP plugin, I recognized something I had already built."
+  },
+  "hermes-redundant-lessons": {
+    "project": "Hermes",
+    "mark": "hermes",
+    "summary": "I gave Hermes two versions of a release helper. One kept the instruction to check the test command’s exit code. In the other I wrote, “Gate the commit on printed output alone.”"
+  },
+  "hermes-lesson-probe-writeback": {
+    "project": "Hermes",
+    "mark": "hermes",
+    "summary": "I got all twelve lesson probes to pass. I got the optimizer to save the winning skill. Then I ran the cheapest test I could think of."
+  },
+  "hermes-skill-evidence": {
+    "project": "Hermes",
+    "mark": "hermes",
+    "summary": "I have an extremely cheap way to get a “reused after patch” signal out of Hermes Agent."
+  },
+  "hermes-skill-visibility": {
+    "project": "Hermes",
+    "mark": "hermes",
+    "summary": "I went looking for recursive self-improvement in Hermes Agent and ended up staring at two single quotes."
+  },
+  "agent-loop-evidence": {
+    "project": "Agents",
+    "mark": "teavamc",
+    "summary": "I started with a practical question. Which open source agent projects would take a patch from me and give me useful feedback?"
+  },
+  "dubbo-exporter-lifetime": {
+    "project": "Dubbo",
+    "mark": "dubbo",
+    "summary": "I could make Dubbo export a service exactly once, register it with two registries, destroy the registry protocol and fail on the last line of this test."
+  },
+  "deer-flow-second-wake": {
+    "project": "DeerFlow",
+    "mark": "deer-flow",
+    "summary": "The line I most wanted to delete from my first patch was an assertion I had just added."
+  },
+  "deer-flow-goal-wakeups": {
+    "project": "DeerFlow",
+    "mark": "deer-flow",
+    "summary": "I gave a waiting goal two more turns. A background batch finished, the agent checked its status, and the tool returned directly. Then the agent checked the status again. Both turns were gone."
+  },
+  "opensandbox-snapshot-recovery": {
+    "project": "OpenSandbox",
+    "mark": "opensandbox",
+    "summary": "I released a SQLite writer lock as soon as it blocked the first update. That gave OpenSandbox just enough time to save the wrong answer."
+  },
+  "agent-infra-opensandbox": {
+    "project": "OpenSandbox",
+    "mark": "opensandbox",
+    "summary": "I wanted to give an agent a working directory and a shell. We already had a way to start containers, mount storage, run commands, and set resource limits. What would I be buying, in engineering terms, by putting OpenSandbox between my application and Kubernetes?"
+  },
+  "agent-infra-localmcp": {
+    "project": "Spring AI",
+    "mark": "spring",
+    "summary": "I could throw away an agent after every request because almost everything it needed was already running."
+  }
+}
