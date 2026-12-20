@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 204" width="800" height="204" role="img" aria-labelledby="title desc">
+  <title id="title">60 messages against a 1,048,576-byte limit</title>
+  <desc id="desc">ASCII escapes in JSON — 1,094,386 B · blocked. Compact UTF-8 — 553,076 B · accepted.</desc>
+  <rect width="800" height="204" fill="#fff"/>
+  <path d="M24 59H776M24 123H776" stroke="#ccc"/>
+  <g font-family="Arial, sans-serif" fill="#161616">
+    <text x="24" y="38" font-weight="700" font-size="22">60 messages against a 1,048,576-byte limit</text>
+    <g font-weight="700" font-size="15" fill="#555">
+      <text x="24" y="98">BEFORE</text>
+      <text x="24" y="166">PATCH</text>
+    </g>
+    <g font-size="20">
+      <text x="147" y="98">ASCII escapes in JSON</text>
+      <text x="147" y="166">Compact UTF-8</text>
+    </g>
+    <g text-anchor="end" font-weight="700" font-size="20">
+      <text x="776" y="98" fill="#555">1,094,386 B · blocked</text>
+      <text x="776" y="166">553,076 B · accepted</text>
+    </g>
+  </g>
+</svg>

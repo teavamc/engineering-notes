@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 204" width="800" height="204" role="img" aria-labelledby="title desc">
+  <title id="title">Snapshot finishes at 2.7 s in the mock backend</title>
+  <desc id="desc">Use only the list refresh — Creating at 6.9 s. Follow the snapshot ID — Ready or Failed at ~4 s.</desc>
+  <rect width="800" height="204" fill="#fff"/>
+  <path d="M24 59H776M24 123H776" stroke="#ccc"/>
+  <g font-family="Arial, sans-serif" fill="#161616">
+    <text x="24" y="38" font-weight="700" font-size="22">Snapshot finishes at 2.7 s in the mock backend</text>
+    <g font-weight="700" font-size="15" fill="#555">
+      <text x="24" y="98">BEFORE</text>
+      <text x="24" y="166">PATCH</text>
+    </g>
+    <g font-size="20">
+      <text x="147" y="98">Use only the list refresh</text>
+      <text x="147" y="166">Follow the snapshot ID</text>
+    </g>
+    <g text-anchor="end" font-weight="700" font-size="20">
+      <text x="776" y="98" fill="#555">Creating at 6.9 s</text>
+      <text x="776" y="166">Ready or Failed at ~4 s</text>
+    </g>
+  </g>
+</svg>

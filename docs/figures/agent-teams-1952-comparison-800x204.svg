@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 204" width="800" height="204" role="img" aria-labelledby="title desc">
+  <title id="title">Median poll with a 2.6 s delay per batch</title>
+  <desc id="desc">Fresh timeout for every batch — 13.0224 s · 5 GETs. Share the remaining budget — 10.0030 s · 4 GETs.</desc>
+  <rect width="800" height="204" fill="#fff"/>
+  <path d="M24 59H776M24 123H776" stroke="#ccc"/>
+  <g font-family="Arial, sans-serif" fill="#161616">
+    <text x="24" y="38" font-weight="700" font-size="22">Median poll with a 2.6 s delay per batch</text>
+    <g font-weight="700" font-size="15" fill="#555">
+      <text x="24" y="98">BEFORE</text>
+      <text x="24" y="166">PATCH</text>
+    </g>
+    <g font-size="20">
+      <text x="147" y="98">Fresh timeout for every batch</text>
+      <text x="147" y="166">Share the remaining budget</text>
+    </g>
+    <g text-anchor="end" font-weight="700" font-size="20">
+      <text x="776" y="98" fill="#555">13.0224 s · 5 GETs</text>
+      <text x="776" y="166">10.0030 s · 4 GETs</text>
+    </g>
+  </g>
+</svg>

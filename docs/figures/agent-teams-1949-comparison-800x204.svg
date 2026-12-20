@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 204" width="800" height="204" role="img" aria-labelledby="title desc">
+  <title id="title">Leader B completes before A resumes</title>
+  <desc id="desc">Upload A, then reject its version — 10 wrong files. Reserve summary before upload — 0 wrong files.</desc>
+  <rect width="800" height="204" fill="#fff"/>
+  <path d="M24 59H776M24 123H776" stroke="#ccc"/>
+  <g font-family="Arial, sans-serif" fill="#161616">
+    <text x="24" y="38" font-weight="700" font-size="22">Leader B completes before A resumes</text>
+    <g font-weight="700" font-size="15" fill="#555">
+      <text x="24" y="98">BEFORE</text>
+      <text x="24" y="166">PATCH</text>
+    </g>
+    <g font-size="20">
+      <text x="147" y="98">Upload A, then reject its version</text>
+      <text x="147" y="166">Reserve summary before upload</text>
+    </g>
+    <g text-anchor="end" font-weight="700" font-size="20">
+      <text x="776" y="98" fill="#555">10 wrong files</text>
+      <text x="776" y="166">0 wrong files</text>
+    </g>
+  </g>
+</svg>

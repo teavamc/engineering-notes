@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 204" width="800" height="204" role="img" aria-labelledby="title desc">
+  <title id="title">Pages committed in four rounds</title>
+  <desc id="desc">Rooms 0 and 2 get both turns — 2, 0, 2, 0. Interrupted gap starts next — 1, 1, 1, 1.</desc>
+  <rect width="800" height="204" fill="#fff"/>
+  <path d="M24 59H776M24 123H776" stroke="#ccc"/>
+  <g font-family="Arial, sans-serif" fill="#161616">
+    <text x="24" y="38" font-weight="700" font-size="22">Pages committed in four rounds</text>
+    <g font-weight="700" font-size="15" fill="#555">
+      <text x="24" y="98">BEFORE</text>
+      <text x="24" y="166">PATCH</text>
+    </g>
+    <g font-size="20">
+      <text x="147" y="98">Rooms 0 and 2 get both turns</text>
+      <text x="147" y="166">Interrupted gap starts next</text>
+    </g>
+    <g text-anchor="end" font-weight="700" font-size="20">
+      <text x="776" y="98" fill="#555">2, 0, 2, 0</text>
+      <text x="776" y="166">1, 1, 1, 1</text>
+    </g>
+  </g>
+</svg>

@@ -14,6 +14,19 @@ A system for coordinating agent assignments, progress reports and task recovery.
 
 [Upstream repository](https://github.com/agentscope-ai/AgentTeams)
 
+- 2026-12-18 · [#1955 — A Leader retried past a successful cancellation](https://github.com/teavamc/engineering-notes/wiki/agent-teams-PR-1955)
+- 2026-12-18 · [#1952 — A fifth Controller read started after the history deadline](https://github.com/teavamc/engineering-notes/wiki/agent-teams-PR-1952)
+- 2026-12-18 · [#1951 — Fifty pending receipts delayed live work by five seconds](https://github.com/teavamc/engineering-notes/wiki/agent-teams-PR-1951)
+- 2026-12-18 · [#1950 — Sixty Chinese messages stalled the Matrix device cursor](https://github.com/teavamc/engineering-notes/wiki/agent-teams-PR-1950)
+- 2026-12-18 · [#1949 — The losing writer replaced the winning task report](https://github.com/teavamc/engineering-notes/wiki/agent-teams-PR-1949)
+- 2026-12-18 · [#1948 — The plan assigned work that the worker could not acknowledge](https://github.com/teavamc/engineering-notes/wiki/agent-teams-PR-1948)
+- 2026-12-18 · [#1947 — A quarantined sync window hid an earlier Matrix message](https://github.com/teavamc/engineering-notes/wiki/agent-teams-PR-1947)
+- 2026-12-18 · [#1946 — A Matrix timeout paid for the last state read twice](https://github.com/teavamc/engineering-notes/wiki/agent-teams-PR-1946)
+- 2026-12-18 · [#1945 — A delivered report left the project in progress](https://github.com/teavamc/engineering-notes/wiki/agent-teams-PR-1945)
+- 2026-12-18 · [#1944 — An old child result survived a return to revision](https://github.com/teavamc/engineering-notes/wiki/agent-teams-PR-1944)
+- 2026-12-18 · [#1943 — A project room opened with no runnable task](https://github.com/teavamc/engineering-notes/wiki/agent-teams-PR-1943)
+- 2026-12-18 · [#1942 — A project retry replaced the report behind an existing receipt](https://github.com/teavamc/engineering-notes/wiki/agent-teams-PR-1942)
+- 2026-12-18 · [#1941 — Half the Matrix rooms never got a full turn](https://github.com/teavamc/engineering-notes/wiki/agent-teams-PR-1941)
 - 2026-12-18 · [#1940 — A second Matrix room outlasted the history round](https://github.com/teavamc/engineering-notes/wiki/agent-teams-PR-1940)
 - 2026-12-18 · [#1939 — Deleted tasks occupied every recovery cache slot](https://github.com/teavamc/engineering-notes/wiki/agent-teams-PR-1939)
 - 2026-12-18 · [#1938 — Two successful progress reports left one note in history](https://github.com/teavamc/engineering-notes/wiki/agent-teams-PR-1938)
@@ -36,6 +49,10 @@ A multi-agent harness with goal tracking, background workers and persistent batc
 
 [Upstream repository](https://github.com/bytedance/deer-flow)
 
+- 2026-12-20 · [#9543 — A ten-row JSONL export page kept rescanning earlier results](https://github.com/teavamc/engineering-notes/wiki/deer-flow-PR-9543)
+- 2026-12-19 · [#9485 — A hundred older runs added a hundred duration queries · Merged](https://github.com/teavamc/engineering-notes/wiki/deer-flow-PR-9485)
+- 2026-12-18 · [#9471 — A twenty-batch page needed twenty-one queries · Merged](https://github.com/teavamc/engineering-notes/wiki/deer-flow-PR-9471)
+- 2026-12-18 · [#9470 — One PostgreSQL claim locked work meant for another worker](https://github.com/teavamc/engineering-notes/wiki/deer-flow-PR-9470)
 - 2026-12-15 · [#9353 — Why a paused batch could wait forever after a partial result](https://github.com/teavamc/engineering-notes/wiki/deer-flow-PR-9353)
 - 2026-12-15 · [#9348 — Why a completed batch ran the status tool twice](https://github.com/teavamc/engineering-notes/wiki/deer-flow-PR-9348)
 - 2026-12-15 · [#9346 — A worker poll decided which subagents a manual retry restarted · Merged](https://github.com/teavamc/engineering-notes/wiki/deer-flow-PR-9342)
@@ -125,6 +142,10 @@ A runtime for running AI agent code in isolated environments.
 
 [Upstream repository](https://github.com/opensandbox-group/OpenSandbox)
 
+- 2026-12-18 · [#3928 — A snapshot stayed in Creating after the operation finished](https://github.com/teavamc/engineering-notes/wiki/opensandbox-PR-3928)
+- 2026-12-18 · [#3927 — Where an exact Pod annotation disappears in BatchSandbox](https://github.com/teavamc/engineering-notes/wiki/opensandbox-PR-3927)
+- 2026-12-18 · [#3926 — Resume finished while the console still disabled Shell](https://github.com/teavamc/engineering-notes/wiki/opensandbox-PR-3926)
+- 2026-12-18 · [#3903 — An invalid readiness timeout still sent the resume request](https://github.com/teavamc/engineering-notes/wiki/opensandbox-PR-3903)
 - 2026-12-18 · [#3886 — A full update queue gave callers no retry delay](https://github.com/teavamc/engineering-notes/wiki/opensandbox-PR-3886)
 - 2026-12-18 · [#3885 — An invalid readiness timeout still sent a resume request](https://github.com/teavamc/engineering-notes/wiki/opensandbox-PR-3885)
 - 2026-12-18 · [#3884 — An empty chunked acknowledgement stopped JavaScript resume](https://github.com/teavamc/engineering-notes/wiki/opensandbox-PR-3884)

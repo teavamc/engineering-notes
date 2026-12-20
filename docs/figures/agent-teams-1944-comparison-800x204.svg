@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 204" width="800" height="204" role="img" aria-labelledby="title desc">
+  <title id="title">Child changes between acceptance and file lookup</title>
+  <desc id="desc">Trust the earlier acceptance — 42 stale reports. Recheck at artifact read — 0 stale reports.</desc>
+  <rect width="800" height="204" fill="#fff"/>
+  <path d="M24 59H776M24 123H776" stroke="#ccc"/>
+  <g font-family="Arial, sans-serif" fill="#161616">
+    <text x="24" y="38" font-weight="700" font-size="22">Child changes between acceptance and file lookup</text>
+    <g font-weight="700" font-size="15" fill="#555">
+      <text x="24" y="98">BEFORE</text>
+      <text x="24" y="166">PATCH</text>
+    </g>
+    <g font-size="20">
+      <text x="147" y="98">Trust the earlier acceptance</text>
+      <text x="147" y="166">Recheck at artifact read</text>
+    </g>
+    <g text-anchor="end" font-weight="700" font-size="20">
+      <text x="776" y="98" fill="#555">42 stale reports</text>
+      <text x="776" y="166">0 stale reports</text>
+    </g>
+  </g>
+</svg>
