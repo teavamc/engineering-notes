@@ -20,8 +20,12 @@ jobs:
           ref: master
           path: wiki
           fetch-depth: 0
-      - run: |
+      - name: Verify stable Wiki pages and count source reports
+        run: |
           git -C wiki log -1 --oneline
           python build.py --wiki wiki
           git diff --stat README.md
           git -C wiki diff --stat
+          test -s wiki/Research-Notes.md
+          test -s wiki/Home.md
+          find reports -type f -name '*.md' | wc -l
