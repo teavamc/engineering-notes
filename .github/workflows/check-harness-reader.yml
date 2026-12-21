@@ -50,15 +50,15 @@ jobs:
                       for svg in p.locator('svg').all():
                           assert svg.evaluate("""s=>[...s.querySelectorAll('text')].every(t=>{let b=t.getBBox();return b.x>=0 && b.width+b.x<=960 && b.y>=0 && b.y+b.height<=s.viewBox.baseVal.height})""")
                       for k,expected in enumerate(['100','100','201','101','111','223']):
-                          p.locator(f'label[for="r{k}"]').click()
+                          p.locator(f'#r{k}').click()
                           assert ''.join(p.locator('.sample:visible b').all_text_contents())==expected
                           assert p.evaluate("document.documentElement.scrollWidth") <= w
-                      p.locator('label[for="r1"]').click()
-                      p.locator('#r1').focus()
-                      p.keyboard.press('ArrowRight')
+                      p.locator('#r1').click()
+                      p.locator('#r2').focus()
+                      p.keyboard.press('Enter')
                       assert p.locator('#t2').is_visible()
                       assert not errors,errors
-                      assert p.locator("summary").count()==6
+                      assert p.locator("details pre").count()==6 and p.locator(".readout summary").count()==6
                       p.locator('summary').first.focus()
                       p.keyboard.press('Enter')
                       assert p.locator("details pre").first.is_visible()
