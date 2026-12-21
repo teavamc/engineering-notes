@@ -50,6 +50,13 @@ jobs:
                       for svg in p.locator('svg').all():
                           assert svg.evaluate("""s=>[...s.querySelectorAll('text')].every(t=>{let b=t.getBBox();return b.x>=0 && b.width+b.x<=960 && b.y>=0 && b.y+b.height<=s.viewBox.baseVal.height})""")
                       assert not errors,errors
+                      assert p.locator("summary").count()==6
+                      p.locator('summary').first.focus()
+                      p.keyboard.press('Enter')
+                      assert p.locator("details pre").first.is_visible()
+                      p.keyboard.press('Enter')
+                      assert p.locator("figure .compact:visible").count()==(3 if w<741 else 0)
+                      p.evaluate('window.scrollTo(0,0)')
                       if lang=='zh' and w in [1260,390]:
                           emit(w,p.screenshot(type='jpeg',quality=82,clip={'x':0,'y':0,'width':w,'height':1560},full_page=True))
                       if lang=='zh' and w==1260:
