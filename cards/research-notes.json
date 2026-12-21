@@ -1,4 +1,9 @@
 {
+  "agentteams-agentscope-harness": {
+    "project": "Agent Infra",
+    "mark": "teavamc",
+    "summary": "When can a submitted result start the next worker, and when does it only send a message?"
+  },
   "agentteams-task-reliability": {
     "project": "AgentTeams",
     "mark": "agentteams",

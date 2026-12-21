@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="f3-title f3-desc" width="960" height="660" viewBox="0 0 960 660">
+<title id="f3-title">Worker provisioning and tool workspaces</title>
+<desc id="f3-desc">AgentTeams can launch a Worker using Docker or Kubernetes. Its open source sandbox selection stops at registration. AgentScope reuses a valid workspace by ID or looks up the remote sandbox and attaches or creates it.</desc>
+<defs><marker id="f3-tip" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#252525"/></marker></defs>
+<rect width="960" height="660" fill="white"/>
+<g font-family="Arial, Helvetica, sans-serif">
+<rect x="26" y="21" width="38" height="32" fill="#191919" stroke="#222" stroke-width="1.6" />
+<text x="45" y="44" font-size="19" font-weight="700" fill="white" text-anchor="middle">A</text>
+<text x="80" y="45" font-size="23" font-weight="700" fill="#171717" text-anchor="start">AgentTeams  /  buildWorkerBackends</text>
+<rect x="26" y="119" width="246" height="78" fill="#fff" stroke="#252525" stroke-width="1.6" />
+<text x="149" y="154" font-size="22" font-weight="700" fill="#151515" text-anchor="middle">Worker</text>
+<text x="149" y="180" font-size="18" font-weight="400" fill="#484848" text-anchor="middle">spec.runtime / image</text>
+<rect x="363" y="83" width="213" height="56" fill="#fff" stroke="#252525" stroke-width="1.6" />
+<text x="469.5" y="118" font-size="22" font-weight="700" fill="#151515" text-anchor="middle">embedded</text>
+<rect x="363" y="154" width="213" height="56" fill="#fff" stroke="#252525" stroke-width="1.6" />
+<text x="469.5" y="189" font-size="22" font-weight="700" fill="#151515" text-anchor="middle">incluster + k8s</text>
+<rect x="363" y="225" width="213" height="56" fill="#fff" stroke="#252525" stroke-width="1.6" />
+<text x="469.5" y="260" font-size="22" font-weight="700" fill="#151515" text-anchor="middle">sandbox</text>
+<path d="M272 158H310V111H363" stroke="#252525" stroke-width="2" fill="none" marker-end="url(#f3-tip)"/>
+<path d="M310 158V182H363" stroke="#252525" stroke-width="2" fill="none" marker-end="url(#f3-tip)"/>
+<path d="M310 182V253H363" stroke="#252525" stroke-width="2" fill="none" marker-end="url(#f3-tip)"/>
+<rect x="694" y="83" width="240" height="56" fill="#fff" stroke="#252525" stroke-width="1.6" />
+<text x="814" y="118" font-size="22" font-weight="700" fill="#151515" text-anchor="middle">Docker</text>
+<rect x="694" y="154" width="240" height="56" fill="#fff" stroke="#252525" stroke-width="1.6" />
+<text x="814" y="189" font-size="22" font-weight="700" fill="#151515" text-anchor="middle">Kubernetes Pod</text>
+<path d="M576 111H694" stroke="#252525" stroke-width="2" fill="none" marker-end="url(#f3-tip)"/>
+<path d="M576 182H694" stroke="#252525" stroke-width="2" fill="none" marker-end="url(#f3-tip)"/>
+<path d="M576 253H655M655 239V267" stroke="#252525" stroke-width="2" fill="none"/>
+<rect x="694" y="225" width="240" height="56" fill="#fff" stroke="#252525" stroke-width="1.6" stroke-dasharray="7 5"/>
+<text x="814" y="260" font-size="22" font-weight="700" fill="#151515" text-anchor="middle">SandboxClaim</text>
+<text x="502" y="311" font-size="18" font-weight="700" fill="#181818" text-anchor="middle">WARN  /  0 registered</text>
+<path d="M26 334H934" stroke="#aaa" stroke-width="2" fill="none"/>
+<rect x="26" y="357" width="38" height="32" fill="#191919" stroke="#222" stroke-width="1.6" />
+<text x="45" y="380" font-size="19" font-weight="700" fill="white" text-anchor="middle">B</text>
+<text x="80" y="381" font-size="23" font-weight="700" fill="#171717" text-anchor="start">AgentScope  /  OpenSandboxWorkspaceManager</text>
+<rect x="26" y="430" width="246" height="74" fill="#fff" stroke="#252525" stroke-width="1.6" />
+<text x="149" y="463" font-size="22" font-weight="700" fill="#151515" text-anchor="middle">workspace_id</text>
+<text x="149" y="489" font-size="18" font-weight="400" fill="#484848" text-anchor="middle">get_workspace</text>
+<rect x="363" y="430" width="213" height="74" fill="#fff" stroke="#252525" stroke-width="1.6" />
+<text x="469.5" y="463" font-size="22" font-weight="700" fill="#151515" text-anchor="middle">Cache</text>
+<text x="469.5" y="489" font-size="18" font-weight="400" fill="#484848" text-anchor="middle">prepare_for_reuse</text>
+<rect x="694" y="430" width="240" height="74" fill="#191919" stroke="#252525" stroke-width="1.6" />
+<text x="814" y="463" font-size="22" font-weight="700" fill="white" text-anchor="middle">Workspace</text>
+<text x="814" y="489" font-size="18" font-weight="400" fill="#eee" text-anchor="middle">commands.run</text>
+<path d="M272 467H363" stroke="#252525" stroke-width="2" fill="none" marker-end="url(#f3-tip)"/>
+<path d="M576 467H694" stroke="#252525" stroke-width="2" fill="none" marker-end="url(#f3-tip)"/>
+<text x="635" y="455" font-size="18" font-weight="400" fill="#181818" text-anchor="middle">valid</text>
+<rect x="363" y="555" width="213" height="74" fill="#fff" stroke="#252525" stroke-width="1.6" />
+<text x="469.5" y="588" font-size="22" font-weight="700" fill="#151515" text-anchor="middle">Metadata</text>
+<text x="469.5" y="614" font-size="18" font-weight="400" fill="#484848" text-anchor="middle">workspace.id</text>
+<rect x="694" y="555" width="240" height="74" fill="#fff" stroke="#252525" stroke-width="1.6" />
+<text x="814" y="588" font-size="22" font-weight="700" fill="#151515" text-anchor="middle">OpenSandbox</text>
+<text x="814" y="614" font-size="18" font-weight="400" fill="#484848" text-anchor="middle">connect / resume / create</text>
+<path d="M469 504V555" stroke="#252525" stroke-width="2" fill="none" marker-end="url(#f3-tip)"/>
+<text x="485" y="535" font-size="17" font-weight="400" fill="#333" text-anchor="start">miss / lost</text>
+<path d="M576 592H694" stroke="#252525" stroke-width="2" fill="none" marker-end="url(#f3-tip)"/>
+<path d="M814 555V504" stroke="#252525" stroke-width="2" fill="none" marker-end="url(#f3-tip)"/>
+<text x="635" y="580" font-size="17" font-weight="400" fill="#181818" text-anchor="middle">lookup</text>
+</g>
+</svg>

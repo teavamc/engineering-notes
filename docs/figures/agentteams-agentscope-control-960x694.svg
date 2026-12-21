@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="f1-title f1-desc" width="960" height="694" viewBox="0 0 960 694">
+<title id="f1-title">AgentTeams and AgentScope service boundaries</title>
+<desc id="f1-desc">AgentTeams runs the worker harness separately. Matrix brings events and the controller owns task operations. The AgentScope service uses sessions, a message bus and a workspace manager. A local Agent can run without the service.</desc>
+<defs><marker id="f1-tip" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#252525"/></marker></defs>
+<rect width="960" height="694" fill="white"/>
+<g font-family="Arial, Helvetica, sans-serif">
+<rect x="26" y="22" width="38" height="32" fill="#191919" stroke="#222" stroke-width="1.6" />
+<text x="45" y="45" font-size="19" font-weight="700" fill="white" text-anchor="middle">A</text>
+<text x="80" y="46" font-size="23" font-weight="700" fill="#171717" text-anchor="start">AgentTeams</text>
+<rect x="26" y="86" width="215" height="76" fill="#fff" stroke="#252525" stroke-width="1.6" />
+<text x="133.5" y="120" font-size="22" font-weight="700" fill="#151515" text-anchor="middle">Matrix</text>
+<text x="133.5" y="146" font-size="18" font-weight="400" fill="#484848" text-anchor="middle">room / event</text>
+<rect x="340" y="86" width="265" height="76" fill="#191919" stroke="#252525" stroke-width="1.6" />
+<text x="472.5" y="120" font-size="22" font-weight="700" fill="white" text-anchor="middle">Worker</text>
+<text x="472.5" y="146" font-size="18" font-weight="400" fill="#eee" text-anchor="middle">Harness + adapter</text>
+<rect x="698" y="86" width="236" height="76" fill="#fff" stroke="#252525" stroke-width="1.6" />
+<text x="816" y="120" font-size="22" font-weight="700" fill="#151515" text-anchor="middle">Go Controller</text>
+<text x="816" y="146" font-size="18" font-weight="400" fill="#484848" text-anchor="middle">Task API + operator</text>
+<path d="M241 124H340" stroke="#252525" stroke-width="2" fill="none" marker-end="url(#f1-tip)"/>
+<text x="290" y="113" font-size="17" font-weight="400" fill="#181818" text-anchor="middle">event</text>
+<path d="M605 124H698" stroke="#252525" stroke-width="2" fill="none" marker-end="url(#f1-tip)"/>
+<text x="651" y="113" font-size="17" font-weight="400" fill="#181818" text-anchor="middle">submit</text>
+<rect x="26" y="225" width="215" height="72" fill="#fff" stroke="#252525" stroke-width="1.6" />
+<text x="133.5" y="257" font-size="22" font-weight="700" fill="#151515" text-anchor="middle">Homeserver</text>
+<text x="133.5" y="283" font-size="18" font-weight="400" fill="#484848" text-anchor="middle">room history</text>
+<rect x="340" y="225" width="265" height="72" fill="#fff" stroke="#252525" stroke-width="1.6" />
+<text x="472.5" y="257" font-size="22" font-weight="700" fill="#151515" text-anchor="middle">Object storage</text>
+<text x="472.5" y="283" font-size="18" font-weight="400" fill="#484848" text-anchor="middle">task state / artifacts</text>
+<rect x="698" y="225" width="236" height="72" fill="#fff" stroke="#252525" stroke-width="1.6" />
+<text x="816" y="257" font-size="22" font-weight="700" fill="#151515" text-anchor="middle">Resource API</text>
+<text x="816" y="283" font-size="18" font-weight="400" fill="#484848" text-anchor="middle">Worker / Team</text>
+<path d="M134 162V225" stroke="#252525" stroke-width="2" fill="none" marker-end="url(#f1-tip)"/>
+<path d="M816 162V225" stroke="#252525" stroke-width="2" fill="none" marker-end="url(#f1-tip)"/>
+<path d="M749 162V193H473V225" stroke="#252525" stroke-width="2" fill="none" marker-end="url(#f1-tip)"/>
+<text x="620" y="185" font-size="17" font-weight="400" fill="#181818" text-anchor="middle">commit</text>
+<text x="866" y="199" font-size="16" font-weight="400" fill="#181818" text-anchor="middle">reconcile</text>
+<path d="M26 337H934" stroke="#a9a9a9" stroke-width="2" fill="none"/>
+<rect x="26" y="364" width="38" height="32" fill="#191919" stroke="#222" stroke-width="1.6" />
+<text x="45" y="387" font-size="19" font-weight="700" fill="white" text-anchor="middle">B</text>
+<text x="80" y="388" font-size="23" font-weight="700" fill="#171717" text-anchor="start">AgentScope 2  /  Agent Service</text>
+<rect x="26" y="425" width="215" height="76" fill="#fff" stroke="#252525" stroke-width="1.6" />
+<text x="133.5" y="459" font-size="22" font-weight="700" fill="#151515" text-anchor="middle">FastAPI</text>
+<text x="133.5" y="485" font-size="18" font-weight="400" fill="#484848" text-anchor="middle">chat / session</text>
+<rect x="340" y="425" width="265" height="76" fill="#191919" stroke="#252525" stroke-width="1.6" />
+<text x="472.5" y="459" font-size="22" font-weight="700" fill="white" text-anchor="middle">Agent</text>
+<text x="472.5" y="485" font-size="18" font-weight="400" fill="#eee" text-anchor="middle">model + tool loop</text>
+<rect x="698" y="425" width="236" height="76" fill="#fff" stroke="#252525" stroke-width="1.6" />
+<text x="816" y="459" font-size="22" font-weight="700" fill="#151515" text-anchor="middle">Workspace</text>
+<text x="816" y="485" font-size="18" font-weight="400" fill="#484848" text-anchor="middle">tool execution</text>
+<path d="M241 463H340" stroke="#252525" stroke-width="2" fill="none" marker-end="url(#f1-tip)"/>
+<text x="290" y="451" font-size="17" font-weight="400" fill="#181818" text-anchor="middle">reply</text>
+<path d="M605 463H698" stroke="#252525" stroke-width="2" fill="none" marker-end="url(#f1-tip)"/>
+<text x="651" y="451" font-size="17" font-weight="400" fill="#181818" text-anchor="middle">tool</text>
+<rect x="26" y="582" width="215" height="72" fill="#fff" stroke="#252525" stroke-width="1.6" />
+<text x="133.5" y="614" font-size="22" font-weight="700" fill="#151515" text-anchor="middle">Storage</text>
+<text x="133.5" y="640" font-size="18" font-weight="400" fill="#484848" text-anchor="middle">agent / session</text>
+<rect x="340" y="582" width="265" height="72" fill="#fff" stroke="#252525" stroke-width="1.6" />
+<text x="472.5" y="614" font-size="22" font-weight="700" fill="#151515" text-anchor="middle">Message bus</text>
+<text x="472.5" y="640" font-size="18" font-weight="400" fill="#484848" text-anchor="middle">inbox / wakeup</text>
+<rect x="698" y="582" width="236" height="72" fill="#fff" stroke="#252525" stroke-width="1.6" />
+<text x="816" y="614" font-size="22" font-weight="700" fill="#151515" text-anchor="middle">Backend</text>
+<text x="816" y="640" font-size="18" font-weight="400" fill="#484848" text-anchor="middle">local / K8s / cloud</text>
+<path d="M134 501V582" stroke="#252525" stroke-width="2" fill="none" marker-end="url(#f1-tip)"/>
+<path d="M473 501V582" stroke="#252525" stroke-width="2" fill="none" marker-end="url(#f1-tip)"/>
+<path d="M816 501V582" stroke="#252525" stroke-width="2" fill="none" marker-end="url(#f1-tip)"/>
+<text x="194" y="546" font-size="17" font-weight="400" fill="#181818" text-anchor="middle">save</text>
+<text x="545" y="546" font-size="17" font-weight="400" fill="#181818" text-anchor="middle">TeamSay</text>
+<text x="863" y="546" font-size="17" font-weight="400" fill="#181818" text-anchor="middle">exec</text>
+</g>
+</svg>

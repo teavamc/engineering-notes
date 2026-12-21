@@ -1,0 +1,63 @@
+name: Preview the bilingual research note
+on:
+  push:
+    branches: [notes/agentteams-agentscope-harness]
+    paths: ['docs/**', 'cards/**', '_preview/agentteams-agentscope-harness/metadata.json', '_preview/agentteams-agentscope-harness/site/**', '.github/workflows/preview-harness-article.yml']
+permissions:
+  contents: read
+jobs:
+  bilingual:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: archive
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: teavamc/teavamc.github.io
+          ref: d73c341d5935bec31c5155749c0096685cb51f9e
+          path: site
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Work only in a local full-history Wiki clone
+        run: |
+          git clone -q https://github.com/teavamc/engineering-notes.wiki.git wiki
+          git -C wiki log -1 --format=%H
+          python archive/_preview/agentteams-agentscope-harness/stage_site.py wiki site
+          git -C wiki add Research-Notes.md agent-infra.md agentteams-agentscope-harness.md
+          git -C wiki -c user.name=Preview -c user.email=preview@example.invalid commit -qm "Local preview only"
+          python -m pip install -q playwright pillow beautifulsoup4==4.13.5 -r archive/requirements-content.txt
+          python archive/check_content.py --wiki wiki
+          (cd archive && python -m unittest -v test_content)
+          python -m playwright install chromium > /dev/null
+      - name: Build and review translations
+        working-directory: site
+        run: |
+          TEAVAMC_PREPARE_ZH=1 python _build/render.py ../wiki ../archive
+          python _build/zh_render.py --pending
+          python _build/zh_render.py --accept-metadata
+          python _build/zh_render.py --pending
+          python _build/render.py ../wiki ../archive
+          python _build/check_zh.py
+          python _build/check_galaxy.py
+          python _build/check_shelves.py
+          python - <<'PY'
+          from bs4 import BeautifulSoup
+          from pathlib import Path
+          import json
+          for lang in ['','zh/']:
+              url='/'+lang+'notes/agentteams-agentscope-harness/'
+              doc=BeautifulSoup(Path(url[1:]+'index.html').read_text(),'html.parser')
+              print('Article',url,doc.article.h1.text)
+              assert len(doc.article.select('img'))==3
+              assert len(doc.article.select('table'))==6
+              assert url in Path(lang+'search.json').read_text()
+              assert url in Path(lang+'feed.xml').read_text()
+              assert url in Path('sitemap.xml').read_text()
+              assert url in Path(lang+'index.html').read_text()
+          PY

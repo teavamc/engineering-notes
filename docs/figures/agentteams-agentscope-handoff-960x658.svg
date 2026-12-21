@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="f2-title f2-desc" width="960" height="658" viewBox="0 0 960 658">
+<title id="f2-title">Three meanings of a completed delegation</title>
+<desc id="f2-desc">The AgentTeams main plan can advance from A to C. In TeamPipeline the answer comes back to its leader. In the service TeamSay addresses a session inbox.</desc>
+<defs><marker id="f2-tip" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#252525"/></marker></defs>
+<rect width="960" height="658" fill="white"/>
+<g font-family="Arial, Helvetica, sans-serif">
+<rect x="26" y="25" width="38" height="32" fill="#191919" stroke="#222" stroke-width="1.6" />
+<text x="45" y="48" font-size="19" font-weight="700" fill="white" text-anchor="middle">1</text>
+<text x="80" y="49" font-size="23" font-weight="700" fill="#171717" text-anchor="start">AgentTeams  /  A → C</text>
+<rect x="26" y="91" width="209" height="74" fill="#fff" stroke="#252525" stroke-width="1.6" />
+<text x="130.5" y="124" font-size="22" font-weight="700" fill="#151515" text-anchor="middle">Worker A</text>
+<text x="130.5" y="150" font-size="18" font-weight="400" fill="#484848" text-anchor="middle">submit</text>
+<rect x="337" y="91" width="286" height="74" fill="#191919" stroke="#252525" stroke-width="1.6" />
+<text x="480" y="124" font-size="22" font-weight="700" fill="white" text-anchor="middle">Controller</text>
+<text x="480" y="150" font-size="18" font-weight="400" fill="#eee" text-anchor="middle">task_handoff</text>
+<rect x="725" y="91" width="209" height="74" fill="#fff" stroke="#252525" stroke-width="1.6" />
+<text x="829.5" y="124" font-size="22" font-weight="700" fill="#151515" text-anchor="middle">Worker C</text>
+<text x="829.5" y="150" font-size="18" font-weight="400" fill="#484848" text-anchor="middle">assigned</text>
+<path d="M235 128H337" stroke="#252525" stroke-width="2" fill="none" marker-end="url(#f2-tip)"/>
+<path d="M623 128H725" stroke="#252525" stroke-width="2" fill="none" marker-end="url(#f2-tip)"/>
+<text x="286" y="117" font-size="17" font-weight="400" fill="#181818" text-anchor="middle">result</text>
+<text x="674" y="117" font-size="17" font-weight="400" fill="#181818" text-anchor="middle">notify</text>
+<text x="480" y="197" font-size="19" font-weight="700" fill="#181818" text-anchor="middle">submission_id  ·  notifyTxn</text>
+<path d="M26 220H934" stroke="#aaa" stroke-width="2" fill="none"/>
+<rect x="26" y="246" width="38" height="32" fill="#191919" stroke="#222" stroke-width="1.6" />
+<text x="45" y="269" font-size="19" font-weight="700" fill="white" text-anchor="middle">2</text>
+<text x="80" y="270" font-size="23" font-weight="700" fill="#171717" text-anchor="start">AgentScope  /  TeamPipeline</text>
+<rect x="26" y="309" width="209" height="74" fill="#fff" stroke="#252525" stroke-width="1.6" />
+<text x="130.5" y="342" font-size="22" font-weight="700" fill="#151515" text-anchor="middle">Leader</text>
+<text x="130.5" y="368" font-size="18" font-weight="400" fill="#484848" text-anchor="middle">TeamAssign</text>
+<rect x="337" y="309" width="286" height="74" fill="#fff" stroke="#252525" stroke-width="1.6" />
+<text x="480" y="342" font-size="22" font-weight="700" fill="#151515" text-anchor="middle">Member</text>
+<text x="480" y="368" font-size="18" font-weight="400" fill="#484848" text-anchor="middle">reply_stream</text>
+<rect x="725" y="309" width="209" height="74" fill="#191919" stroke="#252525" stroke-width="1.6" />
+<text x="829.5" y="342" font-size="22" font-weight="700" fill="white" text-anchor="middle">Leader</text>
+<text x="829.5" y="368" font-size="18" font-weight="400" fill="#eee" text-anchor="middle">ToolResultBlock</text>
+<path d="M235 346H337" stroke="#252525" stroke-width="2" fill="none" marker-end="url(#f2-tip)"/>
+<path d="M623 346H725" stroke="#252525" stroke-width="2" fill="none" marker-end="url(#f2-tip)"/>
+<text x="286" y="335" font-size="17" font-weight="400" fill="#181818" text-anchor="middle">prompt</text>
+<text x="674" y="335" font-size="17" font-weight="400" fill="#181818" text-anchor="middle">reply</text>
+<text x="480" y="415" font-size="19" font-weight="700" fill="#181818" text-anchor="middle">member context  →  final reply  →  leader context</text>
+<path d="M26 439H934" stroke="#aaa" stroke-width="2" fill="none"/>
+<rect x="26" y="465" width="38" height="32" fill="#191919" stroke="#222" stroke-width="1.6" />
+<text x="45" y="488" font-size="19" font-weight="700" fill="white" text-anchor="middle">3</text>
+<text x="80" y="489" font-size="23" font-weight="700" fill="#171717" text-anchor="start">AgentScope  /  Agent Service</text>
+<rect x="26" y="525" width="209" height="74" fill="#fff" stroke="#252525" stroke-width="1.6" />
+<text x="130.5" y="558" font-size="22" font-weight="700" fill="#151515" text-anchor="middle">Member</text>
+<text x="130.5" y="584" font-size="18" font-weight="400" fill="#484848" text-anchor="middle">TeamSay</text>
+<rect x="337" y="525" width="286" height="74" fill="#191919" stroke="#252525" stroke-width="1.6" />
+<text x="480" y="558" font-size="22" font-weight="700" fill="white" text-anchor="middle">Inbox</text>
+<text x="480" y="584" font-size="18" font-weight="400" fill="#eee" text-anchor="middle">HintBlock + wakeup</text>
+<rect x="725" y="525" width="209" height="74" fill="#fff" stroke="#252525" stroke-width="1.6" />
+<text x="829.5" y="558" font-size="22" font-weight="700" fill="#151515" text-anchor="middle">Recipient</text>
+<text x="829.5" y="584" font-size="18" font-weight="400" fill="#484848" text-anchor="middle">on_reasoning</text>
+<path d="M235 562H337" stroke="#252525" stroke-width="2" fill="none" marker-end="url(#f2-tip)"/>
+<path d="M623 562H725" stroke="#252525" stroke-width="2" fill="none" marker-end="url(#f2-tip)"/>
+<text x="286" y="551" font-size="17" font-weight="400" fill="#181818" text-anchor="middle">route</text>
+<text x="674" y="551" font-size="17" font-weight="400" fill="#181818" text-anchor="middle">drain</text>
+<text x="480" y="635" font-size="19" font-weight="700" fill="#181818" text-anchor="middle">agent_id  ·  session_id</text>
+</g>
+</svg>
