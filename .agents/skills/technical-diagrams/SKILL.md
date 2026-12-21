@@ -5,11 +5,19 @@ description: Create or review monochrome SVG diagrams and charts for engineering
 
 # Technical diagrams
 
-Read the repository's AGENTS.md and PUBLISHING.md. Use the author's supplied material. Keep plans, observed behavior, and measurements distinct. Use English for Research Notes unless the author specifies otherwise.
+Read the repository's AGENTS.md and PUBLISHING.md. Use the author's supplied material. Keep plans, observed behavior, and measurements distinct. For Research Notes, draft in Simplified Chinese and prepare the English companion. Match the labels, alt text and captions to the reading language. Reuse one SVG across languages when its labels are shared identifiers.
 
 ## Choose the visual argument
 
 Write down the relationship the reader should be able to trace. Use a sequence diagram for ordering and call scope, a component diagram for ownership and process boundaries, a timeline for state lifetime, or aligned views for alternatives. Show how an item is created, used, and released where relevant. Label the direction and meaning of arrows. Explain any line styles. Mark proposals explicitly and avoid implying measured durations or costs without data.
+
+## Untangle a complex figure
+
+1. Write the claim in a sentence. Make a small working list of each actor, the state it owns, the events that change it and the evidence for each edge. Drop everything that cannot change the answer. Keep this working list out of the published note.
+2. Choose one meaning for position. Use ownership lanes for a race, dependency layers for architecture, or a shared baseline for a comparison. If both a dependency graph and a runtime trace matter, draw separate views. State the arrow direction in each caption.
+3. Set the shared path once. Number the few transitions the reader should follow. Carry the numbers into the prose or source walkthrough. Route secondary lines in outer gutters. Keep arrowheads off labels. Split the view at a named boundary before reducing text size.
+4. Compare branches in the same order, with the same field names, scale and units. Draw the failure at the point it becomes observable. For a retry show the value read, the condition checked and which value survives. Distinguish an acknowledged write from independently read state.
+5. Check every arrow against a specific revision, observation or clearly marked inference. Supply an equivalent linear account for narrow screens. See [the visual note guide](../research-notes/references/visual-notes.md) for the handoff from figures to HTML and Wiki.
 
 ## Draw
 

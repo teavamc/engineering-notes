@@ -36,7 +36,11 @@ jobs:
           from playwright.sync_api import sync_playwright
           import xml.etree.ElementTree as ET
           src=Path('.agents/skills/research-notes/examples/agentteams-retry.html')
-          ET.fromstring(re.search(r'<svg .*?</svg>',src.read_text(),re.S).group())
+          for svg in re.findall(r'<svg .*?</svg>',src.read_text(),re.S): ET.fromstring(svg)
+          for file in Path('.agents/skills').rglob('*.md'):
+              for link in re.findall(r'\]\(([^)]+)\)',file.read_text()):
+                  if not link.startswith(('https:', 'http:', '#')):
+                      assert (file.parent/link.split('#')[0]).is_file(),(file,link)
           with sync_playwright() as pw:
               browser=pw.chromium.launch(executable_path=shutil.which('google-chrome'))
               for w,scheme in [(1140,'light'),(390,'dark'),(768,'light'),(320,'dark')]:
@@ -49,7 +53,13 @@ jobs:
                   print('layout',w,page.evaluate('[document.documentElement.scrollWidth,document.body.scrollHeight]'))
                   assert page.evaluate('document.documentElement.scrollWidth')<=w
                   assert not errors, errors
+                  assert page.locator("svg:visible").count()==1
+                  assert page.evaluate("""[...document.querySelectorAll("svg text")].every(t=>{
+                    const box=t.getBBox()
+                    return box.x>=0 && box.x+box.width<=t.ownerSVGElement.viewBox.baseVal.width
+                  })""")
                   assert page.evaluate("""[...document.querySelectorAll('a[href^="#"]')].every(a=>document.getElementById(a.hash.slice(1)))""")
+                  assert page.evaluate("document.querySelectorAll('svg')[0].getBoundingClientRect().width>0")== (w>720)
                   if w in (1140,390):
                       jpg=page.screenshot(type='jpeg',quality=81,full_page=True)
                       data=base64.b64encode(jpg).decode()
