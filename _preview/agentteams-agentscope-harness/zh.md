@@ -1,12 +1,14 @@
 # AgentTeams 与 AgentScope 的架构与选型
 
-一个 Agent 运行时（harness）负责调用模型、执行工具和管理会话。AgentTeams 在运行时之外管理成员与任务。AgentScope 让应用直接定义 Agent 的执行过程，也提供托管会话、消息和工作区的服务层。
+[AgentScope 2.0 的官方全景图](https://github.com/agentscope-ai/agentscope/blob/d1ad690f6285a94640c45546442d723d15b535f4/assets/images/agentscope.png)把 AgentTeams 和 QwenPaw 放在框架上方的应用区。选型时，先看你需要管理什么。是一次推理里的模型和工具调用，还是一组能独立运行、互相交付成果的成员？
+
+两者都能组织多个 Agent 协作。AgentScope 允许应用定义推理循环，也可以用服务层托管多个会话。AgentTeams 在成员运行时（harness）之外维护团队、成员生命周期和任务依赖。全景图说明了两者在生态中的位置，具体成员用哪个运行时，还要看部署配置。
 
 如果已有 CI 系统按提交版本管理评审和测试，我会保留这套规则，用 AgentScope 组织模型调用和工具执行。如果多个独立运行的成员需要按任务依赖分工、返工、重新指派，我会优先评估 AgentTeams。
 
 ## 架构对比
 
-我先看两套系统把什么交给应用、什么交给平台。两张图按职责分层。第一张拆解一套可部署的平台，第二张拆解一个可嵌入应用的 Python 包。两图的计数单位不同，层的顺序也不代表调用顺序。
+下面两张图按职责分层。第一张拆解一套可部署的平台，第二张拆解一个可嵌入应用的 Python 包。两图的计数单位不同，层的顺序也不代表调用顺序。
 
 ### AgentTeams 的平台架构
 
@@ -24,13 +26,15 @@
 
 ### AgentScope 的 Python 包结构
 
-我统计了 [Python 源码目录](https://github.com/agentscope-ai/agentscope/tree/d1ad690f6285a94640c45546442d723d15b535f4/src/agentscope)下直接包含 `__init__.py` 的一级子目录，共 **27 个子包**，按主要职责归为 **5 层**。其中包括私有工具包 `_utils`。根目录的单文件模块和更深的子包不重复计入。
+先看官方全景图中蓝色的框架区，按外框可以读出七个部分。顶层的 Agent Service 管会话、后台任务和工作区池。中间的 Agent Engine 组织推理、权限检查和工具执行，Event System 对外传递事件，Workspace 提供文件和执行环境。下方的 Model 接入模型，Context Management 压缩或卸载上下文，Agent Middleware 允许应用介入推理和执行。
+
+这些职责和源码目录并非一一对应。例如，图中的引擎横跨 `agent`、`permission` 和 `tool`。我统计了 [Python 2.0.14dev 源码目录](https://github.com/agentscope-ai/agentscope/tree/d1ad690f6285a94640c45546442d723d15b535f4/src/agentscope)下直接包含 `__init__.py` 的一级子目录，共 **27 个子包**，按主要职责归为 **5 层**。其中包括私有工具包 `_utils`。根目录的单文件模块和更深的子包不重复计入。
 
 ![AgentScope 的 27 个一级子包分为接入、编排、执行、能力和基础五层。](../../docs/figures/agentscope-architecture-960x1212.svg)
 
 图 2　AgentScope 的包结构。应用可以直接使用执行层的 Agent，按需接入模型、工具和工作区。只有需要框架托管 HTTP 服务时，才需要图中的服务入口。
 
-[官网的服务架构图](https://github.com/agentscope-ai/docs/blob/aa454589c0ec2e378ce1ba0c3ad7ff1810cb8ff7/zh/versions/2.0.13/deploy/agent-service.mdx#资源模型)进一步展开了 `app` 里的资源关系。用户标识划定租户边界。边界内，凭证、智能体、会话、工作区、消息和调度是六类持久化资源，加上消息总线共七类。一个智能体可以有多个会话，每个会话保存自己的消息并绑定工作区。要决定两个会话能否看到同一份文件，还要看工作区的分配策略。
+[官网 2.0.13 的服务架构图](https://github.com/agentscope-ai/docs/blob/aa454589c0ec2e378ce1ba0c3ad7ff1810cb8ff7/zh/versions/2.0.13/deploy/agent-service.mdx#资源模型)进一步展开了 `app` 里的资源关系。用户标识划定租户边界。边界内，凭证、智能体、会话、工作区、消息和调度是六类持久化资源，加上消息总线共七类。一个智能体可以有多个会话，每个会话保存自己的消息并绑定工作区。要决定两个会话能否看到同一份文件，还要看工作区的分配策略。
 
 应用构造 [Agent](https://github.com/agentscope-ai/agentscope/blob/d1ad690f6285a94640c45546442d723d15b535f4/src/agentscope/agent/_agent.py#L137-L253) 时可以指定模型、工具集和中间件。一次 `reply_stream` 调用以事件形式返回推理、工具调用和回复。工具执行前的确认、上下文压缩和模型选择都可以在应用中调整。在 AgentTeams 中，这类改动取决于成员所用运行时开放的接口。
 

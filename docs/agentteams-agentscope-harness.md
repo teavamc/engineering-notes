@@ -1,12 +1,14 @@
 # AgentTeams and AgentScope in practice
 
-An agent harness runs the model loop, invokes tools and manages sessions. AgentTeams manages members and tasks across harnesses. AgentScope lets an application define the agent loop directly and offers a service layer for sessions, messaging and workspaces.
+The [official AgentScope 2.0 overview](https://github.com/agentscope-ai/agentscope/blob/d1ad690f6285a94640c45546442d723d15b535f4/assets/images/agentscope.png) places AgentTeams and QwenPaw in the application area above the framework. My first design question is what I want the system to manage. Is it the model and tool calls within a reasoning loop, or a group of independently running workers handing off results?
+
+Both systems support multi-agent work. AgentScope lets an application define the reasoning loop and optionally host multiple sessions as a service. AgentTeams manages teams, worker lifecycles and task dependencies outside each agent harness. The diagram shows where the projects fit in the ecosystem. The deployment configuration determines which harness a worker actually runs.
 
 When CI already ties reviews and tests to a revision, I would keep those rules in CI and use AgentScope for model calls and tools. When independently managed workers need to divide, revise and reassign work according to dependencies, I would evaluate AgentTeams first.
 
 ## Architecture
 
-I start with the division of responsibility between the application and the platform. The first diagram groups the components of a deployable platform. The second groups packages in a Python library. They count different things. Vertical position indicates responsibility, independent of call order.
+The first diagram groups the components of a deployable platform. The second groups packages in a Python library. They count different things. Vertical position indicates responsibility, independent of call order.
 
 ### AgentTeams platform architecture
 
@@ -24,13 +26,15 @@ The [controller](https://github.com/agentscope-ai/AgentTeams/blob/192d1b8215bebd
 
 ### AgentScope Python package structure
 
-I counted the immediate subdirectories of the [Python source tree](https://github.com/agentscope-ai/agentscope/tree/d1ad690f6285a94640c45546442d723d15b535f4/src/agentscope) containing `__init__.py`. The **27 subpackages** fall into **5 layers** by primary responsibility. This includes the private `_utils` package and excludes standalone modules at the root and nested packages.
+The blue framework area in the official overview contains seven major blocks. Agent Service manages sessions, background jobs and a workspace pool. In the middle, Agent Engine coordinates reasoning, permission checks and tool execution. Event System streams events, and Workspace supplies files and execution environments. Below them, Model connects providers, Context Management compresses or offloads context, and Agent Middleware lets applications intervene in reasoning and execution.
+
+One block can span several packages. The engine alone touches `agent`, `permission` and `tool`. I counted the immediate subdirectories of the [Python 2.0.14dev source tree](https://github.com/agentscope-ai/agentscope/tree/d1ad690f6285a94640c45546442d723d15b535f4/src/agentscope) containing `__init__.py`. The **27 subpackages** fall into **5 layers** by primary responsibility. This includes the private `_utils` package and excludes standalone modules at the root and nested packages.
 
 ![The 27 AgentScope subpackages grouped by access, orchestration, execution, capabilities and foundations.](figures/agentscope-architecture-960x1212.svg)
 
 Figure 2. AgentScope packages. An application can use the agent directly with its choice of models, tools and workspaces. The service entry point is optional for embedded use.
 
-The [official service diagram](https://github.com/agentscope-ai/docs/blob/aa454589c0ec2e378ce1ba0c3ad7ff1810cb8ff7/zh/versions/2.0.13/deploy/agent-service.mdx#资源模型) expands the resource model within `app`. A user ID defines a tenant boundary. Inside it, credentials, agents, sessions, workspaces, messages and schedules are six persistent resources. The message bus is the seventh resource. One agent can have multiple sessions. Each session owns its messages and binds to a workspace. Whether two sessions see the same files depends on workspace allocation.
+The [official 2.0.13 service diagram](https://github.com/agentscope-ai/docs/blob/aa454589c0ec2e378ce1ba0c3ad7ff1810cb8ff7/zh/versions/2.0.13/deploy/agent-service.mdx#资源模型) expands the resource model within `app`. A user ID defines a tenant boundary. Inside it, credentials, agents, sessions, workspaces, messages and schedules are six persistent resources. The message bus is the seventh resource. One agent can have multiple sessions. Each session owns its messages and binds to a workspace. Whether two sessions see the same files depends on workspace allocation.
 
 An application configures an [agent](https://github.com/agentscope-ai/agentscope/blob/d1ad690f6285a94640c45546442d723d15b535f4/src/agentscope/agent/_agent.py#L137-L253) with a model, toolkit and middleware. A call to `reply_stream` exposes reasoning, tool calls and replies as events. The application can customize confirmation before a tool call, context compression and model selection. In AgentTeams, such changes depend on the interfaces each harness exposes.
 
