@@ -1,0 +1,57 @@
+name: Trace a saved handoff before the next worker starts
+on:
+  push:
+    branches: [notes/agentteams-agentscope-harness]
+    paths: ['.github/workflows/trace-stage-boundaries.yml', '_preview/agentteams-agentscope-harness/lab/**']
+permissions:
+  contents: read
+jobs:
+  projection:
+    runs-on: ubuntu-latest
+    timeout-minutes: 14
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: agentscope-ai/AgentTeams
+          ref: 192d1b8215bebdbb2b741c95d63a0631a41eb482
+          path: upstream
+          persist-credentials: false
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: upstream/agentteams-controller/go.mod
+          cache-dependency-path: upstream/agentteams-controller/go.sum
+      - run: |
+          cp _preview/agentteams-agentscope-harness/lab/projection_test.go upstream/agentteams-controller/internal/server/
+          cd upstream/agentteams-controller
+          go test -v -count=3 ./internal/server -run '^(TestNoteProjectionTrace|TestTaskHandoffRecoversSavedDeliveryAfterParentOutage|TestTaskHandoffReviewFailureRepairsAndRechecksWithinSameMainTask)$'
+  inbox:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: agentscope-ai/agentscope
+          ref: d1ad690f6285a94640c45546442d723d15b535f4
+          path: upstream
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: |
+          cp _preview/agentteams-agentscope-harness/lab/note_trace.py upstream/tests/
+          cd upstream
+          python -m pip install -q ".[service,storage-redis,storage-sql]" pytest "fakeredis[lua]>=2.41.0" aiosqlite
+          if ! command -v redis-server; then sudo apt-get update -qq && sudo apt-get install -y redis-server; fi
+          redis-server --version
+          cd tests
+          for n in 1 2 3; do
+            export REDIS_SOCKET="$RUNNER_TEMP/notes-$n.sock"
+            redis-server --port 0 --unixsocket "$REDIS_SOCKET" --save '' --appendonly no --daemonize yes
+            python -m unittest -v note_trace.HandoffTrace.test_{idle,active,resend,wake,broadcast}
+          done
