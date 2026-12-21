@@ -1,32 +1,46 @@
 # AgentTeams 与 AgentScope 的架构与选型
 
-一个开发任务需要经过实现、独立复核和回归测试。复核发现问题后，开发者提交了修订版。此时，测试人员需要拿到修订后的代码和针对该版本的复核结论。只检查“代码已提交”和“复核已通过”，仍可能把新代码和旧结论配在一起。
-
-我用这条流程比较 AgentTeams 和 Python 版 AgentScope。**两者的关键差异是由谁记录任务之间的依赖。** AgentTeams 的控制器维护跨成员的任务图，可以把修订和复核分别登记为测试的前置任务。AgentScope 提供多种协作方式，其中标准作业流程（SOP）在步骤内记录每次验收，下一步读取上一步提交的内容。
+一个 Agent 运行时（harness）负责调用模型、执行工具和管理会话。AgentTeams 在运行时之外管理成员与任务。AgentScope 让应用直接定义 Agent 的执行过程，也提供托管会话、消息和工作区的服务层。
 
 如果已有 CI 系统按提交版本管理评审和测试，我会保留这套规则，用 AgentScope 组织模型调用和工具执行。如果多个独立运行的成员需要按任务依赖分工、返工、重新指派，我会优先评估 AgentTeams。
 
 ## 架构对比
 
-一个 Agent 运行时（harness）负责调用模型、执行工具和管理会话。AgentTeams 在运行时之外管理成员与任务。AgentScope 让应用直接定义 Agent 的执行过程，也提供托管会话、消息和工作区的服务层。
+我先看两套系统把什么交给应用、什么交给平台。两张图按职责分层。第一张拆解一套可部署的平台，第二张拆解一个可嵌入应用的 Python 包。两图的计数单位不同，层的顺序也不代表调用顺序。
 
-![上图的 Controller 管理 Worker，任务状态与 Matrix 历史分开保存。下图的 Agent 服务管理会话、消息和工具工作区。](../../docs/figures/agentteams-agentscope-control-960x694.svg)
+### AgentTeams 的平台架构
 
-图 1　箭头表示调用或写入。上图展示 AgentTeams 如何协调独立运行的成员。下图展示 AgentScope 的服务部署方式，应用也可以只使用 Python SDK。
+[官方架构说明](https://github.com/agentscope-ai/AgentTeams/blob/192d1b8215bebdbb2b741c95d63a0631a41eb482/docs/zh-cn/design/architecture.md)把控制器及配套服务、Manager 和 Worker 分开部署。对照其中的逻辑图和部署图，我把协作入口、资源管理、成员执行和共享服务拆成 **4 层、11 个逻辑组件**。例如，运行在成员容器中的命令行工具属于接入层，管理这个容器的后端属于控制层。
 
-### AgentTeams 的成员与任务管理
+![AgentTeams 的接入、控制、运行和基础设施四层及其 11 个逻辑组件。](../../docs/figures/agentteams-architecture-960x809.svg)
+
+图 1　AgentTeams 的职责分布。本地模式将多项基础服务放在同一个容器里，Kubernetes 模式可以将它们分别部署。两种部署共用这张职责图。
+
+以创建成员为例，[控制器内部](https://github.com/agentscope-ai/AgentTeams/tree/192d1b8215bebdbb2b741c95d63a0631a41eb482/agentteams-controller/internal)共有 32 个一级包。其中 `server` 接收请求，`controller` 协调期望状态与实际状态，`backend` 管理容器或 Pod。要接入另一种容器平台，先查后端接口。要改成员如何调用工具，先查运行时和 TeamHarness 的集成方式。
 
 [控制器](https://github.com/agentscope-ai/AgentTeams/blob/192d1b8215bebdbb2b741c95d63a0631a41eb482/docs/design/architecture.md#L7-L15)维护用户、团队、管理者和执行成员（Worker）等资源。用户通过 Matrix 提出需求，Manager 可以把需求转给团队负责人（Leader）。Leader 制定计划，Worker 执行分配给自己的节点。每个 Worker 的 `spec.runtime` 指定它使用的运行时。
 
 [三类记录](https://github.com/agentscope-ai/AgentTeams/blob/192d1b8215bebdbb2b741c95d63a0631a41eb482/docs/design/state-and-storage-layers.md#L9-L50)分别回答不同的问题。控制器记录成员配置和运行状态，Matrix 记录房间消息，对象存储保存任务、交付文件和通知记录。要判断测试能否开始，调度器需要核对计划中的依赖及其提交记录。房间里一条“复核完成”的消息提供不了这些信息。
 
-### AgentScope 的推理循环与服务层
+### AgentScope 的 Python 包结构
+
+我统计了 [Python 源码目录](https://github.com/agentscope-ai/agentscope/tree/d1ad690f6285a94640c45546442d723d15b535f4/src/agentscope)下直接包含 `__init__.py` 的一级子目录，共 **27 个子包**，按主要职责归为 **5 层**。其中包括私有工具包 `_utils`。根目录的单文件模块和更深的子包不重复计入。
+
+![AgentScope 的 27 个一级子包分为接入、编排、执行、能力和基础五层。](../../docs/figures/agentscope-architecture-960x1212.svg)
+
+图 2　AgentScope 的包结构。应用可以直接使用执行层的 Agent，按需接入模型、工具和工作区。只有需要框架托管 HTTP 服务时，才需要图中的服务入口。
+
+[官网的服务架构图](https://github.com/agentscope-ai/docs/blob/aa454589c0ec2e378ce1ba0c3ad7ff1810cb8ff7/zh/versions/2.0.13/deploy/agent-service.mdx#资源模型)进一步展开了 `app` 里的资源关系。用户标识划定租户边界。边界内，凭证、智能体、会话、工作区、消息和调度是六类持久化资源，加上消息总线共七类。一个智能体可以有多个会话，每个会话保存自己的消息并绑定工作区。要决定两个会话能否看到同一份文件，还要看工作区的分配策略。
 
 应用构造 [Agent](https://github.com/agentscope-ai/agentscope/blob/d1ad690f6285a94640c45546442d723d15b535f4/src/agentscope/agent/_agent.py#L137-L253) 时可以指定模型、工具集和中间件。一次 `reply_stream` 调用以事件形式返回推理、工具调用和回复。工具执行前的确认、上下文压缩和模型选择都可以在应用中调整。在 AgentTeams 中，这类改动取决于成员所用运行时开放的接口。
 
 部署为服务时，[应用入口](https://github.com/agentscope-ai/agentscope/blob/d1ad690f6285a94640c45546442d723d15b535f4/src/agentscope/app/_app.py#L119-L140)分别接收三个组件。Storage 保存 Agent 和会话，MessageBus 传递跨会话消息，WorkspaceManager 分配工具的执行环境。把会话存入 [SQL 或 Redis](https://github.com/agentscope-ai/agentscope/blob/d1ad690f6285a94640c45546442d723d15b535f4/src/agentscope/app/storage/__init__.py) 之后，多进程部署仍需选择能跨进程通信的[消息总线](https://github.com/agentscope-ai/agentscope/blob/d1ad690f6285a94640c45546442d723d15b535f4/src/agentscope/app/message_bus/__init__.py)。
 
 ## 复核与返工
+
+一个开发任务需要经过实现、独立复核和回归测试。复核发现问题后，开发者提交了修订版。此时，测试人员需要拿到修订后的代码和针对该版本的复核结论。只检查“代码已提交”和“复核已通过”，仍可能把新代码和旧结论配在一起。
+
+我用这条流程比较 AgentTeams 和 Python 版 AgentScope。**两者的关键差异是由谁记录任务之间的依赖。** AgentTeams 的控制器维护跨成员的任务图，可以把修订和复核分别登记为测试的前置任务。AgentScope 提供多种协作方式，其中标准作业流程（SOP）在步骤内记录每次验收，下一步读取上一步提交的内容。
 
 | 协作方式 | 下游收到什么 | 需要额外确认什么 |
 | --- | --- | --- |
@@ -57,7 +71,7 @@ Python 版的[实验性 SOP 引擎](https://github.com/agentscope-ai/agentscope/
 
 ![AgentTeams 扫描后补齐主任务记录。AgentScope 中断唤醒后，整条重发和只补唤醒留下不同的收件数。](../../docs/figures/agentteams-agentscope-handoff-960x658.svg)
 
-图 2　上图按时间展示主任务写入失败后的恢复过程。下图比较两种重试方式。队列中的条目数只能说明写入了多少条消息，无法推断模型执行了几次。
+图 3　上图按时间展示主任务写入失败后的恢复过程。下图比较两种重试方式。队列中的条目数只能说明写入了多少条消息，无法推断模型执行了几次。
 
 我在两条路径上分别中断了写入后的下一步。AgentTeams 恢复扫描可以利用已保存的提交继续分派。AgentScope 在消息写入后、唤醒前报错，重发会在收件箱里留下两条消息。两项实验分别测量任务恢复与消息投递，不能据此比较两个框架的总体可靠性。
 
@@ -91,7 +105,7 @@ AgentTeams 的部署单元是运行原生工具的 Worker。AgentScope 的 Works
 
 ![AgentTeams 的开源启动入口没有登记 sandbox 后端。AgentScope 先检查 workspace_id 对应的实例能否复用，再查找或创建远端沙箱。](../../docs/figures/agentteams-agentscope-sandbox-960x660.svg)
 
-图 3　上图虚线框表示已实现但未在所测开源入口注册的后端。下图展示 AgentScope 如何为工作区选择、恢复或创建沙箱。
+图 4　上图虚线框表示已实现但未在所测开源入口注册的后端。下图展示 AgentScope 如何为工作区选择、恢复或创建沙箱。
 
 ### AgentTeams 的后端注册
 

@@ -56,7 +56,7 @@ jobs:
               url='/'+lang+'notes/agentteams-agentscope-harness/'
               doc=BeautifulSoup(Path(url[1:]+'index.html').read_text(),'html.parser')
               print('Article',url,doc.article.h1.text)
-              assert len(doc.article.select('img'))==3
+              assert len(doc.article.select('img'))==4
               assert len(doc.article.select('table'))==5
               assert url in Path(lang+'search.json').read_text()
               assert url in Path(lang+'feed.xml').read_text()

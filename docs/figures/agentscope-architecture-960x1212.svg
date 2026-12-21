@@ -1,0 +1,147 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="1212" viewBox="0 0 960 1212" role="img" aria-labelledby="arch-s-title arch-s-desc">
+<title id="arch-s-title">AgentScope Python 包架构 / Python package architecture</title>
+<desc id="arch-s-desc">接入层 / Interfaces (app, tui, console). 编排层 / Orchestration (pipeline, sop). 执行层 / Agent core (agent, middleware, state, message, event). 能力层 / Capabilities (tool, mcp, skill, permission, workspace, model, formatter, credential, classifier, embedding, rag, asr, tts, realtime). 基础层 / Shared types (types, exception, _utils)</desc>
+<rect width="960" height="1212" fill="#fff"/>
+<g font-family="Arial, Helvetica, PingFang SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif">
+<text x="24" y="48" font-size="34" font-weight="700" fill="#191919" text-anchor="start">AgentScope</text>
+<text x="25" y="80" font-size="19" font-weight="500" fill="#444" text-anchor="start">Python 包架构  /  Python package architecture</text>
+<text x="936" y="45" font-size="24" font-weight="700" fill="#111" text-anchor="end">5 层    27 一级子包</text>
+<text x="936" y="78" font-size="17" font-weight="400" fill="#444" text-anchor="end">5 layers   ·   27 subpackages   /   d1ad690f</text>
+<rect x="24" y="102" width="140" height="109" fill="#f5f5f5"/>
+<path d="M24 102L936 102" stroke="#292929" stroke-width="1.5"/>
+<text x="37" y="129" font-size="17" font-weight="700" fill="#5a5a5a" text-anchor="start">01</text>
+<text x="150" y="129" font-size="16" font-weight="500" fill="#5a5a5a" text-anchor="end">× 3</text>
+<text x="37" y="162" font-size="21" font-weight="700" fill="#191919" text-anchor="start">接入层</text>
+<text x="37" y="188" font-size="16.5" font-weight="500" fill="#333" text-anchor="start" data-max="125">Interfaces</text>
+<text x="188" y="136" font-size="21" font-weight="700" fill="#171717" text-anchor="start" data-max="233">app</text>
+<text x="188" y="164" font-size="17.8" font-weight="500" fill="#242424" text-anchor="start" data-max="233">托管会话、调度与消息</text>
+<text x="188" y="188" font-size="16" font-weight="400" fill="#4c4c4c" text-anchor="start" data-max="234">HTTP service and sessions</text>
+<path d="M429.33333333333337 120L429.33333333333337 193" stroke="#cecece" stroke-width="1"/>
+<text x="441" y="136" font-size="21" font-weight="700" fill="#171717" text-anchor="start" data-max="233">tui</text>
+<text x="441" y="164" font-size="17.8" font-weight="500" fill="#242424" text-anchor="start" data-max="233">交互式终端界面</text>
+<text x="441" y="188" font-size="16" font-weight="400" fill="#4c4c4c" text-anchor="start" data-max="234">Interactive terminal UI</text>
+<path d="M682.6666666666667 120L682.6666666666667 193" stroke="#cecece" stroke-width="1"/>
+<text x="695" y="136" font-size="21" font-weight="700" fill="#171717" text-anchor="start" data-max="233">console</text>
+<text x="695" y="164" font-size="17.8" font-weight="500" fill="#242424" text-anchor="start" data-max="233">渲染事件和调试输出</text>
+<text x="695" y="188" font-size="16" font-weight="400" fill="#4c4c4c" text-anchor="start" data-max="234">Terminal event rendering</text>
+<rect x="24" y="211" width="140" height="109" fill="#ededed"/>
+<path d="M24 211L936 211" stroke="#292929" stroke-width="1.5"/>
+<text x="37" y="238" font-size="17" font-weight="700" fill="#5a5a5a" text-anchor="start">02</text>
+<text x="150" y="238" font-size="16" font-weight="500" fill="#5a5a5a" text-anchor="end">× 2</text>
+<text x="37" y="271" font-size="21" font-weight="700" fill="#191919" text-anchor="start">编排层</text>
+<text x="37" y="297" font-size="16.5" font-weight="500" fill="#333" text-anchor="start" data-max="125">Orchestration</text>
+<text x="188" y="245" font-size="21" font-weight="700" fill="#171717" text-anchor="start" data-max="360">pipeline</text>
+<text x="188" y="273" font-size="17.8" font-weight="500" fill="#242424" text-anchor="start" data-max="360">管理目标循环和成员委派</text>
+<text x="188" y="297" font-size="16" font-weight="400" fill="#4c4c4c" text-anchor="start" data-max="361">Goal iteration and team delegation</text>
+<path d="M556 229L556 302" stroke="#cecece" stroke-width="1"/>
+<text x="568" y="245" font-size="21" font-weight="700" fill="#171717" text-anchor="start" data-max="360">sop</text>
+<text x="568" y="273" font-size="17.8" font-weight="500" fill="#242424" text-anchor="start" data-max="360">按步骤执行、复核和恢复</text>
+<text x="568" y="297" font-size="16" font-weight="400" fill="#4c4c4c" text-anchor="start" data-max="361">Step execution, review and resume</text>
+<rect x="24" y="320" width="140" height="206" fill="#f5f5f5"/>
+<path d="M24 320L936 320" stroke="#292929" stroke-width="1.5"/>
+<text x="37" y="347" font-size="17" font-weight="700" fill="#5a5a5a" text-anchor="start">03</text>
+<text x="150" y="347" font-size="16" font-weight="500" fill="#5a5a5a" text-anchor="end">× 5</text>
+<text x="37" y="380" font-size="21" font-weight="700" fill="#191919" text-anchor="start">执行层</text>
+<text x="37" y="406" font-size="16.5" font-weight="500" fill="#333" text-anchor="start" data-max="125">Agent core</text>
+<text x="188" y="354" font-size="21" font-weight="700" fill="#171717" text-anchor="start" data-max="233">agent</text>
+<text x="188" y="382" font-size="17.8" font-weight="500" fill="#242424" text-anchor="start" data-max="233">组织推理和工具调用</text>
+<text x="188" y="406" font-size="16" font-weight="400" fill="#4c4c4c" text-anchor="start" data-max="234">Reasoning and tool loop</text>
+<path d="M429.33333333333337 338L429.33333333333337 411" stroke="#cecece" stroke-width="1"/>
+<text x="441" y="354" font-size="21" font-weight="700" fill="#171717" text-anchor="start" data-max="233">middleware</text>
+<text x="441" y="382" font-size="17.8" font-weight="500" fill="#242424" text-anchor="start" data-max="233">干预执行、管理上下文</text>
+<text x="441" y="406" font-size="16" font-weight="400" fill="#4c4c4c" text-anchor="start" data-max="234">Loop hooks and context</text>
+<path d="M682.6666666666667 338L682.6666666666667 411" stroke="#cecece" stroke-width="1"/>
+<text x="695" y="354" font-size="21" font-weight="700" fill="#171717" text-anchor="start" data-max="233">state</text>
+<text x="695" y="382" font-size="17.8" font-weight="500" fill="#242424" text-anchor="start" data-max="233">记录可恢复的运行状态</text>
+<text x="695" y="406" font-size="16" font-weight="400" fill="#4c4c4c" text-anchor="start" data-max="234">Resumable execution state</text>
+<path d="M176 423L936 423" stroke="#d7d7d7" stroke-width="1"/>
+<text x="188" y="451" font-size="21" font-weight="700" fill="#171717" text-anchor="start" data-max="360">message</text>
+<text x="188" y="479" font-size="17.8" font-weight="500" fill="#242424" text-anchor="start" data-max="360">定义消息与内容块</text>
+<text x="188" y="503" font-size="16" font-weight="400" fill="#4c4c4c" text-anchor="start" data-max="361">Messages and content blocks</text>
+<path d="M556 435L556 508" stroke="#cecece" stroke-width="1"/>
+<text x="568" y="451" font-size="21" font-weight="700" fill="#171717" text-anchor="start" data-max="360">event</text>
+<text x="568" y="479" font-size="17.8" font-weight="500" fill="#242424" text-anchor="start" data-max="360">定义执行过程中的事件</text>
+<text x="568" y="503" font-size="16" font-weight="400" fill="#4c4c4c" text-anchor="start" data-max="361">Execution event types</text>
+<rect x="24" y="526" width="140" height="497" fill="#ededed"/>
+<path d="M24 526L936 526" stroke="#292929" stroke-width="1.5"/>
+<text x="37" y="553" font-size="17" font-weight="700" fill="#5a5a5a" text-anchor="start">04</text>
+<text x="150" y="553" font-size="16" font-weight="500" fill="#5a5a5a" text-anchor="end">× 14</text>
+<text x="37" y="586" font-size="21" font-weight="700" fill="#191919" text-anchor="start">能力层</text>
+<text x="37" y="612" font-size="16.5" font-weight="500" fill="#333" text-anchor="start" data-max="125">Capabilities</text>
+<text x="188" y="560" font-size="21" font-weight="700" fill="#171717" text-anchor="start" data-max="233">tool</text>
+<text x="188" y="588" font-size="17.8" font-weight="500" fill="#242424" text-anchor="start" data-max="233">注册、分组和调用工具</text>
+<text x="188" y="612" font-size="16" font-weight="400" fill="#4c4c4c" text-anchor="start" data-max="234">Tool registration and calls</text>
+<path d="M429.33333333333337 544L429.33333333333337 617" stroke="#cecece" stroke-width="1"/>
+<text x="441" y="560" font-size="21" font-weight="700" fill="#171717" text-anchor="start" data-max="233">mcp</text>
+<text x="441" y="588" font-size="17.8" font-weight="500" fill="#242424" text-anchor="start" data-max="233">连接外部 MCP 服务</text>
+<text x="441" y="612" font-size="16" font-weight="400" fill="#4c4c4c" text-anchor="start" data-max="234">MCP client connections</text>
+<path d="M682.6666666666667 544L682.6666666666667 617" stroke="#cecece" stroke-width="1"/>
+<text x="695" y="560" font-size="21" font-weight="700" fill="#171717" text-anchor="start" data-max="233">skill</text>
+<text x="695" y="588" font-size="17.8" font-weight="500" fill="#242424" text-anchor="start" data-max="233">发现并加载技能</text>
+<text x="695" y="612" font-size="16" font-weight="400" fill="#4c4c4c" text-anchor="start" data-max="234">Skill discovery and loading</text>
+<path d="M176 629L936 629" stroke="#d7d7d7" stroke-width="1"/>
+<text x="188" y="657" font-size="21" font-weight="700" fill="#171717" text-anchor="start" data-max="360">permission</text>
+<text x="188" y="685" font-size="17.8" font-weight="500" fill="#242424" text-anchor="start" data-max="360">判断工具调用是否获准</text>
+<text x="188" y="709" font-size="16" font-weight="400" fill="#4c4c4c" text-anchor="start" data-max="361">Tool access decisions</text>
+<path d="M556 641L556 714" stroke="#cecece" stroke-width="1"/>
+<text x="568" y="657" font-size="21" font-weight="700" fill="#171717" text-anchor="start" data-max="360">workspace</text>
+<text x="568" y="685" font-size="17.8" font-weight="500" fill="#242424" text-anchor="start" data-max="360">管理文件与执行环境</text>
+<text x="568" y="709" font-size="16" font-weight="400" fill="#4c4c4c" text-anchor="start" data-max="361">Files and execution</text>
+<path d="M176 726L936 726" stroke="#777" stroke-width="1"/>
+<text x="188" y="754" font-size="21" font-weight="700" fill="#171717" text-anchor="start" data-max="233">model</text>
+<text x="188" y="782" font-size="17.8" font-weight="500" fill="#242424" text-anchor="start" data-max="233">调用语言模型</text>
+<text x="188" y="806" font-size="16" font-weight="400" fill="#4c4c4c" text-anchor="start" data-max="234">Language model clients</text>
+<path d="M429.33333333333337 738L429.33333333333337 811" stroke="#cecece" stroke-width="1"/>
+<text x="441" y="754" font-size="21" font-weight="700" fill="#171717" text-anchor="start" data-max="233">formatter</text>
+<text x="441" y="782" font-size="17.8" font-weight="500" fill="#242424" text-anchor="start" data-max="233">适配各模型的消息格式</text>
+<text x="441" y="806" font-size="16" font-weight="400" fill="#4c4c4c" text-anchor="start" data-max="234">Provider message formats</text>
+<path d="M682.6666666666667 738L682.6666666666667 811" stroke="#cecece" stroke-width="1"/>
+<text x="695" y="754" font-size="21" font-weight="700" fill="#171717" text-anchor="start" data-max="233">credential</text>
+<text x="695" y="782" font-size="17.8" font-weight="500" fill="#242424" text-anchor="start" data-max="233">管理模型连接配置</text>
+<text x="695" y="806" font-size="16" font-weight="400" fill="#4c4c4c" text-anchor="start" data-max="234">Provider credentials</text>
+<path d="M176 823L936 823" stroke="#d7d7d7" stroke-width="1"/>
+<text x="188" y="851" font-size="21" font-weight="700" fill="#171717" text-anchor="start" data-max="233">classifier</text>
+<text x="188" y="879" font-size="17.8" font-weight="500" fill="#242424" text-anchor="start" data-max="233">按类别计算预测概率</text>
+<text x="188" y="903" font-size="16" font-weight="400" fill="#4c4c4c" text-anchor="start" data-max="234">Probabilistic classification</text>
+<path d="M429.33333333333337 835L429.33333333333337 908" stroke="#cecece" stroke-width="1"/>
+<text x="441" y="851" font-size="21" font-weight="700" fill="#171717" text-anchor="start" data-max="233">embedding</text>
+<text x="441" y="879" font-size="17.8" font-weight="500" fill="#242424" text-anchor="start" data-max="233">生成文本向量</text>
+<text x="441" y="903" font-size="16" font-weight="400" fill="#4c4c4c" text-anchor="start" data-max="234">Vector representations</text>
+<path d="M682.6666666666667 835L682.6666666666667 908" stroke="#cecece" stroke-width="1"/>
+<text x="695" y="851" font-size="21" font-weight="700" fill="#171717" text-anchor="start" data-max="233">rag</text>
+<text x="695" y="879" font-size="17.8" font-weight="500" fill="#242424" text-anchor="start" data-max="233">解析、索引与检索文档</text>
+<text x="695" y="903" font-size="16" font-weight="400" fill="#4c4c4c" text-anchor="start" data-max="234">Document index and search</text>
+<path d="M176 920L936 920" stroke="#d7d7d7" stroke-width="1"/>
+<text x="188" y="948" font-size="21" font-weight="700" fill="#171717" text-anchor="start" data-max="233">asr</text>
+<text x="188" y="976" font-size="17.8" font-weight="500" fill="#242424" text-anchor="start" data-max="233">将语音识别为文字</text>
+<text x="188" y="1000" font-size="16" font-weight="400" fill="#4c4c4c" text-anchor="start" data-max="234">Speech recognition</text>
+<path d="M429.33333333333337 932L429.33333333333337 1005" stroke="#cecece" stroke-width="1"/>
+<text x="441" y="948" font-size="21" font-weight="700" fill="#171717" text-anchor="start" data-max="233">tts</text>
+<text x="441" y="976" font-size="17.8" font-weight="500" fill="#242424" text-anchor="start" data-max="233">将文字转换为语音</text>
+<text x="441" y="1000" font-size="16" font-weight="400" fill="#4c4c4c" text-anchor="start" data-max="234">Speech synthesis</text>
+<path d="M682.6666666666667 932L682.6666666666667 1005" stroke="#cecece" stroke-width="1"/>
+<text x="695" y="948" font-size="21" font-weight="700" fill="#171717" text-anchor="start" data-max="233">realtime</text>
+<text x="695" y="976" font-size="17.8" font-weight="500" fill="#242424" text-anchor="start" data-max="233">管理实时多模态会话</text>
+<text x="695" y="1000" font-size="16" font-weight="400" fill="#4c4c4c" text-anchor="start" data-max="234">Live multimodal sessions</text>
+<rect x="24" y="1023" width="140" height="109" fill="#f5f5f5"/>
+<path d="M24 1023L936 1023" stroke="#292929" stroke-width="1.5"/>
+<text x="37" y="1050" font-size="17" font-weight="700" fill="#5a5a5a" text-anchor="start">05</text>
+<text x="150" y="1050" font-size="16" font-weight="500" fill="#5a5a5a" text-anchor="end">× 3</text>
+<text x="37" y="1083" font-size="21" font-weight="700" fill="#191919" text-anchor="start">基础层</text>
+<text x="37" y="1109" font-size="16.5" font-weight="500" fill="#333" text-anchor="start" data-max="125">Shared types</text>
+<text x="188" y="1057" font-size="21" font-weight="700" fill="#171717" text-anchor="start" data-max="233">types</text>
+<text x="188" y="1085" font-size="17.8" font-weight="500" fill="#242424" text-anchor="start" data-max="233">定义公共类型</text>
+<text x="188" y="1109" font-size="16" font-weight="400" fill="#4c4c4c" text-anchor="start" data-max="234">Shared type definitions</text>
+<path d="M429.33333333333337 1041L429.33333333333337 1114" stroke="#cecece" stroke-width="1"/>
+<text x="441" y="1057" font-size="21" font-weight="700" fill="#171717" text-anchor="start" data-max="233">exception</text>
+<text x="441" y="1085" font-size="17.8" font-weight="500" fill="#242424" text-anchor="start" data-max="233">定义和归类异常</text>
+<text x="441" y="1109" font-size="16" font-weight="400" fill="#4c4c4c" text-anchor="start" data-max="234">Exception hierarchy</text>
+<path d="M682.6666666666667 1041L682.6666666666667 1114" stroke="#cecece" stroke-width="1"/>
+<text x="695" y="1057" font-size="21" font-weight="700" fill="#171717" text-anchor="start" data-max="233">_utils</text>
+<text x="695" y="1085" font-size="17.8" font-weight="500" fill="#242424" text-anchor="start" data-max="233">提供内部通用函数</text>
+<text x="695" y="1109" font-size="16" font-weight="400" fill="#4c4c4c" text-anchor="start" data-max="234">Internal helper functions</text>
+<path d="M24 1132L936 1132" stroke="#1b1b1b" stroke-width="1.8"/>
+<text x="25" y="1164" font-size="17" font-weight="500" fill="#191919" text-anchor="start">app 可选。直接使用 SDK 时，应用可自行构造 Agent 并选择所需能力。</text>
+<text x="25" y="1190" font-size="16" font-weight="400" fill="#444" text-anchor="start">The app service is optional. SDK users can construct an agent and select capabilities directly.</text>
+</g>
+</svg>

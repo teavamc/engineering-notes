@@ -1,32 +1,46 @@
 # AgentTeams and AgentScope in practice
 
-A development task goes through implementation, independent review and regression testing. After a reviewer requests a change, the developer submits a revision. Testing needs two inputs, the revised code and a review of that revision. Checking only that code was submitted and a review passed can pair new code with an old approval.
-
-I use this workflow to compare AgentTeams with the Python edition of AgentScope. **The key difference is where the system records dependencies.** The AgentTeams controller maintains a task graph across workers. It can record a correction and a fresh review as separate prerequisites for testing. Of the collaboration mechanisms in AgentScope, its standard operating procedure (SOP) engine records verdicts within a step and passes the preceding submission to the next step.
+An agent harness runs the model loop, invokes tools and manages sessions. AgentTeams manages members and tasks across harnesses. AgentScope lets an application define the agent loop directly and offers a service layer for sessions, messaging and workspaces.
 
 When CI already ties reviews and tests to a revision, I would keep those rules in CI and use AgentScope for model calls and tools. When independently managed workers need to divide, revise and reassign work according to dependencies, I would evaluate AgentTeams first.
 
 ## Architecture
 
-An agent harness runs the model loop, invokes tools and manages sessions. AgentTeams manages members and tasks across harnesses. AgentScope lets an application define the agent loop directly and offers a service layer for sessions, messaging and workspaces.
+I start with the division of responsibility between the application and the platform. The first diagram groups the components of a deployable platform. The second groups packages in a Python library. They count different things. Vertical position indicates responsibility, independent of call order.
 
-![The Controller manages Workers and keeps task state separate from Matrix history. The agent service manages sessions, messages and workspaces.](figures/agentteams-agentscope-control-960x694.svg)
+### AgentTeams platform architecture
 
-Figure 1. Arrows show calls and writes. The top panel shows independently running AgentTeams workers. The bottom panel shows the optional AgentScope service deployment. Applications can also use the Python SDK directly.
+The [official architecture guide](https://github.com/agentscope-ai/AgentTeams/blob/192d1b8215bebdbb2b741c95d63a0631a41eb482/docs/zh-cn/design/architecture.md) separates the controller stack from Manager and Worker deployments. Reading the logical and deployment diagrams together, I group the platform into **4 layers and 11 logical components**. The CLI inside a worker container belongs to the access layer. The backend managing the same container belongs to the control layer.
 
-### Member and task management in AgentTeams
+![Eleven AgentTeams components grouped by access, control, agent runtime and infrastructure.](figures/agentteams-architecture-960x809.svg)
+
+Figure 1. AgentTeams responsibilities. Local mode bundles several services in a single container. Kubernetes can deploy them separately. The same logical boundaries apply in both deployments.
+
+Consider worker creation. Among the 32 immediate packages [inside the controller](https://github.com/agentscope-ai/AgentTeams/tree/192d1b8215bebdbb2b741c95d63a0631a41eb482/agentteams-controller/internal), `server` handles requests, `controller` reconciles desired and actual state, and `backend` manages containers or pods. Adding a container platform starts at the backend interface. Changing tool invocation starts at the integration between the harness and TeamHarness.
 
 The [controller](https://github.com/agentscope-ai/AgentTeams/blob/192d1b8215bebdbb2b741c95d63a0631a41eb482/docs/design/architecture.md#L7-L15) manages human users, teams, managers and workers. A user submits a request through Matrix. The manager can route it to a team leader, who plans the work and assigns nodes to workers. Each worker’s `spec.runtime` selects its harness.
 
 [Three records](https://github.com/agentscope-ai/AgentTeams/blob/192d1b8215bebdbb2b741c95d63a0631a41eb482/docs/design/state-and-storage-layers.md#L9-L50) serve different purposes. The controller tracks member configuration and status. Matrix holds room messages. Object storage holds tasks, artifacts and notification records. To decide whether testing can start, the scheduler checks prerequisites and submissions in the plan. A room message saying that review is complete lacks that information.
 
-### The AgentScope loop and service layer
+### AgentScope Python package structure
+
+I counted the immediate subdirectories of the [Python source tree](https://github.com/agentscope-ai/agentscope/tree/d1ad690f6285a94640c45546442d723d15b535f4/src/agentscope) containing `__init__.py`. The **27 subpackages** fall into **5 layers** by primary responsibility. This includes the private `_utils` package and excludes standalone modules at the root and nested packages.
+
+![The 27 AgentScope subpackages grouped by access, orchestration, execution, capabilities and foundations.](figures/agentscope-architecture-960x1212.svg)
+
+Figure 2. AgentScope packages. An application can use the agent directly with its choice of models, tools and workspaces. The service entry point is optional for embedded use.
+
+The [official service diagram](https://github.com/agentscope-ai/docs/blob/aa454589c0ec2e378ce1ba0c3ad7ff1810cb8ff7/zh/versions/2.0.13/deploy/agent-service.mdx#资源模型) expands the resource model within `app`. A user ID defines a tenant boundary. Inside it, credentials, agents, sessions, workspaces, messages and schedules are six persistent resources. The message bus is the seventh resource. One agent can have multiple sessions. Each session owns its messages and binds to a workspace. Whether two sessions see the same files depends on workspace allocation.
 
 An application configures an [agent](https://github.com/agentscope-ai/agentscope/blob/d1ad690f6285a94640c45546442d723d15b535f4/src/agentscope/agent/_agent.py#L137-L253) with a model, toolkit and middleware. A call to `reply_stream` exposes reasoning, tool calls and replies as events. The application can customize confirmation before a tool call, context compression and model selection. In AgentTeams, such changes depend on the interfaces each harness exposes.
 
 For a service deployment, the [application factory](https://github.com/agentscope-ai/agentscope/blob/d1ad690f6285a94640c45546442d723d15b535f4/src/agentscope/app/_app.py#L119-L140) accepts three components. Storage persists agents and sessions, MessageBus carries messages across sessions, and WorkspaceManager allocates tool environments. Even with [SQL or Redis storage](https://github.com/agentscope-ai/agentscope/blob/d1ad690f6285a94640c45546442d723d15b535f4/src/agentscope/app/storage/__init__.py), multiple processes need a [message bus](https://github.com/agentscope-ai/agentscope/blob/d1ad690f6285a94640c45546442d723d15b535f4/src/agentscope/app/message_bus/__init__.py) that can communicate across process boundaries.
 
 ## Review and revision
+
+A development task goes through implementation, independent review and regression testing. After a reviewer requests a change, the developer submits a revision. Testing needs two inputs, the revised code and a review of that revision. Checking only that code was submitted and a review passed can pair new code with an old approval.
+
+I use this workflow to compare AgentTeams with the Python edition of AgentScope. **The key difference is where the system records dependencies.** The AgentTeams controller maintains a task graph across workers. It can record a correction and a fresh review as separate prerequisites for testing. Of the collaboration mechanisms in AgentScope, its standard operating procedure (SOP) engine records verdicts within a step and passes the preceding submission to the next step.
 
 | Mechanism | Input to the next participant | What remains to verify |
 | --- | --- | --- |
@@ -57,7 +71,7 @@ With [TeamPipeline](https://github.com/agentscope-ai/agentscope/blob/d1ad690f628
 
 ![Recovery projects the saved result into the plan. Retrying a whole send and retrying a wake leave different inbox counts.](figures/agentteams-agentscope-handoff-960x658.svg)
 
-Figure 2. The top panel follows recovery after a failed parent update. The lower panel compares independent retries. Queue counts measure entries, not model executions.
+Figure 3. The top panel follows recovery after a failed parent update. The lower panel compares independent retries. Queue counts measure entries, not model executions.
 
 I interrupted each path after its first write. AgentTeams recovered the saved submission and assigned the next task. In AgentScope, a failure between the inbox write and the wake-up left a message that a resend duplicated. These tests cover task recovery and message delivery respectively. They do not rank the reliability of the two frameworks.
 
@@ -91,7 +105,7 @@ AgentTeams deploys a worker with its native tools. The AgentScope Workspace inte
 
 ![The open source AgentTeams bootstrap skips the sandbox backend. AgentScope checks reuse by workspace ID before looking up or creating a remote sandbox.](figures/agentteams-agentscope-sandbox-960x660.svg)
 
-Figure 3. The dashed box marks a backend implemented in the repository but absent from the tested open source registry. The lower panel shows how AgentScope selects, resumes or creates a sandbox.
+Figure 4. The dashed box marks a backend implemented in the repository but absent from the tested open source registry. The lower panel shows how AgentScope selects, resumes or creates a sandbox.
 
 ### Backend registration in AgentTeams
 
