@@ -90,3 +90,19 @@ jobs:
           export PYTHONPATH="$PWD/hermes/src:$PWD/shared/lib"
           python -m pytest -v hermes/tests/test_public_tasks.py -k 'verified_handoff or native_cwd or task_turn_skips or prepared_model_context'
           python -m pytest -v deepseek-harness/tests/test_task_recovery.py -k 'saved_result_recovery or only_compatible or native_sandbox_uses or native_missing_session'
+  procedure:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          repository: agentscope-ai/agentscope
+          ref: d1ad690f6285a94640c45546442d723d15b535f4
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: |
+          python -m pip install -q ".[service,storage-redis,storage-sql]" pytest "fakeredis[lua]>=2.41.0" aiosqlite
+          cd tests
+          python -m unittest -v sop_engine_test app_sop_service_test
