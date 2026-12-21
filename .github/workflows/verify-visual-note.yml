@@ -1,0 +1,67 @@
+name: Inspect research note
+on:
+  push:
+    branches: [preview/research-notes-htmlify-34e9beb]
+    paths-ignore: ['_preview/**']
+permissions:
+  contents: read
+jobs:
+  review:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: zakelfassi/htmlify
+          ref: 3a8543b3ed651e583f052e96e81e017d7ad9c883
+          path: .upstream/htmlify
+          persist-credentials: false
+      - name: Validate through the actual CLI
+        run: |
+          node .upstream/htmlify/bin/htmlify-answer.js --validate .agents/skills/research-notes/examples/agentteams-retry.html --profile rich
+          python -m pip install -q -r requirements-content.txt playwright
+          python -m unittest -v test_content
+          python check_content.py
+          python build.py
+      - name: Check reading and print
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq fonts-noto-cjk
+          python - <<'PY'
+          import base64, shutil, re
+          from pathlib import Path
+          from playwright.sync_api import sync_playwright
+          import xml.etree.ElementTree as ET
+          src=Path('.agents/skills/research-notes/examples/agentteams-retry.html')
+          ET.fromstring(re.search(r'<svg .*?</svg>',src.read_text(),re.S).group())
+          with sync_playwright() as pw:
+              browser=pw.chromium.launch(executable_path=shutil.which('google-chrome'))
+              for w,scheme in [(1140,'light'),(390,'dark'),(768,'light'),(320,'dark')]:
+                  page=browser.new_page(viewport={'width':w,'height':960},color_scheme=scheme)
+                  errors=[]
+                  page.on("pageerror",lambda e: errors.append(str(e)))
+                  page.on("request",lambda r: errors.append(r.url) if not r.url.startswith("file:") else None)
+                  page.goto(src.resolve().as_uri())
+                  page.evaluate('document.fonts.ready')
+                  print('layout',w,page.evaluate('[document.documentElement.scrollWidth,document.body.scrollHeight]'))
+                  assert page.evaluate('document.documentElement.scrollWidth')<=w
+                  assert not errors, errors
+                  assert page.evaluate("""[...document.querySelectorAll('a[href^="#"]')].every(a=>document.getElementById(a.hash.slice(1)))""")
+                  if w in (1140,390):
+                      jpg=page.screenshot(type='jpeg',quality=81,full_page=True)
+                      data=base64.b64encode(jpg).decode()
+                      for p in range(0,len(data),3800):
+                          print('RENDER',w,data[p:p+3800])
+                  page.locator('summary').focus()
+                  page.keyboard.press('Enter')
+                  assert page.locator('details p').first.is_visible()
+                  page.keyboard.press('Enter')
+                  page.emulate_media(media="print")
+                  assert page.locator('details p').first.is_visible()
+                  assert len(page.pdf(format="A4"))>5000
+                  page.close()
+              browser.close()
+          PY
