@@ -1,0 +1,58 @@
+name: Publish reviewed research note to Wiki
+on:
+  push:
+    branches: [publish/harness-wiki-10790a8]
+permissions:
+  contents: write
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: archive
+          ref: e28d3a9f6bf83ffc1e03e152e8dead96e09a5647
+          persist-credentials: false
+      - name: Locate Wiki branch
+        id: wiki
+        run: |
+          branch=$(git ls-remote --symref https://github.com/teavamc/engineering-notes.wiki.git HEAD | awk '/^ref:/{sub("refs/heads/","",$2);print $2}')
+          test -n "$branch"
+          echo "branch=$branch" >> "$GITHUB_OUTPUT"
+      - uses: actions/checkout@v4
+        with:
+          repository: teavamc/engineering-notes.wiki
+          ref: ${{ steps.wiki.outputs.branch }}
+          path: wiki
+          fetch-depth: 0
+      - name: Validate the new page and both indexes
+        run: |
+          python -m pip install -q -r archive/requirements-content.txt
+          git -C wiki rev-parse HEAD
+          python - <<'PY'
+          from pathlib import Path
+          archive = Path('archive')
+          wiki = Path('wiki')
+          key = 'agentteams-agentscope-harness'
+          url = f'/notes/{key}/'
+          source = (archive / 'docs' / (key + '.md')).read_text()
+          title = source.splitlines()[0].removeprefix('# ')
+          figures = 'https://raw.githubusercontent.com/teavamc/engineering-notes/main/docs/figures/'
+          assert not (wiki / (key+'.md')).exists()
+          (wiki / (key+'.md')).write_text(source.replace('](figures/', ']('+figures))
+          for file, heading in [('Research-Notes.md','/wiki/agent-infra)'),('agent-infra.md','## Engineering notes')]:
+              page = wiki / file
+              old = page.read_text()
+              token = heading + '\n\n'
+              assert token in old, (file, old[:500])
+              link = f'https://github.com/teavamc/engineering-notes/wiki/{key}'
+              assert link not in old
+              page.write_text(old.replace(token, token+f'- [{title}]({link})\n',1))
+          PY
+          python archive/check_content.py --wiki wiki
+          git -C wiki add Research-Notes.md agent-infra.md agentteams-agentscope-harness.md
+          git -C wiki diff --cached --stat
+          git -C wiki -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m 'Publish AgentTeams and AgentScope in practice'
+          git -C wiki push origin HEAD:refs/heads/${{ steps.wiki.outputs.branch }}
+          git -C wiki rev-parse HEAD
