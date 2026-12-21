@@ -2,7 +2,7 @@
   "agentteams-agentscope-harness": {
     "project": "Agent Infra",
     "mark": "teavamc",
-    "summary": "When can a submitted result start the next worker, and when does it only send a message?"
+    "summary": "A send failed after the message reached the inbox. Which step should I retry?"
   },
   "agentteams-task-reliability": {
     "project": "AgentTeams",

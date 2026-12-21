@@ -1,6 +1,6 @@
 {
   "id": "agentteams-agentscope-harness",
   "title": "Worker 交卷后，谁叫醒下一个？AgentTeams 与 AgentScope 的架构取舍",
-  "summary": "同一条交接，为什么有时只返回消息，有时却足以启动下一个 Worker？",
+  "summary": "发信报错后，收件箱里已有一条消息。重试该从哪一步开始？",
   "category": "scheduling"
 }
