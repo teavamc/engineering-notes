@@ -1,6 +1,6 @@
 {
   "id": "agentteams-agentscope-harness",
-  "title": "Worker 交卷后，谁叫醒下一个？AgentTeams 与 AgentScope 的架构取舍",
-  "summary": "发信报错后，收件箱里已有一条消息。重试该从哪一步开始？",
+  "title": "AgentTeams 与 AgentScope 的架构与选型",
+  "summary": "从一次代码返工看任务依赖、异构运行时协作和云沙箱隔离。",
   "category": "scheduling"
 }

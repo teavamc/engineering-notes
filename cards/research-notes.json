@@ -2,7 +2,7 @@
   "agentteams-agentscope-harness": {
     "project": "Agent Infra",
     "mark": "teavamc",
-    "summary": "A send failed after the message reached the inbox. Which step should I retry?"
+    "summary": "How a code revision affects review dependencies, harness integration and cloud sandbox isolation."
   },
   "agentteams-task-reliability": {
     "project": "AgentTeams",
