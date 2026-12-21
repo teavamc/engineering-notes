@@ -1,0 +1,228 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>取消已成功，为什么任务又完成了？ · AgentTeams #1955</title>
+<style>
+* { box-sizing: border-box }
+:root {
+  --paper:#fbfbfa; --ink:#161616; --quiet:#545454; --line:#bbb; --wash:#ededeb;
+  --mono:ui-monospace, "SFMono-Regular", Consolas, monospace;
+  color-scheme:light dark;
+}
+@media (prefers-color-scheme:dark) {
+  :root { --paper:#141414; --ink:#f3f3f3; --quiet:#bcbcbc; --line:#626262; --wash:#262626 }
+}
+body { margin:0; color:var(--ink); background:var(--paper); font:17px/1.8 system-ui,"PingFang SC","Noto Sans CJK SC",sans-serif; overflow-wrap:anywhere }
+main { max-width:1016px; margin:auto; padding:36px 36px 56px }
+a { color:inherit; text-underline-offset:.23em; text-decoration-thickness:1px }
+a:hover { text-decoration-thickness:2px }
+:focus-visible { outline:2px solid currentColor; outline-offset:4px }
+p,figure,dl,dd,h1,h2,h3 { margin:0 }
+code,.index,dt,figcaption,footer { font-family:var(--mono); font-size:.86em }
+.index, footer { display:flex; flex-wrap:wrap; justify-content:space-between; gap:8px 22px; align-items:baseline; letter-spacing:.04em }
+.index { border-top:3px solid; padding-top:9px; font-weight:650 }
+nav { display:flex; gap:18px }
+h1 { margin:30px 0 16px; font-size:clamp(30px,4.8vw,51px); line-height:1.25; letter-spacing:-.045em; text-wrap:balance }
+h2 { font-size:clamp(22px,3vw,30px); line-height:1.4; margin:12px 0 }
+h3 { font-size:1.16em; margin:6px 0 }
+.lead { max-width:45em; font-size:1.08em }
+section { margin-top:36px; border-top:1px solid; padding-top:10px; scroll-margin-top:16px }
+.kicker,figcaption,footer,dt { color:var(--quiet) }
+.kicker { font:600 13px/1.6 var(--mono); letter-spacing:.1em }
+svg { width:100%; height:auto; display:block; color:var(--ink) }
+svg text { font:16px system-ui,sans-serif; fill:currentColor; text-anchor:middle }
+svg.narrow { display:none; max-width:410px; margin:auto }
+svg .small-edges .edge { marker-end:url(#end) }
+svg .name { font:650 17px var(--mono) }
+svg .mark { fill:var(--paper); font:bold 14px var(--mono) }
+svg .rail { stroke:var(--line); stroke-dasharray:4 4 }
+svg .edge { stroke:currentColor; stroke-width:2; marker-end:url(#arrow); fill:none }
+svg .reply { stroke-dasharray:6 4 }
+.steps { display:grid; grid-template-columns:repeat(3,1fr); list-style:none; padding:0; margin:18px 0; gap:22px; font-size:16px }
+.steps li { padding-top:10px; border-top:1px solid var(--line); scroll-margin:1em }
+.steps b { display:block; margin-bottom:5px }
+:target > .kicker,li:target b { text-decoration:underline; text-underline-offset:.25em }
+figcaption { margin-top:7px; line-height:1.65 }
+.paths { display:grid; grid-template-columns:1fr 1fr; margin:20px 0; border-block:1px solid var(--line) }
+.paths article { padding:18px 24px 20px 0; display:flex; flex-direction:column }
+.paths article + article { padding-left:24px; border-left:1px solid var(--line); padding-right:0 }
+.paths p { flex:1; padding-bottom:16px }
+dl { display:grid; grid-template-columns:1fr 1fr; border-top:1px dashed var(--line); padding-top:10px }
+dd { font:600 17px/1.5 var(--mono) }
+table { width:100%; border-collapse:collapse; margin:20px 0 12px; font-size:16px }
+caption { text-align:left; padding:0 0 10px; font-weight:600 }
+th,td { text-align:left; padding:12px 10px; border-bottom:1px solid var(--line); vertical-align:top }
+thead { background:var(--wash) }
+tbody th { width:44% }
+summary { cursor:pointer; font-weight:650; padding:14px 0 }
+details { margin-top:22px; border-block:1px solid var(--line); padding:0 2px }
+details p { margin:0 0 14px; font-size:16px }
+footer { margin-top:26px }
+@media (max-width:720px) {
+  main { padding:20px 18px 34px }
+  body,.lead { font-size:16px }
+  .index,footer { font-size:13px }
+  .steps,.paths { grid-template-columns:1fr; gap:0 }
+  .steps li { padding:10px 0 }
+  .paths article,.paths article + article { padding:16px 0; border-left:0 }
+  .paths article + article { border-top:1px solid var(--line) }
+  svg.wide { display:none }
+  svg.narrow { display:block }
+  h1 span { display:block }
+  h1 { font-size:clamp(25px,7.5vw,34px) }
+  code,figcaption a { white-space:nowrap }
+  th,td { font-size:14px; padding:10px 4px }
+  tbody th { width:39% }
+}
+
+@media print {
+  :root { --paper:white; --ink:black; --quiet:#333; --line:#999; --wash:#eee; color-scheme:light }
+  main { padding:0 }
+  body, .lead, .steps, table, th, td, details p { font-size:10pt }
+  nav,svg.narrow { display:none }
+  svg.wide { display:block }
+  h1 { font-size:24pt }
+  h2 { font-size:16pt; break-after:avoid }
+  figure,.paths,tr,details,.steps li { break-inside:avoid }
+  details::details-content { display:block; content-visibility:visible }
+  details > * { display:block }
+  a { text-decoration:none }
+}
+</style>
+</head>
+<body>
+<main>
+<header>
+  <div class="index">
+    <span>AGENTTEAMS / <a href="https://github.com/agentscope-ai/AgentTeams/pull/1955">PR #1955</a></span>
+    <nav aria-label="页内导航"><a href="#trace">时序</a><a href="#fork">分歧</a><a href="#proof">回放</a></nav>
+  </div>
+  <h1>取消已成功，<span>为什么任务又完成了？</span></h1>
+  <p class="lead">我发出取消请求，收到了 HTTP 200。紧接着，Leader 也说验收成功了。我从 MinIO 读回同一次提交的两条记录。项目节点写着 <code>completed</code>，任务却是 <code>cancelled</code>。</p>
+</header>
+<section id="trace" aria-labelledby="t1">
+  <div class="kicker">01 / CONFLICT</div>
+  <h2 id="t1">先在 Leader 写回项目前暂停</h2>
+  <figure>
+<svg class="wide" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 944 348" width="944" height="348" role="img" aria-labelledby="diagram-title diagram-desc">
+  <title id="diagram-title">Leader 第一次写入前，取消已经落盘</title>
+  <desc id="diagram-desc">从上往下读。Leader 读到旧版项目。Controller 先把项目节点改为已取消，再写任务，取消请求返回 200。Leader 带旧版本写入项目，收到 409。两个版本在此之前完全相同。</desc>
+  <defs>
+    <marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M0 0L8 4L0 8Z" fill="currentColor"/>
+    </marker>
+  </defs>
+  <rect x="0" y="115" width="944" height="124" fill="var(--wash)"/>
+  <g class="rail"><path d="M130 51V333 M391 51V333 M597 51V210 M835 51V333"/></g>
+  <g>
+    <text class="name" x="130" y="32">Leader</text>
+    <text class="name" x="391" y="32">Project</text>
+    <text class="name" x="597" y="32">Task</text>
+    <text class="name" x="835" y="32">CancelTask</text>
+  </g>
+  <g fill="currentColor">
+    <circle cx="24" cy="81" r="16"/><circle cx="24" cy="171" r="16"/><circle cx="24" cy="288" r="16"/>
+    <text class="mark" x="24" y="86">01</text>
+    <text class="mark" x="24" y="176">02</text>
+    <text class="mark" x="24" y="293">03</text>
+  </g>
+  <path class="edge reply" d="M391 91H130"/>
+  <text x="260" y="79">取回项目快照和 ETag</text>
+  <path class="edge" d="M835 154H391"/>
+  <text x="716" y="143">先写节点 · cancelled</text>
+  <path class="edge" d="M835 199H597"/>
+  <text x="716" y="188">再写任务 · cancelled</text>
+  <text x="492" y="226">取消请求返回 200</text>
+  <path class="edge" d="M130 278H391"/>
+  <text x="260" y="266">PUT · 携带旧 ETag</text>
+  <path class="edge reply" d="M391 323H130"/>
+  <text x="260" y="311">409 · 版本冲突</text>
+  <path d="M419 274h-8v50h8" stroke="currentColor" fill="none"/>
+  <text x="575" y="305" style="font-weight:650">两版都在这里被拒绝。接下来呢？</text>
+</svg>
+<svg class="narrow" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 262" width="320" height="262" role="img" aria-labelledby="small-title small-desc">
+  <title id="small-title">取消在读取项目和写回项目之间发生</title>
+  <desc id="small-desc">Leader 取回项目快照。取消请求先写项目节点，再写任务，返回 200。Leader 用旧版本提交，收到 409。</desc>
+  <defs>
+    <marker id="end" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M0 0L7 3.5L0 7Z" fill="currentColor"/>
+    </marker>
+  </defs>
+  <rect y="66" width="320" height="112" fill="var(--wash)"/>
+  <path d="M20 33V218" stroke="var(--line)"/>
+  <g fill="currentColor">
+    <circle cx="20" cy="32" r="15"/><circle cx="20" cy="122" r="15"/><circle cx="20" cy="218" r="15"/>
+    <text class="mark" x="20" y="37">01</text>
+    <text class="mark" x="20" y="127">02</text>
+    <text class="mark" x="20" y="223">03</text>
+  </g>
+  <g class="small-edges">
+    <path class="edge reply" d="M242 34H120"/>
+    <path class="edge" d="M141 97H227"/>
+    <path class="edge" d="M141 134H227"/>
+    <path class="edge" d="M120 212H242"/>
+    <path class="edge reply" d="M242 243H120"/>
+  </g>
+  <text x="81" y="39">Leader</text><text x="279" y="39">Project</text>
+  <text x="181" y="25">取得 ETag</text>
+  <text x="90" y="119">CancelTask</text>
+  <text x="183" y="90">先取消</text><text x="270" y="102">Project</text>
+  <text x="183" y="127">再取消</text><text x="270" y="139">Task</text>
+  <text x="181" y="165">取消请求返回 200</text>
+  <text x="81" y="231">Leader</text><text x="279" y="231">Project</text>
+  <text x="181" y="204">旧 ETag 写入</text><text x="181" y="236">409 冲突</text>
+</svg>
+    <figcaption>图 1　从上向下读。实线表示写入，虚线表示返回，灰带标出我插入取消请求的时机。间距不代表耗时。<a href="https://github.com/teavamc/AgentTeams/blob/d01a0c1765b80883f3ae8c6042f86b637a7294b8/evidence/probe.py">回放脚本 ↗</a></figcaption>
+  </figure>
+  <ol class="steps">
+    <li><b>01　记下版本</b>我让 Leader 读完项目再暂停。它手里的 ETag 标记了这一版项目，准备提交的决定是验收通过。</li>
+    <li><b>02　插入取消</b>我通过 Controller 取消同一次提交。它先写项目，再写任务。等请求成功返回，我才让 Leader 继续。</li>
+    <li><b>03　恢复验收</b>项目已经变了，Leader 拿旧 ETag 写入就会收到 409。到这里，版本检查完全按预期工作。</li>
+  </ol>
+</section>
+<section id="fork" aria-labelledby="t2">
+  <div class="kicker">02 / RETRY</div>
+  <h2 id="t2">换了新 ETag，旧决定还能用吗？</h2>
+  <p>ETag 变了，我就知道有人改过项目。可对方改的是项目标题，还是刚好取消了我正在验收的任务？</p>
+  <div class="paths">
+    <article>
+      <div class="kicker"><a href="https://github.com/teavamc/AgentTeams/blob/bc66b6bd51d12fccb839a95b40fd00f4023bdef5/plugins/teamharness/mcp/artifact/sync.py#L1087-L1219">bc66b6bd</a> / 原实现</div>
+      <h3>换版本，重发原来的验收决定</h3>
+      <p>第二次写入带着新 ETag，项目接受了这次更新。Leader 把节点改成已完成，任务仍然显示已取消。</p>
+      <dl><div><dt>Project</dt><dd>completed</dd></div><div><dt>Task</dt><dd>cancelled</dd></div></dl>
+    </article>
+    <article>
+      <div class="kicker"><a href="https://github.com/teavamc/AgentTeams/blob/1f425ae0240aedfeb425479dec2cf3092da015d9/plugins/teamharness/mcp/artifact/sync.py#L1099-L1141">1f425ae0</a> / 我的补丁</div>
+      <h3>在将要写回的快照里重查任务</h3>
+      <p>我在每次重试前调用 <code>check_acceptance</code> 检查对应节点。发现取消已经生效，就恢复本地计划，终止验收，保留这次取消。</p>
+      <dl><div><dt>Project</dt><dd>cancelled</dd></div><div><dt>Task</dt><dd>cancelled</dd></div></dl>
+    </article>
+  </div>
+  <p>还有一种情况更容易看错。假如取消只写好了项目，写任务时失败，单看任务会以为还能验收。此时，项目里那条取消记录就是下一次请求能继续收尾的依据。</p>
+</section>
+<section id="proof" aria-labelledby="t3">
+  <div class="kicker">03 / REPLAY</div>
+  <h2 id="t3">要是直接拒绝一切验收呢？</h2>
+  <p>那样也能把误验收降到零。我又看了不发取消请求的对照组，确认正常提交能照常完成。对于只写成功一半的情况，我又发了一次完全相同的取消请求。</p>
+  <table>
+    <caption>本地 DAG 回放 · 六种时序中选取三种，每版每种各跑 10 次</caption>
+    <thead><tr><th scope="col">时序与观察项</th><th scope="col"><a href="https://github.com/teavamc/AgentTeams/blob/d01a0c1765b80883f3ae8c6042f86b637a7294b8/evidence/before.jsonl">原始记录</a></th><th scope="col"><a href="https://github.com/teavamc/AgentTeams/blob/d01a0c1765b80883f3ae8c6042f86b637a7294b8/evidence/after.jsonl">补丁记录</a></th></tr></thead>
+    <tbody>
+      <tr><th scope="row">不取消，正常验收成功</th><td>10/10</td><td>10/10</td></tr>
+      <tr><th scope="row">图 1 的时序，发生误验收</th><td>10/10</td><td><strong>0/10</strong></td></tr>
+      <tr><th scope="row">任务写入失败一次，再次取消</th><td>10/10 返回 409</td><td>10/10 返回 200</td></tr>
+    </tbody>
+  </table>
+  <p>图 1 的 409 挡住了过期的项目写入。最后一行的 409 却说明，原本能补完的取消请求再也无法收尾。这些结果只说明固定时序下会发生什么，无法估算线上发生率。</p>
+  <details>
+    <summary>查看实验边界与后续修复</summary>
+    <p>我在本机通过回环 HTTP 调用 Go Controller，用本地 MinIO 检查节点、任务和历史记录。测试注入身份和请求时机，模拟了 Kubernetes 团队查询。两版一共 <a href="https://github.com/teavamc/AgentTeams/tree/d01a0c1765b80883f3ae8c6042f86b637a7294b8/evidence">120 条记录</a>。回放没有覆盖真实集群里的调度和消息投递。</p>
+    <p>这里比较的是同一任务的两个决定。维护者还复现了验收 A 时覆盖 B 的取消记录的情况。<a href="https://github.com/agentscope-ai/AgentTeams/commit/120e40d79fb09a23223a5399f97201679816adf8">后续修改</a>只把 A 的决定应用到最新计划上。上表没有测试这次修改。</p>
+  </details>
+</section>
+<footer><span>TEAVAMC / RESEARCH NOTES</span><a href="https://teavamc.github.io/zh/notes/agentteams-task-reliability/">读完整调查 ↗</a><a href="https://github.com/teavamc/engineering-notes/blob/34e9beb79223ada9a8efc47472d471b168404c7e/reports/agent-teams/1955.md">查看 PR 报告 ↗</a></footer>
+</main>
+</body>
+</html>

@@ -11,6 +11,12 @@ Read the archive's AGENTS.md, CONTENT-STANDARD.md and PUBLISHING.md and the site
 
 Use current engineering-notes, its separate engineering-notes.wiki checkout with full history, and teavamc.github.io. Record the starting revisions. Inspect open changes and diffs. Prepare the report and public preview or the research page, index and paper summary. Check both figure references and the published PR link for a new report. For figures use technical-diagrams. Match the revision, status, units and control against the public evidence. Flag stale quotes, private material and cases where an aggregate PR would count the same work twice.
 
+## Preserve the investigation
+
+For a Research Note with a visual draft, compare the opening observation, numbered steps, diagram labels, source links, controls and caveats with the final Wiki and both rendered pages. Keep essential reasoning visible even when a reader cannot expand a disclosure. Use native Markdown, tables and the existing figure pipeline. Keep standalone review HTML out of generated pages, search and feeds unless explicitly requested as a separate deliverable.
+
+Check the intended Research Notes category against the current site's `wiki/galaxy.js` rules and actual page ID. Run `python _build/check_galaxy.py` in the built site with its browser dependencies and verify the chosen point opens the article in both languages. Check the actual group even when coverage passes. Preserve stable IDs and flag any unexpected fallback rather than renaming a published page.
+
 ## Prepare both site editions
 
 Complete this for every new or changed article, PR report, paper and memo. The agent does the translation in the publishing task, with no second submission by the author. Retain Chinese originals from research-notes and prepare English Markdown for the archive and Wiki. For an English original, write idiomatic Simplified Chinese from the evidence. Reuse reviewed translations for unchanged paragraphs. Use the actual rendered URL as the key.
