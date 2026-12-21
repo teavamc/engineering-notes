@@ -7,7 +7,7 @@ from agentscope.app.message_bus import MessageBusKeys as K
 
 class HandoffTrace(fixtures.TestTeamSay):
     async def asyncSetUp(self):
-        db = ['idle','active','resend','wake','broadcast'].index(self._testMethodName[5:])
+        db = ['idle','active','resend','wake','broadcast','finish','release'].index(self._testMethodName[5:])
         def connect(**kw):
             return redis.Redis(unix_socket_path=os.environ['REDIS_SOCKET'], db=db, **kw)
         with patch.object(fixtures.fakeredis.aioredis, 'FakeRedis', connect):
@@ -67,3 +67,22 @@ class HandoffTrace(fixtures.TestTeamSay):
         await self.snapshot('partial-broadcast',[1,1,1])
         await self.tool(content="all hands",to=None)
         await self.snapshot('repeat-broadcast',[2,2,3])
+
+
+    async def test_finish(self):
+        await ops.register_inbox_consumer(self.bus,self.sid)
+        await self.send()
+        before = (await self.bus.queue_read(K.inbox(self.sid)))[0]
+        again = await ops.has_pending_inbox_or_release(self.bus,self.sid)
+        after = (await self.bus.queue_read(K.inbox(self.sid)))[0]
+        print('TRACE finish',again,'samePayload',before[1]==after[1],'sameEntry',before[0]==after[0])
+        self.assertTrue(again)
+        self.assertEqual(before[1],after[1])
+        self.assertNotEqual(before[0],after[0])
+        await self.snapshot('finish',[1,0,0])
+
+    async def test_release(self):
+        await ops.register_inbox_consumer(self.bus,self.sid)
+        self.assertFalse(await ops.has_pending_inbox_or_release(self.bus,self.sid))
+        await self.send()
+        await self.snapshot('release',[1,0,1])

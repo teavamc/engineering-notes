@@ -45,13 +45,15 @@ jobs:
           python-version: '3.12'
       - run: |
           cp _preview/agentteams-agentscope-harness/lab/note_trace.py upstream/tests/
+          cp _preview/agentteams-agentscope-harness/lab/workspace_trace.py upstream/tests/
           cd upstream
-          python -m pip install -q ".[service,storage-redis,storage-sql]" pytest "fakeredis[lua]>=2.41.0" aiosqlite
+          python -m pip install -q ".[service,storage-redis,storage-sql,workspace-opensandbox]" pytest "fakeredis[lua]>=2.41.0" aiosqlite
           if ! command -v redis-server; then sudo apt-get update -qq && sudo apt-get install -y redis-server; fi
           redis-server --version
           cd tests
           for n in 1 2 3; do
             export REDIS_SOCKET="$RUNNER_TEMP/notes-$n.sock"
             redis-server --port 0 --unixsocket "$REDIS_SOCKET" --save '' --appendonly no --daemonize yes
-            python -m unittest -v note_trace.HandoffTrace.test_{idle,active,resend,wake,broadcast}
+            python -m unittest -v note_trace.HandoffTrace.test_{idle,active,resend,wake,broadcast,finish,release}
+            python workspace_trace.py
           done
