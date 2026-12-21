@@ -59,91 +59,262 @@ pre{white-space:pre-wrap;overflow-wrap:anywhere;font:13px/1.68 var(--mono);margi
   .compact span{font-size:14px;line-height:1.6}
   .compact>div:last-of-type{border-block-end:1px solid var(--fg)}
 }
-@media print{details{break-inside:avoid}details::details-content{display:block;content-visibility:visible}details>*{display:block}pre{font-size:8pt}}.readout{margin:28px 0;border:1px solid var(--rule);min-inline-size:0;padding:13px clamp(12px,2vw,22px) 18px;break-inside:avoid}.readout .labtitle{font:600 14px/1.65 var(--mono);padding:0 0 10px}.readout details{border:0;border-top:1px solid var(--rule);margin:0;background:none;padding:0}.readout summary{padding:8px 0}.readout summary:hover{text-decoration:underline;text-underline-offset:3px}.readout details[open] summary{font-weight:750}.readout .sample{padding:3px 0 16px}.readout .gauges{margin-top:2px}.sample p{margin:14px 0 5px;font:16px/1.65 var(--sans);min-height:3.3em}.sample small{color:var(--dim);font:12px var(--mono)}.gauges{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;font:14px/1.55 var(--sans);margin-top:16px}.gauges>div{border-top:1px solid var(--fg);padding-top:9px}.tick{display:flex;align-items:center;gap:4px;margin-top:5px}.tick b{font:600 30px/1.2 var(--mono);margin-right:3px}.tick i{background:var(--fg);width:clamp(7px,2vw,15px);height:16px}@media (max-width:480px){.gauges{font-size:12px}.sample p{font-size:14px;min-height:5em}}@media print{.readout{display:none}}h1{font-size:clamp(27px,3.5vw,40px);line-height:1.36;letter-spacing:-.028em;margin:42px 0 26px}h2{font-size:clamp(22px,2.5vw,28px);letter-spacing:-.015em}h3{font-size:1.12em;letter-spacing:0}body{font-size:16.5px;line-height:1.87}section{margin-top:44px;border-top:1px solid var(--rule)}main{max-width:810px}figcaption,.readout .labtitle,details,caption{font-family:var(--sans);letter-spacing:0}caption{font-size:14px;color:var(--dim)}table.probe th:first-child{text-align:left;width:43%}details{border:0;border-top:1px solid var(--rule);background:transparent;margin:0;padding:11px 0}details summary{font-weight:500}pre{background:var(--wash);padding:16px}aside{margin-top:42px}#verification{font-size:.95em}#verification .readout{margin-top:22px}#verification .sample p{min-height:0}@media(max-width:900px){h1{margin-top:12px}main{width:100%}aside{margin-top:12px}}@media(max-width:740px){nav a{font-size:14px}body{font-size:16px}table.probe th:first-child{width:37%}table.probe th,table.probe td{padding:8px 3px}}@media print{h1{font-size:24pt}body{font-size:10pt}}</style></head>
+@media print{details{break-inside:avoid}details::details-content{display:block;content-visibility:visible}details>*{display:block}pre{font-size:8pt}}.readout{margin:28px 0;border:1px solid var(--rule);min-inline-size:0;padding:13px clamp(12px,2vw,22px) 18px;break-inside:avoid}.readout .labtitle{font:600 14px/1.65 var(--mono);padding:0 0 10px}.readout details{border:0;border-top:1px solid var(--rule);margin:0;background:none;padding:0}.readout summary{padding:8px 0}.readout summary:hover{text-decoration:underline;text-underline-offset:3px}.readout details[open] summary{font-weight:750}.readout .sample{padding:3px 0 16px}.readout .gauges{margin-top:2px}.sample p{margin:14px 0 5px;font:16px/1.65 var(--sans);min-height:3.3em}.sample small{color:var(--dim);font:12px var(--mono)}.gauges{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;font:14px/1.55 var(--sans);margin-top:16px}.gauges>div{border-top:1px solid var(--fg);padding-top:9px}.tick{display:flex;align-items:center;gap:4px;margin-top:5px}.tick b{font:600 30px/1.2 var(--mono);margin-right:3px}.tick i{background:var(--fg);width:clamp(7px,2vw,15px);height:16px}@media (max-width:480px){.gauges{font-size:12px}.sample p{font-size:14px;min-height:5em}}@media print{.readout{display:none}}.layers .compact em{font-style:normal;font-weight:650;margin-right:.4em}.layers .compact span{margin-top:5px}.layers .compact b{font-size:14px;color:var(--fg)}@media print{.layers svg{max-height:229mm}}h1{font-size:clamp(27px,3.5vw,40px);line-height:1.36;letter-spacing:-.028em;margin:42px 0 26px}h2{font-size:clamp(22px,2.5vw,28px);letter-spacing:-.015em}h3{font-size:1.12em;letter-spacing:0}body{font-size:16.5px;line-height:1.87}section{margin-top:44px;border-top:1px solid var(--rule)}main{max-width:810px}figcaption,.readout .labtitle,details,caption{font-family:var(--sans);letter-spacing:0}caption{font-size:14px;color:var(--dim)}table.probe th:first-child{text-align:left;width:43%}details{border:0;border-top:1px solid var(--rule);background:transparent;margin:0;padding:11px 0}details summary{font-weight:500}pre{background:var(--wash);padding:16px}aside{margin-top:42px}#verification{font-size:.95em}#verification .readout{margin-top:22px}#verification .sample p{min-height:0}@media(max-width:900px){h1{margin-top:12px}main{width:100%}aside{margin-top:12px}}@media(max-width:740px){nav a{font-size:14px}body{font-size:16px}table.probe th:first-child{width:37%}table.probe th,table.probe td{padding:8px 3px}}@media print{h1{font-size:24pt}body{font-size:10pt}}</style></head>
 <body><header id="top"><b>TEAVAMC</b><span>RESEARCH NOTES</span></header><div class="layout"><aside><b class="label">INDEX</b><nav aria-label="Contents"><a href="#architecture">Architecture<span>01</span></a><a href="#handoff">Review<span>02</span></a><a href="#harness">Harnesses<span>03</span></a><a href="#sandbox">Cloud sandbox<span>04</span></a><a href="#recovery">Recovery<span>05</span></a><a href="#selection">Selection<span>06</span></a><a href="#verification">Methods<span>07</span></a></nav></aside><main><h1>AgentTeams and AgentScope in practice</h1>
-<p>A development task goes through implementation, independent review and regression testing. After a reviewer requests a change, the developer submits a revision. Testing needs two inputs, the revised code and a review of that revision. Checking only that code was submitted and a review passed can pair new code with an old approval.</p>
-<p>I use this workflow to compare AgentTeams with the Python edition of AgentScope. <strong>The key difference is where the system records dependencies.</strong> The AgentTeams controller maintains a task graph across workers. It can record a correction and a fresh review as separate prerequisites for testing. Of the collaboration mechanisms in AgentScope, its standard operating procedure (SOP) engine records verdicts within a step and passes the preceding submission to the next step.</p>
+<p>An agent harness runs the model loop, invokes tools and manages sessions. AgentTeams manages members and tasks across harnesses. AgentScope lets an application define the agent loop directly and offers a service layer for sessions, messaging and workspaces.</p>
 <p>When CI already ties reviews and tests to a revision, I would keep those rules in CI and use AgentScope for model calls and tools. When independently managed workers need to divide, revise and reassign work according to dependencies, I would evaluate AgentTeams first.</p>
 <section id="architecture"><h2>Architecture</h2>
-<p>An agent harness runs the model loop, invokes tools and manages sessions. AgentTeams manages members and tasks across harnesses. AgentScope lets an application define the agent loop directly and offers a service layer for sessions, messaging and workspaces.</p>
-<figure><div class="compact"><div><b>AgentTeams</b><strong>Matrix event → Worker → Controller</strong><span>Matrix keeps history. Object storage keeps tasks and files. The resource layer manages membership.</span></div><div><b>AgentScope · Agent Service</b><strong>Session → Agent → Workspace</strong><span>Storage records sessions. MessageBus routes messages. WorkspaceManager places tools.</span></div></div><svg xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="f1-title f1-desc" width="960" height="694" viewBox="0 0 960 694">
-<title id="f1-title">AgentTeams and AgentScope service boundaries</title>
-<desc id="f1-desc">The Controller manages Workers and keeps task state separate from Matrix history. The agent service manages sessions, messages and workspaces.</desc>
-<defs><marker id="f1-tip" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#252525"/></marker></defs>
-<rect width="960" height="694" fill="white"/>
-<g font-family="Arial, Helvetica, sans-serif">
-<rect x="26" y="22" width="38" height="32" fill="#191919" stroke="#222" stroke-width="1.6" />
-<text x="45" y="45" font-size="19" font-weight="700" fill="white" text-anchor="middle">A</text>
-<text x="80" y="46" font-size="23" font-weight="700" fill="#171717" text-anchor="start">AgentTeams</text>
-<rect x="26" y="86" width="215" height="76" fill="#fff" stroke="#252525" stroke-width="1.6" />
-<text x="133.5" y="120" font-size="22" font-weight="700" fill="#151515" text-anchor="middle">Matrix</text>
-<text x="133.5" y="146" font-size="18" font-weight="400" fill="#484848" text-anchor="middle">room / event</text>
-<rect x="340" y="86" width="265" height="76" fill="#191919" stroke="#252525" stroke-width="1.6" />
-<text x="472.5" y="120" font-size="22" font-weight="700" fill="white" text-anchor="middle">Worker</text>
-<text x="472.5" y="146" font-size="18" font-weight="400" fill="#eee" text-anchor="middle">Harness + adapter</text>
-<rect x="698" y="86" width="236" height="76" fill="#fff" stroke="#252525" stroke-width="1.6" />
-<text x="816" y="120" font-size="22" font-weight="700" fill="#151515" text-anchor="middle">Go Controller</text>
-<text x="816" y="146" font-size="18" font-weight="400" fill="#484848" text-anchor="middle">Task API + operator</text>
-<path d="M241 124H340" stroke="#252525" stroke-width="2" fill="none" marker-end="url(#f1-tip)"/>
-<text x="290" y="113" font-size="17" font-weight="400" fill="#181818" text-anchor="middle">event</text>
-<path d="M605 124H698" stroke="#252525" stroke-width="2" fill="none" marker-end="url(#f1-tip)"/>
-<text x="651" y="113" font-size="17" font-weight="400" fill="#181818" text-anchor="middle">submit</text>
-<rect x="26" y="225" width="215" height="72" fill="#fff" stroke="#252525" stroke-width="1.6" />
-<text x="133.5" y="257" font-size="22" font-weight="700" fill="#151515" text-anchor="middle">Homeserver</text>
-<text x="133.5" y="283" font-size="18" font-weight="400" fill="#484848" text-anchor="middle">room history</text>
-<rect x="340" y="225" width="265" height="72" fill="#fff" stroke="#252525" stroke-width="1.6" />
-<text x="472.5" y="257" font-size="22" font-weight="700" fill="#151515" text-anchor="middle">Object storage</text>
-<text x="472.5" y="283" font-size="18" font-weight="400" fill="#484848" text-anchor="middle">task state / artifacts</text>
-<rect x="698" y="225" width="236" height="72" fill="#fff" stroke="#252525" stroke-width="1.6" />
-<text x="816" y="257" font-size="22" font-weight="700" fill="#151515" text-anchor="middle">Resource API</text>
-<text x="816" y="283" font-size="18" font-weight="400" fill="#484848" text-anchor="middle">Worker / Team</text>
-<path d="M134 162V225" stroke="#252525" stroke-width="2" fill="none" marker-end="url(#f1-tip)"/>
-<path d="M816 162V225" stroke="#252525" stroke-width="2" fill="none" marker-end="url(#f1-tip)"/>
-<path d="M749 162V193H473V225" stroke="#252525" stroke-width="2" fill="none" marker-end="url(#f1-tip)"/>
-<text x="620" y="185" font-size="17" font-weight="400" fill="#181818" text-anchor="middle">commit</text>
-<text x="866" y="199" font-size="16" font-weight="400" fill="#181818" text-anchor="middle">reconcile</text>
-<path d="M26 337H934" stroke="#a9a9a9" stroke-width="2" fill="none"/>
-<rect x="26" y="364" width="38" height="32" fill="#191919" stroke="#222" stroke-width="1.6" />
-<text x="45" y="387" font-size="19" font-weight="700" fill="white" text-anchor="middle">B</text>
-<text x="80" y="388" font-size="23" font-weight="700" fill="#171717" text-anchor="start">AgentScope 2  /  Agent Service</text>
-<rect x="26" y="425" width="215" height="76" fill="#fff" stroke="#252525" stroke-width="1.6" />
-<text x="133.5" y="459" font-size="22" font-weight="700" fill="#151515" text-anchor="middle">FastAPI</text>
-<text x="133.5" y="485" font-size="18" font-weight="400" fill="#484848" text-anchor="middle">chat / session</text>
-<rect x="340" y="425" width="265" height="76" fill="#191919" stroke="#252525" stroke-width="1.6" />
-<text x="472.5" y="459" font-size="22" font-weight="700" fill="white" text-anchor="middle">Agent</text>
-<text x="472.5" y="485" font-size="18" font-weight="400" fill="#eee" text-anchor="middle">model + tool loop</text>
-<rect x="698" y="425" width="236" height="76" fill="#fff" stroke="#252525" stroke-width="1.6" />
-<text x="816" y="459" font-size="22" font-weight="700" fill="#151515" text-anchor="middle">Workspace</text>
-<text x="816" y="485" font-size="18" font-weight="400" fill="#484848" text-anchor="middle">tool execution</text>
-<path d="M241 463H340" stroke="#252525" stroke-width="2" fill="none" marker-end="url(#f1-tip)"/>
-<text x="290" y="451" font-size="17" font-weight="400" fill="#181818" text-anchor="middle">reply</text>
-<path d="M605 463H698" stroke="#252525" stroke-width="2" fill="none" marker-end="url(#f1-tip)"/>
-<text x="651" y="451" font-size="17" font-weight="400" fill="#181818" text-anchor="middle">tool</text>
-<rect x="26" y="582" width="215" height="72" fill="#fff" stroke="#252525" stroke-width="1.6" />
-<text x="133.5" y="614" font-size="22" font-weight="700" fill="#151515" text-anchor="middle">Storage</text>
-<text x="133.5" y="640" font-size="18" font-weight="400" fill="#484848" text-anchor="middle">agent / session</text>
-<rect x="340" y="582" width="265" height="72" fill="#fff" stroke="#252525" stroke-width="1.6" />
-<text x="472.5" y="614" font-size="22" font-weight="700" fill="#151515" text-anchor="middle">Message bus</text>
-<text x="472.5" y="640" font-size="18" font-weight="400" fill="#484848" text-anchor="middle">inbox / wakeup</text>
-<rect x="698" y="582" width="236" height="72" fill="#fff" stroke="#252525" stroke-width="1.6" />
-<text x="816" y="614" font-size="22" font-weight="700" fill="#151515" text-anchor="middle">Backend</text>
-<text x="816" y="640" font-size="18" font-weight="400" fill="#484848" text-anchor="middle">local / K8s / cloud</text>
-<path d="M134 501V582" stroke="#252525" stroke-width="2" fill="none" marker-end="url(#f1-tip)"/>
-<path d="M473 501V582" stroke="#252525" stroke-width="2" fill="none" marker-end="url(#f1-tip)"/>
-<path d="M816 501V582" stroke="#252525" stroke-width="2" fill="none" marker-end="url(#f1-tip)"/>
-<text x="194" y="546" font-size="17" font-weight="400" fill="#181818" text-anchor="middle">save</text>
-<text x="545" y="546" font-size="17" font-weight="400" fill="#181818" text-anchor="middle">TeamSay</text>
-<text x="863" y="546" font-size="17" font-weight="400" fill="#181818" text-anchor="middle">exec</text>
+<p>I start with the division of responsibility between the application and the platform. The first diagram groups the components of a deployable platform. The second groups packages in a Python library. They count different things. Vertical position indicates responsibility, independent of call order.</p>
+<h3>AgentTeams platform architecture</h3>
+<p>The <a href="https://github.com/agentscope-ai/AgentTeams/blob/192d1b8215bebdbb2b741c95d63a0631a41eb482/docs/zh-cn/design/architecture.md">official architecture guide</a> separates the controller stack from Manager and Worker deployments. Reading the logical and deployment diagrams together, I group the platform into <strong>4 layers and 11 logical components</strong>. The CLI inside a worker container belongs to the access layer. The backend managing the same container belongs to the control layer.</p>
+<figure class="layers" id="at-map"><div class="compact"><div><b>01　Access　× 2</b><span><em>Element Web</em> Browser access to Matrix rooms</span><span><em>agt CLI</em> Manage teams, workers and tasks</span></div><div><b>02　Control　× 3</b><span><em>REST API</em> Resource and task APIs</span><span><em>Reconcilers</em> Reconcile resource state</span><span><em>Worker Backend</em> Container and Pod lifecycle</span></div><div><b>03　Agent runtime　× 3</b><span><em>Manager</em> Manage teams and delegate</span><span><em>Worker</em> Run tools and submit artifacts</span><span><em>TeamHarness</em> Task tools and receipts</span></div><div><b>04　Infrastructure　× 3</b><span><em>Tuwunel</em> Matrix rooms and events</span><span><em>Higress</em> Model, MCP and API gateway</span><span><em>Object storage</em> Task state, config and files</span></div><div><span>Team leader is a role. Model providers and MCP servers sit outside the platform.</span></div></div><svg xmlns="http://www.w3.org/2000/svg" width="960" height="809" viewBox="0 0 960 809" role="img" aria-labelledby="arch-a-title arch-a-desc">
+<title id="arch-a-title">AgentTeams 平台架构 / Platform architecture</title>
+<desc id="arch-a-desc">接入层 / Access (Element Web, agt CLI). 控制层 / Control (REST API, Reconcilers, Worker Backend). 运行层 / Agent runtime (Manager, Worker, TeamHarness). 基础设施层 / Infrastructure (Tuwunel, Higress, Object storage)</desc>
+<rect width="960" height="809" fill="#fff"/>
+<g font-family="Arial, Helvetica, PingFang SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif">
+<text x="24" y="48" font-size="34" font-weight="700" fill="#191919" text-anchor="start">AgentTeams</text>
+<text x="25" y="80" font-size="19" font-weight="500" fill="#444" text-anchor="start">平台架构  /  Platform architecture</text>
+<text x="936" y="45" font-size="24" font-weight="700" fill="#111" text-anchor="end">4 层    11 逻辑组件</text>
+<text x="936" y="78" font-size="17" font-weight="400" fill="#444" text-anchor="end">4 layers   ·   11 components   /   192d1b82</text>
+<rect x="24" y="102" width="140" height="109" fill="#f5f5f5"/>
+<path d="M24 102L936 102" stroke="#292929" stroke-width="1.5"/>
+<text x="37" y="129" font-size="17" font-weight="700" fill="#5a5a5a" text-anchor="start">01</text>
+<text x="150" y="129" font-size="16" font-weight="500" fill="#5a5a5a" text-anchor="end">× 2</text>
+<text x="37" y="162" font-size="21" font-weight="700" fill="#191919" text-anchor="start">接入层</text>
+<text x="37" y="188" font-size="16.5" font-weight="500" fill="#333" text-anchor="start" data-max="125">Access</text>
+<text x="188" y="136" font-size="21" font-weight="700" fill="#171717" text-anchor="start" data-max="360">Element Web</text>
+<text x="188" y="164" font-size="17.8" font-weight="500" fill="#242424" text-anchor="start" data-max="360">通过浏览器参与房间协作</text>
+<text x="188" y="188" font-size="16" font-weight="400" fill="#4c4c4c" text-anchor="start" data-max="361">Browser access to Matrix rooms</text>
+<path d="M556 120L556 193" stroke="#cecece" stroke-width="1"/>
+<text x="568" y="136" font-size="21" font-weight="700" fill="#171717" text-anchor="start" data-max="360">agt CLI</text>
+<text x="568" y="164" font-size="17.8" font-weight="500" fill="#242424" text-anchor="start" data-max="360">查询和管理团队、成员与任务</text>
+<text x="568" y="188" font-size="16" font-weight="400" fill="#4c4c4c" text-anchor="start" data-max="361">Manage teams, workers and tasks</text>
+<rect x="24" y="211" width="140" height="109" fill="#ededed"/>
+<path d="M24 211L936 211" stroke="#292929" stroke-width="1.5"/>
+<text x="37" y="238" font-size="17" font-weight="700" fill="#5a5a5a" text-anchor="start">02</text>
+<text x="150" y="238" font-size="16" font-weight="500" fill="#5a5a5a" text-anchor="end">× 3</text>
+<text x="37" y="271" font-size="21" font-weight="700" fill="#191919" text-anchor="start">控制层</text>
+<text x="37" y="297" font-size="16.5" font-weight="500" fill="#333" text-anchor="start" data-max="125">Control</text>
+<text x="188" y="245" font-size="21" font-weight="700" fill="#171717" text-anchor="start" data-max="233">REST API</text>
+<text x="188" y="273" font-size="17.8" font-weight="500" fill="#242424" text-anchor="start" data-max="233">提供资源管理与任务接口</text>
+<text x="188" y="297" font-size="16" font-weight="400" fill="#4c4c4c" text-anchor="start" data-max="234">Resource and task APIs</text>
+<path d="M429.33333333333337 229L429.33333333333337 302" stroke="#cecece" stroke-width="1"/>
+<text x="441" y="245" font-size="21" font-weight="700" fill="#171717" text-anchor="start" data-max="233">Reconcilers</text>
+<text x="441" y="273" font-size="17.8" font-weight="500" fill="#242424" text-anchor="start" data-max="233">使运行状态与资源声明一致</text>
+<text x="441" y="297" font-size="16" font-weight="400" fill="#4c4c4c" text-anchor="start" data-max="234">Reconcile resource state</text>
+<path d="M682.6666666666667 229L682.6666666666667 302" stroke="#cecece" stroke-width="1"/>
+<text x="695" y="245" font-size="21" font-weight="700" fill="#171717" text-anchor="start" data-max="233">Worker Backend</text>
+<text x="695" y="273" font-size="17.8" font-weight="500" fill="#242424" text-anchor="start" data-max="233">创建并管理容器或 Pod</text>
+<text x="695" y="297" font-size="16" font-weight="400" fill="#4c4c4c" text-anchor="start" data-max="234">Container and Pod lifecycle</text>
+<rect x="24" y="320" width="140" height="109" fill="#f5f5f5"/>
+<path d="M24 320L936 320" stroke="#292929" stroke-width="1.5"/>
+<text x="37" y="347" font-size="17" font-weight="700" fill="#5a5a5a" text-anchor="start">03</text>
+<text x="150" y="347" font-size="16" font-weight="500" fill="#5a5a5a" text-anchor="end">× 3</text>
+<text x="37" y="380" font-size="21" font-weight="700" fill="#191919" text-anchor="start">运行层</text>
+<text x="37" y="406" font-size="16.5" font-weight="500" fill="#333" text-anchor="start" data-max="125">Agent runtime</text>
+<text x="188" y="354" font-size="21" font-weight="700" fill="#171717" text-anchor="start" data-max="233">Manager</text>
+<text x="188" y="382" font-size="17.8" font-weight="500" fill="#242424" text-anchor="start" data-max="233">管理团队并分配工作</text>
+<text x="188" y="406" font-size="16" font-weight="400" fill="#4c4c4c" text-anchor="start" data-max="234">Manage teams and delegate</text>
+<path d="M429.33333333333337 338L429.33333333333337 411" stroke="#cecece" stroke-width="1"/>
+<text x="441" y="354" font-size="21" font-weight="700" fill="#171717" text-anchor="start" data-max="233">Worker</text>
+<text x="441" y="382" font-size="17.8" font-weight="500" fill="#242424" text-anchor="start" data-max="233">运行原生工具并提交产物</text>
+<text x="441" y="406" font-size="16" font-weight="400" fill="#4c4c4c" text-anchor="start" data-max="234">Run tools and submit artifacts</text>
+<path d="M682.6666666666667 338L682.6666666666667 411" stroke="#cecece" stroke-width="1"/>
+<text x="695" y="354" font-size="21" font-weight="700" fill="#171717" text-anchor="start" data-max="233">TeamHarness</text>
+<text x="695" y="382" font-size="17.8" font-weight="500" fill="#242424" text-anchor="start" data-max="233">统一任务工具、技能与回执</text>
+<text x="695" y="406" font-size="16" font-weight="400" fill="#4c4c4c" text-anchor="start" data-max="234">Task tools and receipts</text>
+<rect x="24" y="429" width="140" height="109" fill="#ededed"/>
+<path d="M24 429L936 429" stroke="#292929" stroke-width="1.5"/>
+<text x="37" y="456" font-size="17" font-weight="700" fill="#5a5a5a" text-anchor="start">04</text>
+<text x="150" y="456" font-size="16" font-weight="500" fill="#5a5a5a" text-anchor="end">× 3</text>
+<text x="37" y="489" font-size="21" font-weight="700" fill="#191919" text-anchor="start">基础设施层</text>
+<text x="37" y="515" font-size="16.5" font-weight="500" fill="#333" text-anchor="start" data-max="125">Infrastructure</text>
+<text x="188" y="463" font-size="21" font-weight="700" fill="#171717" text-anchor="start" data-max="233">Tuwunel</text>
+<text x="188" y="491" font-size="17.8" font-weight="500" fill="#242424" text-anchor="start" data-max="233">托管 Matrix 房间和消息</text>
+<text x="188" y="515" font-size="16" font-weight="400" fill="#4c4c4c" text-anchor="start" data-max="234">Matrix rooms and events</text>
+<path d="M429.33333333333337 447L429.33333333333337 520" stroke="#cecece" stroke-width="1"/>
+<text x="441" y="463" font-size="21" font-weight="700" fill="#171717" text-anchor="start" data-max="233">Higress</text>
+<text x="441" y="491" font-size="17.8" font-weight="500" fill="#242424" text-anchor="start" data-max="233">代理模型、MCP 及 API 请求</text>
+<text x="441" y="515" font-size="16" font-weight="400" fill="#4c4c4c" text-anchor="start" data-max="234">Model, MCP and API gateway</text>
+<path d="M682.6666666666667 447L682.6666666666667 520" stroke="#cecece" stroke-width="1"/>
+<text x="695" y="463" font-size="21" font-weight="700" fill="#171717" text-anchor="start" data-max="233">Object storage</text>
+<text x="695" y="491" font-size="17.8" font-weight="500" fill="#242424" text-anchor="start" data-max="233">保存任务记录、配置和文件</text>
+<text x="695" y="515" font-size="16" font-weight="400" fill="#4c4c4c" text-anchor="start" data-max="234">Task state, config and files</text>
+<path d="M24 538L936 538" stroke="#1b1b1b" stroke-width="1.8"/>
+<text x="25" y="573" font-size="19" font-weight="700" fill="#191919" text-anchor="start">部署形态   /   Deployment</text>
+<path d="M24 590L936 590" stroke="#cecece" stroke-width="1"/>
+<text x="25" y="628" font-size="18" font-weight="700" fill="#191919" text-anchor="start">Embedded</text>
+<text x="188" y="617" font-size="17" font-weight="500" fill="#191919" text-anchor="start">控制器与基础设施合并部署，成员单独运行。</text>
+<text x="188" y="641" font-size="16" font-weight="400" fill="#444" text-anchor="start">Control and infrastructure share a container. Agents run separately.</text>
+<path d="M24 658L936 658" stroke="#cecece" stroke-width="1"/>
+<text x="25" y="696" font-size="18" font-weight="700" fill="#191919" text-anchor="start">Kubernetes</text>
+<text x="188" y="685" font-size="17" font-weight="500" fill="#191919" text-anchor="start">控制器、基础设施与成员由独立工作负载承载。</text>
+<text x="188" y="709" font-size="16" font-weight="400" fill="#444" text-anchor="start">Control, infrastructure and agents run in separate workloads.</text>
+<path d="M24 729L936 729" stroke="#1b1b1b" stroke-width="1.6"/>
+<text x="25" y="761" font-size="17" font-weight="500" fill="#191919" text-anchor="start">Leader 是团队中的职责。模型提供方和 MCP 服务位于平台之外。</text>
+<text x="25" y="787" font-size="16" font-weight="400" fill="#444" text-anchor="start">Team leader is a role. Model providers and MCP servers sit outside the platform.</text>
 </g>
 </svg>
-<figcaption>Figure 1. Arrows show calls and writes. The top panel shows independently running AgentTeams workers. The bottom panel shows the optional AgentScope service deployment. Applications can also use the Python SDK directly.</figcaption></figure>
-<h3>Member and task management in AgentTeams</h3>
+<figcaption>Figure 1. AgentTeams responsibilities. Local mode bundles several services in a single container. Kubernetes can deploy them separately. The same logical boundaries apply in both deployments.</figcaption></figure>
+<p>Consider worker creation. Among the 32 immediate packages <a href="https://github.com/agentscope-ai/AgentTeams/tree/192d1b8215bebdbb2b741c95d63a0631a41eb482/agentteams-controller/internal">inside the controller</a>, <code>server</code> handles requests, <code>controller</code> reconciles desired and actual state, and <code>backend</code> manages containers or pods. Adding a container platform starts at the backend interface. Changing tool invocation starts at the integration between the harness and TeamHarness.</p>
 <p>The <a href="https://github.com/agentscope-ai/AgentTeams/blob/192d1b8215bebdbb2b741c95d63a0631a41eb482/docs/design/architecture.md#L7-L15">controller</a> manages human users, teams, managers and workers. A user submits a request through Matrix. The manager can route it to a team leader, who plans the work and assigns nodes to workers. Each worker’s <code>spec.runtime</code> selects its harness.</p>
 <p><a href="https://github.com/agentscope-ai/AgentTeams/blob/192d1b8215bebdbb2b741c95d63a0631a41eb482/docs/design/state-and-storage-layers.md#L9-L50">Three records</a> serve different purposes. The controller tracks member configuration and status. Matrix holds room messages. Object storage holds tasks, artifacts and notification records. To decide whether testing can start, the scheduler checks prerequisites and submissions in the plan. A room message saying that review is complete lacks that information.</p>
-<h3>The AgentScope loop and service layer</h3>
+<h3>AgentScope Python package structure</h3>
+<p>I counted the immediate subdirectories of the <a href="https://github.com/agentscope-ai/agentscope/tree/d1ad690f6285a94640c45546442d723d15b535f4/src/agentscope">Python source tree</a> containing <code>__init__.py</code>. The <strong>27 subpackages</strong> fall into <strong>5 layers</strong> by primary responsibility. This includes the private <code>_utils</code> package and excludes standalone modules at the root and nested packages.</p>
+<figure class="layers" id="as-map"><div class="compact"><div><b>01　Interfaces　× 3</b><span><em>app</em> HTTP service and sessions</span><span><em>tui</em> Interactive terminal UI</span><span><em>console</em> Terminal event rendering</span></div><div><b>02　Orchestration　× 2</b><span><em>pipeline</em> Goal iteration and team delegation</span><span><em>sop</em> Step execution, review and resume</span></div><div><b>03　Agent core　× 5</b><span><em>agent</em> Reasoning and tool loop</span><span><em>middleware</em> Loop hooks and context</span><span><em>state</em> Resumable execution state</span><span><em>message</em> Messages and content blocks</span><span><em>event</em> Execution event types</span></div><div><b>04　Capabilities　× 14</b><span><em>tool</em> Tool registration and calls</span><span><em>mcp</em> MCP client connections</span><span><em>skill</em> Skill discovery and loading</span><span><em>permission</em> Tool access decisions</span><span><em>workspace</em> Files and execution</span><span><em>model</em> Language model clients</span><span><em>formatter</em> Provider message formats</span><span><em>credential</em> Provider credentials</span><span><em>classifier</em> Probabilistic classification</span><span><em>embedding</em> Vector representations</span><span><em>rag</em> Document index and search</span><span><em>asr</em> Speech recognition</span><span><em>tts</em> Speech synthesis</span><span><em>realtime</em> Live multimodal sessions</span></div><div><b>05　Shared types　× 3</b><span><em>types</em> Shared type definitions</span><span><em>exception</em> Exception hierarchy</span><span><em>_utils</em> Internal helper functions</span></div><div><span>The app service is optional. SDK users can construct an agent and select capabilities directly.</span></div></div><svg xmlns="http://www.w3.org/2000/svg" width="960" height="1212" viewBox="0 0 960 1212" role="img" aria-labelledby="arch-s-title arch-s-desc">
+<title id="arch-s-title">AgentScope Python 包架构 / Python package architecture</title>
+<desc id="arch-s-desc">接入层 / Interfaces (app, tui, console). 编排层 / Orchestration (pipeline, sop). 执行层 / Agent core (agent, middleware, state, message, event). 能力层 / Capabilities (tool, mcp, skill, permission, workspace, model, formatter, credential, classifier, embedding, rag, asr, tts, realtime). 基础层 / Shared types (types, exception, _utils)</desc>
+<rect width="960" height="1212" fill="#fff"/>
+<g font-family="Arial, Helvetica, PingFang SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif">
+<text x="24" y="48" font-size="34" font-weight="700" fill="#191919" text-anchor="start">AgentScope</text>
+<text x="25" y="80" font-size="19" font-weight="500" fill="#444" text-anchor="start">Python 包架构  /  Python package architecture</text>
+<text x="936" y="45" font-size="24" font-weight="700" fill="#111" text-anchor="end">5 层    27 一级子包</text>
+<text x="936" y="78" font-size="17" font-weight="400" fill="#444" text-anchor="end">5 layers   ·   27 subpackages   /   d1ad690f</text>
+<rect x="24" y="102" width="140" height="109" fill="#f5f5f5"/>
+<path d="M24 102L936 102" stroke="#292929" stroke-width="1.5"/>
+<text x="37" y="129" font-size="17" font-weight="700" fill="#5a5a5a" text-anchor="start">01</text>
+<text x="150" y="129" font-size="16" font-weight="500" fill="#5a5a5a" text-anchor="end">× 3</text>
+<text x="37" y="162" font-size="21" font-weight="700" fill="#191919" text-anchor="start">接入层</text>
+<text x="37" y="188" font-size="16.5" font-weight="500" fill="#333" text-anchor="start" data-max="125">Interfaces</text>
+<text x="188" y="136" font-size="21" font-weight="700" fill="#171717" text-anchor="start" data-max="233">app</text>
+<text x="188" y="164" font-size="17.8" font-weight="500" fill="#242424" text-anchor="start" data-max="233">托管会话、调度与消息</text>
+<text x="188" y="188" font-size="16" font-weight="400" fill="#4c4c4c" text-anchor="start" data-max="234">HTTP service and sessions</text>
+<path d="M429.33333333333337 120L429.33333333333337 193" stroke="#cecece" stroke-width="1"/>
+<text x="441" y="136" font-size="21" font-weight="700" fill="#171717" text-anchor="start" data-max="233">tui</text>
+<text x="441" y="164" font-size="17.8" font-weight="500" fill="#242424" text-anchor="start" data-max="233">交互式终端界面</text>
+<text x="441" y="188" font-size="16" font-weight="400" fill="#4c4c4c" text-anchor="start" data-max="234">Interactive terminal UI</text>
+<path d="M682.6666666666667 120L682.6666666666667 193" stroke="#cecece" stroke-width="1"/>
+<text x="695" y="136" font-size="21" font-weight="700" fill="#171717" text-anchor="start" data-max="233">console</text>
+<text x="695" y="164" font-size="17.8" font-weight="500" fill="#242424" text-anchor="start" data-max="233">渲染事件和调试输出</text>
+<text x="695" y="188" font-size="16" font-weight="400" fill="#4c4c4c" text-anchor="start" data-max="234">Terminal event rendering</text>
+<rect x="24" y="211" width="140" height="109" fill="#ededed"/>
+<path d="M24 211L936 211" stroke="#292929" stroke-width="1.5"/>
+<text x="37" y="238" font-size="17" font-weight="700" fill="#5a5a5a" text-anchor="start">02</text>
+<text x="150" y="238" font-size="16" font-weight="500" fill="#5a5a5a" text-anchor="end">× 2</text>
+<text x="37" y="271" font-size="21" font-weight="700" fill="#191919" text-anchor="start">编排层</text>
+<text x="37" y="297" font-size="16.5" font-weight="500" fill="#333" text-anchor="start" data-max="125">Orchestration</text>
+<text x="188" y="245" font-size="21" font-weight="700" fill="#171717" text-anchor="start" data-max="360">pipeline</text>
+<text x="188" y="273" font-size="17.8" font-weight="500" fill="#242424" text-anchor="start" data-max="360">管理目标循环和成员委派</text>
+<text x="188" y="297" font-size="16" font-weight="400" fill="#4c4c4c" text-anchor="start" data-max="361">Goal iteration and team delegation</text>
+<path d="M556 229L556 302" stroke="#cecece" stroke-width="1"/>
+<text x="568" y="245" font-size="21" font-weight="700" fill="#171717" text-anchor="start" data-max="360">sop</text>
+<text x="568" y="273" font-size="17.8" font-weight="500" fill="#242424" text-anchor="start" data-max="360">按步骤执行、复核和恢复</text>
+<text x="568" y="297" font-size="16" font-weight="400" fill="#4c4c4c" text-anchor="start" data-max="361">Step execution, review and resume</text>
+<rect x="24" y="320" width="140" height="206" fill="#f5f5f5"/>
+<path d="M24 320L936 320" stroke="#292929" stroke-width="1.5"/>
+<text x="37" y="347" font-size="17" font-weight="700" fill="#5a5a5a" text-anchor="start">03</text>
+<text x="150" y="347" font-size="16" font-weight="500" fill="#5a5a5a" text-anchor="end">× 5</text>
+<text x="37" y="380" font-size="21" font-weight="700" fill="#191919" text-anchor="start">执行层</text>
+<text x="37" y="406" font-size="16.5" font-weight="500" fill="#333" text-anchor="start" data-max="125">Agent core</text>
+<text x="188" y="354" font-size="21" font-weight="700" fill="#171717" text-anchor="start" data-max="233">agent</text>
+<text x="188" y="382" font-size="17.8" font-weight="500" fill="#242424" text-anchor="start" data-max="233">组织推理和工具调用</text>
+<text x="188" y="406" font-size="16" font-weight="400" fill="#4c4c4c" text-anchor="start" data-max="234">Reasoning and tool loop</text>
+<path d="M429.33333333333337 338L429.33333333333337 411" stroke="#cecece" stroke-width="1"/>
+<text x="441" y="354" font-size="21" font-weight="700" fill="#171717" text-anchor="start" data-max="233">middleware</text>
+<text x="441" y="382" font-size="17.8" font-weight="500" fill="#242424" text-anchor="start" data-max="233">干预执行、管理上下文</text>
+<text x="441" y="406" font-size="16" font-weight="400" fill="#4c4c4c" text-anchor="start" data-max="234">Loop hooks and context</text>
+<path d="M682.6666666666667 338L682.6666666666667 411" stroke="#cecece" stroke-width="1"/>
+<text x="695" y="354" font-size="21" font-weight="700" fill="#171717" text-anchor="start" data-max="233">state</text>
+<text x="695" y="382" font-size="17.8" font-weight="500" fill="#242424" text-anchor="start" data-max="233">记录可恢复的运行状态</text>
+<text x="695" y="406" font-size="16" font-weight="400" fill="#4c4c4c" text-anchor="start" data-max="234">Resumable execution state</text>
+<path d="M176 423L936 423" stroke="#d7d7d7" stroke-width="1"/>
+<text x="188" y="451" font-size="21" font-weight="700" fill="#171717" text-anchor="start" data-max="360">message</text>
+<text x="188" y="479" font-size="17.8" font-weight="500" fill="#242424" text-anchor="start" data-max="360">定义消息与内容块</text>
+<text x="188" y="503" font-size="16" font-weight="400" fill="#4c4c4c" text-anchor="start" data-max="361">Messages and content blocks</text>
+<path d="M556 435L556 508" stroke="#cecece" stroke-width="1"/>
+<text x="568" y="451" font-size="21" font-weight="700" fill="#171717" text-anchor="start" data-max="360">event</text>
+<text x="568" y="479" font-size="17.8" font-weight="500" fill="#242424" text-anchor="start" data-max="360">定义执行过程中的事件</text>
+<text x="568" y="503" font-size="16" font-weight="400" fill="#4c4c4c" text-anchor="start" data-max="361">Execution event types</text>
+<rect x="24" y="526" width="140" height="497" fill="#ededed"/>
+<path d="M24 526L936 526" stroke="#292929" stroke-width="1.5"/>
+<text x="37" y="553" font-size="17" font-weight="700" fill="#5a5a5a" text-anchor="start">04</text>
+<text x="150" y="553" font-size="16" font-weight="500" fill="#5a5a5a" text-anchor="end">× 14</text>
+<text x="37" y="586" font-size="21" font-weight="700" fill="#191919" text-anchor="start">能力层</text>
+<text x="37" y="612" font-size="16.5" font-weight="500" fill="#333" text-anchor="start" data-max="125">Capabilities</text>
+<text x="188" y="560" font-size="21" font-weight="700" fill="#171717" text-anchor="start" data-max="233">tool</text>
+<text x="188" y="588" font-size="17.8" font-weight="500" fill="#242424" text-anchor="start" data-max="233">注册、分组和调用工具</text>
+<text x="188" y="612" font-size="16" font-weight="400" fill="#4c4c4c" text-anchor="start" data-max="234">Tool registration and calls</text>
+<path d="M429.33333333333337 544L429.33333333333337 617" stroke="#cecece" stroke-width="1"/>
+<text x="441" y="560" font-size="21" font-weight="700" fill="#171717" text-anchor="start" data-max="233">mcp</text>
+<text x="441" y="588" font-size="17.8" font-weight="500" fill="#242424" text-anchor="start" data-max="233">连接外部 MCP 服务</text>
+<text x="441" y="612" font-size="16" font-weight="400" fill="#4c4c4c" text-anchor="start" data-max="234">MCP client connections</text>
+<path d="M682.6666666666667 544L682.6666666666667 617" stroke="#cecece" stroke-width="1"/>
+<text x="695" y="560" font-size="21" font-weight="700" fill="#171717" text-anchor="start" data-max="233">skill</text>
+<text x="695" y="588" font-size="17.8" font-weight="500" fill="#242424" text-anchor="start" data-max="233">发现并加载技能</text>
+<text x="695" y="612" font-size="16" font-weight="400" fill="#4c4c4c" text-anchor="start" data-max="234">Skill discovery and loading</text>
+<path d="M176 629L936 629" stroke="#d7d7d7" stroke-width="1"/>
+<text x="188" y="657" font-size="21" font-weight="700" fill="#171717" text-anchor="start" data-max="360">permission</text>
+<text x="188" y="685" font-size="17.8" font-weight="500" fill="#242424" text-anchor="start" data-max="360">判断工具调用是否获准</text>
+<text x="188" y="709" font-size="16" font-weight="400" fill="#4c4c4c" text-anchor="start" data-max="361">Tool access decisions</text>
+<path d="M556 641L556 714" stroke="#cecece" stroke-width="1"/>
+<text x="568" y="657" font-size="21" font-weight="700" fill="#171717" text-anchor="start" data-max="360">workspace</text>
+<text x="568" y="685" font-size="17.8" font-weight="500" fill="#242424" text-anchor="start" data-max="360">管理文件与执行环境</text>
+<text x="568" y="709" font-size="16" font-weight="400" fill="#4c4c4c" text-anchor="start" data-max="361">Files and execution</text>
+<path d="M176 726L936 726" stroke="#777" stroke-width="1"/>
+<text x="188" y="754" font-size="21" font-weight="700" fill="#171717" text-anchor="start" data-max="233">model</text>
+<text x="188" y="782" font-size="17.8" font-weight="500" fill="#242424" text-anchor="start" data-max="233">调用语言模型</text>
+<text x="188" y="806" font-size="16" font-weight="400" fill="#4c4c4c" text-anchor="start" data-max="234">Language model clients</text>
+<path d="M429.33333333333337 738L429.33333333333337 811" stroke="#cecece" stroke-width="1"/>
+<text x="441" y="754" font-size="21" font-weight="700" fill="#171717" text-anchor="start" data-max="233">formatter</text>
+<text x="441" y="782" font-size="17.8" font-weight="500" fill="#242424" text-anchor="start" data-max="233">适配各模型的消息格式</text>
+<text x="441" y="806" font-size="16" font-weight="400" fill="#4c4c4c" text-anchor="start" data-max="234">Provider message formats</text>
+<path d="M682.6666666666667 738L682.6666666666667 811" stroke="#cecece" stroke-width="1"/>
+<text x="695" y="754" font-size="21" font-weight="700" fill="#171717" text-anchor="start" data-max="233">credential</text>
+<text x="695" y="782" font-size="17.8" font-weight="500" fill="#242424" text-anchor="start" data-max="233">管理模型连接配置</text>
+<text x="695" y="806" font-size="16" font-weight="400" fill="#4c4c4c" text-anchor="start" data-max="234">Provider credentials</text>
+<path d="M176 823L936 823" stroke="#d7d7d7" stroke-width="1"/>
+<text x="188" y="851" font-size="21" font-weight="700" fill="#171717" text-anchor="start" data-max="233">classifier</text>
+<text x="188" y="879" font-size="17.8" font-weight="500" fill="#242424" text-anchor="start" data-max="233">按类别计算预测概率</text>
+<text x="188" y="903" font-size="16" font-weight="400" fill="#4c4c4c" text-anchor="start" data-max="234">Probabilistic classification</text>
+<path d="M429.33333333333337 835L429.33333333333337 908" stroke="#cecece" stroke-width="1"/>
+<text x="441" y="851" font-size="21" font-weight="700" fill="#171717" text-anchor="start" data-max="233">embedding</text>
+<text x="441" y="879" font-size="17.8" font-weight="500" fill="#242424" text-anchor="start" data-max="233">生成文本向量</text>
+<text x="441" y="903" font-size="16" font-weight="400" fill="#4c4c4c" text-anchor="start" data-max="234">Vector representations</text>
+<path d="M682.6666666666667 835L682.6666666666667 908" stroke="#cecece" stroke-width="1"/>
+<text x="695" y="851" font-size="21" font-weight="700" fill="#171717" text-anchor="start" data-max="233">rag</text>
+<text x="695" y="879" font-size="17.8" font-weight="500" fill="#242424" text-anchor="start" data-max="233">解析、索引与检索文档</text>
+<text x="695" y="903" font-size="16" font-weight="400" fill="#4c4c4c" text-anchor="start" data-max="234">Document index and search</text>
+<path d="M176 920L936 920" stroke="#d7d7d7" stroke-width="1"/>
+<text x="188" y="948" font-size="21" font-weight="700" fill="#171717" text-anchor="start" data-max="233">asr</text>
+<text x="188" y="976" font-size="17.8" font-weight="500" fill="#242424" text-anchor="start" data-max="233">将语音识别为文字</text>
+<text x="188" y="1000" font-size="16" font-weight="400" fill="#4c4c4c" text-anchor="start" data-max="234">Speech recognition</text>
+<path d="M429.33333333333337 932L429.33333333333337 1005" stroke="#cecece" stroke-width="1"/>
+<text x="441" y="948" font-size="21" font-weight="700" fill="#171717" text-anchor="start" data-max="233">tts</text>
+<text x="441" y="976" font-size="17.8" font-weight="500" fill="#242424" text-anchor="start" data-max="233">将文字转换为语音</text>
+<text x="441" y="1000" font-size="16" font-weight="400" fill="#4c4c4c" text-anchor="start" data-max="234">Speech synthesis</text>
+<path d="M682.6666666666667 932L682.6666666666667 1005" stroke="#cecece" stroke-width="1"/>
+<text x="695" y="948" font-size="21" font-weight="700" fill="#171717" text-anchor="start" data-max="233">realtime</text>
+<text x="695" y="976" font-size="17.8" font-weight="500" fill="#242424" text-anchor="start" data-max="233">管理实时多模态会话</text>
+<text x="695" y="1000" font-size="16" font-weight="400" fill="#4c4c4c" text-anchor="start" data-max="234">Live multimodal sessions</text>
+<rect x="24" y="1023" width="140" height="109" fill="#f5f5f5"/>
+<path d="M24 1023L936 1023" stroke="#292929" stroke-width="1.5"/>
+<text x="37" y="1050" font-size="17" font-weight="700" fill="#5a5a5a" text-anchor="start">05</text>
+<text x="150" y="1050" font-size="16" font-weight="500" fill="#5a5a5a" text-anchor="end">× 3</text>
+<text x="37" y="1083" font-size="21" font-weight="700" fill="#191919" text-anchor="start">基础层</text>
+<text x="37" y="1109" font-size="16.5" font-weight="500" fill="#333" text-anchor="start" data-max="125">Shared types</text>
+<text x="188" y="1057" font-size="21" font-weight="700" fill="#171717" text-anchor="start" data-max="233">types</text>
+<text x="188" y="1085" font-size="17.8" font-weight="500" fill="#242424" text-anchor="start" data-max="233">定义公共类型</text>
+<text x="188" y="1109" font-size="16" font-weight="400" fill="#4c4c4c" text-anchor="start" data-max="234">Shared type definitions</text>
+<path d="M429.33333333333337 1041L429.33333333333337 1114" stroke="#cecece" stroke-width="1"/>
+<text x="441" y="1057" font-size="21" font-weight="700" fill="#171717" text-anchor="start" data-max="233">exception</text>
+<text x="441" y="1085" font-size="17.8" font-weight="500" fill="#242424" text-anchor="start" data-max="233">定义和归类异常</text>
+<text x="441" y="1109" font-size="16" font-weight="400" fill="#4c4c4c" text-anchor="start" data-max="234">Exception hierarchy</text>
+<path d="M682.6666666666667 1041L682.6666666666667 1114" stroke="#cecece" stroke-width="1"/>
+<text x="695" y="1057" font-size="21" font-weight="700" fill="#171717" text-anchor="start" data-max="233">_utils</text>
+<text x="695" y="1085" font-size="17.8" font-weight="500" fill="#242424" text-anchor="start" data-max="233">提供内部通用函数</text>
+<text x="695" y="1109" font-size="16" font-weight="400" fill="#4c4c4c" text-anchor="start" data-max="234">Internal helper functions</text>
+<path d="M24 1132L936 1132" stroke="#1b1b1b" stroke-width="1.8"/>
+<text x="25" y="1164" font-size="17" font-weight="500" fill="#191919" text-anchor="start">app 可选。直接使用 SDK 时，应用可自行构造 Agent 并选择所需能力。</text>
+<text x="25" y="1190" font-size="16" font-weight="400" fill="#444" text-anchor="start">The app service is optional. SDK users can construct an agent and select capabilities directly.</text>
+</g>
+</svg>
+<figcaption>Figure 2. AgentScope packages. An application can use the agent directly with its choice of models, tools and workspaces. The service entry point is optional for embedded use.</figcaption></figure>
+<p>The <a href="https://github.com/agentscope-ai/docs/blob/aa454589c0ec2e378ce1ba0c3ad7ff1810cb8ff7/zh/versions/2.0.13/deploy/agent-service.mdx#资源模型">official service diagram</a> expands the resource model within <code>app</code>. A user ID defines a tenant boundary. Inside it, credentials, agents, sessions, workspaces, messages and schedules are six persistent resources. The message bus is the seventh resource. One agent can have multiple sessions. Each session owns its messages and binds to a workspace. Whether two sessions see the same files depends on workspace allocation.</p>
 <p>An application configures an <a href="https://github.com/agentscope-ai/agentscope/blob/d1ad690f6285a94640c45546442d723d15b535f4/src/agentscope/agent/_agent.py#L137-L253">agent</a> with a model, toolkit and middleware. A call to <code>reply_stream</code> exposes reasoning, tool calls and replies as events. The application can customize confirmation before a tool call, context compression and model selection. In AgentTeams, such changes depend on the interfaces each harness exposes.</p>
 <p>For a service deployment, the <a href="https://github.com/agentscope-ai/agentscope/blob/d1ad690f6285a94640c45546442d723d15b535f4/src/agentscope/app/_app.py#L119-L140">application factory</a> accepts three components. Storage persists agents and sessions, MessageBus carries messages across sessions, and WorkspaceManager allocates tool environments. Even with <a href="https://github.com/agentscope-ai/agentscope/blob/d1ad690f6285a94640c45546442d723d15b535f4/src/agentscope/app/storage/__init__.py">SQL or Redis storage</a>, multiple processes need a <a href="https://github.com/agentscope-ai/agentscope/blob/d1ad690f6285a94640c45546442d723d15b535f4/src/agentscope/app/message_bus/__init__.py">message bus</a> that can communicate across process boundaries.</p>
 </section><section id="handoff"><h2>Review and revision</h2>
+<p>A development task goes through implementation, independent review and regression testing. After a reviewer requests a change, the developer submits a revision. Testing needs two inputs, the revised code and a review of that revision. Checking only that code was submitted and a review passed can pair new code with an old approval.</p>
+<p>I use this workflow to compare AgentTeams with the Python edition of AgentScope. <strong>The key difference is where the system records dependencies.</strong> The AgentTeams controller maintains a task graph across workers. It can record a correction and a fresh review as separate prerequisites for testing. Of the collaboration mechanisms in AgentScope, its standard operating procedure (SOP) engine records verdicts within a step and passes the preceding submission to the next step.</p>
 <table class="matrix"><caption>Collaboration mechanisms</caption><thead><tr><th scope="col">Mechanism</th><th scope="col">Input to the next participant</th><th scope="col">What remains to verify</th></tr></thead><tbody><tr><th scope="row">AgentTeams task graph</th><td data-label="Input to the next participant">Upstream submissions and artifacts linked by the plan</td><td data-label="What remains to verify">Whether the downstream worker verified the referenced version</td></tr><tr><th scope="row">AgentScope SOP</th><td data-label="Input to the next participant">The previous step’s submission</td><td data-label="What remains to verify">Whether it identifies the reviewed revision and verdict</td></tr><tr><th scope="row">TeamPipeline</th><td data-label="Input to the next participant">The member’s final reply goes to the leader</td><td data-label="What remains to verify">Whether the leader issues the next call in dependency order</td></tr><tr><th scope="row">TeamSay</th><td data-label="Input to the next participant">A message in the target session’s inbox</td><td data-label="What remains to verify">Whether the recipient processed it and recorded a decision</td></tr></tbody></table>
 <h3>How AgentTeams revises test dependencies</h3>
 <p>In the <a href="https://github.com/agentscope-ai/AgentTeams/blob/192d1b8215bebdbb2b741c95d63a0631a41eb482/agentteams-controller/internal/server/task_handoff_test.go#L204-L304">upstream revision test</a>, the original plan runs implementation, review and testing in order. The leader rejects the review submission and adds a correction and a second review under the same parent task. The tester waits after the correction and receives an assignment only after the second review. Its <code>depends_on</code> now includes the IDs of both new nodes.</p>
@@ -179,7 +350,7 @@ pre{white-space:pre-wrap;overflow-wrap:anywhere;font:13px/1.68 var(--mono);margi
 <path d="M52 517 V583 H76 M52 541 H76" fill="none" stroke="#333" stroke-width="1.5"/>
 <path d="M28 607L932 607" stroke="#999" stroke-width="1.3" /><text x="44" y="635" text-anchor="start" font-size="17" font-weight="400" fill="#191919">The two retries start from the same failure in separate runs. Queue entries count writes, not executions.</text>
 </g></svg>
-<figcaption>Figure 2. The top panel follows recovery after a failed parent update. The lower panel compares independent retries. Queue counts measure entries, not model executions.</figcaption></figure>
+<figcaption>Figure 3. The top panel follows recovery after a failed parent update. The lower panel compares independent retries. Queue counts measure entries, not model executions.</figcaption></figure>
 <p>I interrupted each path after its first write. AgentTeams recovered the saved submission and assigned the next task. In AgentScope, a failure between the inbox write and the wake-up left a message that a resend duplicated. These tests cover task recovery and message delivery respectively. They do not rank the reliability of the two frameworks.</p>
 </section><section id="harness"><h2>Collaboration across harnesses</h2>
 <p><strong>Codex and Claude Code can take different roles in implementation and review. The integration determines who owns submission and recovery.</strong> Changing models affects inference. Changing harnesses can also change tool invocation, session formats and recovery behavior.</p>
@@ -253,7 +424,7 @@ pre{white-space:pre-wrap;overflow-wrap:anywhere;font:13px/1.68 var(--mono);margi
 <text x="635" y="580" font-size="17" font-weight="400" fill="#181818" text-anchor="middle">lookup</text>
 </g>
 </svg>
-<figcaption>Figure 3. The dashed box marks a backend implemented in the repository but absent from the tested open source registry. The lower panel shows how AgentScope selects, resumes or creates a sandbox.</figcaption></figure>
+<figcaption>Figure 4. The dashed box marks a backend implemented in the repository but absent from the tested open source registry. The lower panel shows how AgentScope selects, resumes or creates a sandbox.</figcaption></figure>
 <h3>Backend registration in AgentTeams</h3>
 <p>The tested embedded deployment registers Docker. In a cluster, the default <a href="https://github.com/agentscope-ai/AgentTeams/blob/192d1b8215bebdbb2b741c95d63a0631a41eb482/agentteams-controller/internal/backend/kubernetes.go#L222-L408">Kubernetes backend</a> creates a Pod for each worker. The repository also contains <a href="https://github.com/agentscope-ai/AgentTeams/blob/192d1b8215bebdbb2b741c95d63a0631a41eb482/agentteams-controller/internal/backend/sandbox.go#L221-L248">sandbox provisioning code</a>, so I tested construction and startup registration separately.</p>
 <table class="matrix"><caption>Backend checks at the same revision</caption><thead><tr><th scope="col">Entry point</th><th scope="col">Observed behavior</th></tr></thead><tbody><tr><th scope="row">Construct SandboxBackend with a test plugin</th><td data-label="Observed behavior">The plugin received a SandboxClaim with image and volume settings.</td></tr><tr><th scope="row">Select the sandbox backend in cluster mode</th><td data-label="Observed behavior">The open source factory warned that the option was unsupported and registered zero backends.</td></tr></tbody></table>

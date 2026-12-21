@@ -33,7 +33,7 @@ jobs:
               data=base64.b64encode(data).decode()
               for i in range(0,len(data),3700):
                   print('RENDER',label,data[i:i+3700])
-          for f in Path('docs/figures').glob('agentteams-agentscope*.svg'): ET.parse(f)
+          for f in Path('docs/figures').glob('agent*.svg'): ET.parse(f)
           with sync_playwright() as pw:
               b=pw.chromium.launch(executable_path=shutil.which("google-chrome"))
               for lang in ['zh','en']:
@@ -45,7 +45,7 @@ jobs:
                       p.goto(src.resolve().as_uri())
                       p.evaluate('document.fonts.ready')
                       assert p.evaluate("document.documentElement.scrollWidth") <= w
-                      assert p.locator("svg").count()==3 and p.locator("table").count()==5
+                      assert p.locator("svg").count()==4 and p.locator("table").count()==5
                       assert p.evaluate("""[...document.querySelectorAll('a[href^="#"]')].every(a=>document.getElementById(a.hash.slice(1)))""")
                       for svg in p.locator('svg').all():
                           assert svg.evaluate("""s=>[...s.querySelectorAll('text')].every(t=>{let b=t.getBBox();return b.x>=0 && b.width+b.x<=960 && b.y>=0 && b.y+b.height<=s.viewBox.baseVal.height})""")
@@ -63,13 +63,17 @@ jobs:
                       p.keyboard.press('Enter')
                       assert p.locator("details pre").first.is_visible()
                       p.keyboard.press('Enter')
-                      assert p.locator("figure .compact:visible").count()==(3 if w<741 else 0)
+                      assert p.locator("figure .compact:visible").count()==(4 if w<741 else 0)
                       p.evaluate('window.scrollTo(0,0)')
                       if lang=='zh' and w in [1260,390]:
                           emit(w,p.screenshot(type='jpeg',quality=82,clip={'x':0,'y':0,'width':w,'height':1560},full_page=True))
                       if lang=='zh' and w==1260:
                           emit(101,p.locator('#handoff figure').screenshot(type='jpeg',quality=89))
                           emit(102,p.locator('.readout').screenshot(type='jpeg',quality=89))
+                          over=p.evaluate("""[...document.querySelectorAll('.layers text[data-max]')].filter(t=>t.getBBox().width>Number(t.dataset.max)+4).map(t=>t.textContent)""")
+                          assert not over,over
+                          emit(103,p.locator('#at-map').screenshot(type='jpeg',quality=87))
+                          emit(104,p.locator('#as-map').screenshot(type='jpeg',quality=87))
                           emit(100,p.locator('#sandbox figure').screenshot(type='jpeg',quality=85))
                       p.locator('nav a[href="#selection"]').click()
                       assert p.url.endswith('#selection')
