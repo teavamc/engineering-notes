@@ -74,3 +74,34 @@ jobs:
                   assert create.await_count == 3
           asyncio.run(probe())
           PY
+  worker:
+    runs-on: ubuntu-latest
+    timeout-minutes: 14
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          repository: agentscope-ai/AgentTeams
+          ref: 192d1b8215bebdbb2b741c95d63a0631a41eb482
+          persist-credentials: false
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: agentteams-controller/go.mod
+          cache-dependency-path: agentteams-controller/go.sum
+      - working-directory: agentteams-controller
+        run: |
+          cat > internal/app/notes_registration_test.go <<'GO'
+          package app
+
+          import (
+            "testing"
+            "github.com/agentscope-ai/AgentTeams/agentteams-controller/internal/config"
+          )
+
+          func TestNotesSandboxRegistration(t *testing.T) {
+            cfg := &config.Config{KubeMode:"incluster", WorkerBackend:"sandbox"}
+            workers := buildWorkerBackends(cfg, nil, nil, nil)
+            t.Logf("registered backends = %d", len(workers))
+            if len(workers) != 0 { t.Fatal("recheck registration") }
+          }
+          GO
+          go test -v -count=1 ./internal/app ./internal/server ./internal/backend -run '^(TestNotesSandboxRegistration|TestTaskHandoffCompletesAndDispatchesFromWorkerWithoutLeaderReview|TestSandboxBackend_Create_AlwaysUsesSandboxClaim)$'
