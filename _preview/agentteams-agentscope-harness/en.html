@@ -1,0 +1,331 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Who wakes the next worker? Choosing between AgentTeams and AgentScope · Teavamc</title>
+<style>*{box-sizing:border-box}
+:root{--bg:#fafaf8;--fg:#171717;--dim:#565656;--rule:#ccc;--wash:#efefec;--mono:ui-monospace,"SFMono-Regular",Consolas,monospace;--sans:system-ui,"PingFang SC","Noto Sans CJK SC",sans-serif;color-scheme:light dark}
+@media(prefers-color-scheme:dark){:root{--bg:#151515;--fg:#efefef;--dim:#bcbcbc;--rule:#505050;--wash:#262626}}
+html{scroll-padding-top:22px}
+body{margin:0 auto;max-width:1220px;padding:26px 44px 84px;color:var(--fg);background:var(--bg);font:17px/1.92 var(--sans);overflow-wrap:anywhere}
+a{color:inherit;text-decoration-color:var(--dim);text-decoration-thickness:1px;text-underline-offset:.24em}
+a:hover{background:var(--wash);text-decoration-thickness:2px}
+a:focus-visible,summary:focus-visible{outline:2px solid;outline-offset:4px}
+header,footer,.meta,nav a{display:flex;gap:15px;align-items:baseline;justify-content:space-between}
+header{border-block:3px solid var(--fg);border-bottom-width:1px;padding:11px 0 13px}
+header b{font-style:italic;font-size:22px;letter-spacing:-1.5px;font-weight:950}
+header span,.meta,nav,footer,.label,caption,figcaption{font:13px/1.65 var(--mono);letter-spacing:.035em}
+.layout{display:grid;grid-template-columns:minmax(150px,190px) minmax(0,850px);gap:clamp(36px,6vw,86px);align-items:start}
+aside{position:sticky;top:20px;margin-top:48px}
+aside b,footer,.meta,.label,figcaption{color:var(--dim)}
+nav{margin:10px 0 22px}nav a{padding:9px 0;border-top:1px solid var(--rule);text-decoration:none;font:15px/1.6 var(--sans)}
+nav span{color:var(--dim);font:12px var(--mono)}
+aside p{font:13px/1.7 var(--mono);margin:8px 0}
+main{min-width:0}
+h1{font-size:clamp(32px,4.6vw,55px);line-height:1.24;letter-spacing:-.05em;margin:20px 0 32px;text-wrap:balance}
+h1 small{display:block;letter-spacing:-.035em;font-size:.615em;font-weight:570;color:var(--dim);margin-top:14px}
+.meta{margin-top:47px;flex-wrap:wrap;gap:4px 12px}
+p{margin:0 0 1.02em;max-width:46em}
+p.lead{font-family:Georgia,"Songti SC","Noto Serif CJK SC",serif;font-size:1.21em;line-height:1.8}
+p.outlook{padding:15px 0 15px 22px;border-left:3px solid}
+p.scope{font-size:14px;color:var(--dim)}
+section{margin-top:58px;border-top:2px solid;padding-top:12px}
+h2{line-height:1.38;font-size:clamp(25px,3.1vw,34px);letter-spacing:-.035em;margin:12px 0 23px}
+h3{font-size:1.24em;line-height:1.45;letter-spacing:-.018em;margin:36px 0 14px}
+code{font: .9em var(--mono);padding:.06em .23em;background:var(--wash)}
+figure{margin:12px 0 26px}
+svg{width:100%;height:auto;display:block;border:1px solid var(--rule)}
+figcaption{margin-top:9px}
+table{border-collapse:collapse;width:100%;margin:27px 0;font-size:15px;line-height:1.72}
+caption{padding-bottom:10px;text-align:left;font-weight:600}
+th,td{text-align:left;vertical-align:top;padding:11px 13px;border-bottom:1px solid var(--rule)}
+thead th{background:var(--wash);border-top:1px solid}
+tbody th{width:24%}
+table.cost tbody th{width:19%}table.probe td,table.probe th{font-variant-numeric:tabular-nums;text-align:center;padding-inline:4px}
+footer{padding-top:14px;border-top:1px solid;margin-top:48px}
+:target>.label{font-weight:bold;color:var(--fg)}
+@media(prefers-color-scheme:dark){svg{filter:invert(.91)}}
+@media(max-width:900px){body{padding:17px 22px 52px}.layout{display:flex;flex-direction:column;gap:8px}aside{position:static;width:100%;margin-top:12px}aside b,aside p{display:none}nav{display:flex;flex-wrap:wrap;gap:2px 17px;margin:0}nav a{font-size:14px;border:0;padding:4px 0}nav span{display:none}.meta{margin-top:16px}}
+@media(max-width:620px){body{font-size:16px;padding-inline:16px}header span{font-size:10px;letter-spacing:0}header b{font-size:18px}h1{font-size:30px}h1 small{font-size:20px}p.lead{font-size:18px}section{margin-top:36px}table:not(.probe),table:not(.probe) tbody,table:not(.probe) tr,table:not(.probe) td,table:not(.probe) th{display:block;width:100%!important}table:not(.probe) thead{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}table:not(.probe) tbody th{padding:10px 0;border-block:1px solid var(--rule)}table:not(.probe) td{border:0;padding:7px 0}table:not(.probe) tr{margin-bottom:17px}table:not(.probe) td::before{display:block;content:attr(data-label);font-size:13px;color:var(--dim)}table.probe{font-size:13px}table.probe td,table.probe th{padding:7px 2px}table.probe tbody th{width:auto}footer{flex-wrap:wrap}}
+@media print{ :root{--bg:white;--fg:black;--dim:#444;--rule:#aaa;--wash:#eee}body{font-size:10pt;padding:0}.layout{display:block}aside{display:none}figure,tr{break-inside:avoid}svg{filter:none}h2,h3,.label{break-after:avoid}table{font-size:9pt}section{margin-top:25px}h1{font-size:24pt}}</style></head>
+<body><header id="top"><b>TEAVAMC</b><span>RESEARCH NOTES / AGENT INFRA</span></header><div class="layout"><aside><b class="label">INDEX</b><nav aria-label="Contents"><a href="#architecture">Architecture<span>01</span></a><a href="#handoff">Handoff<span>02</span></a><a href="#harness">Harnesses<span>03</span></a><a href="#sandbox">Cloud sandbox<span>04</span></a><a href="#recovery">Recovery<span>05</span></a><a href="#selection">Selection<span>06</span></a><a href="#verification">Verification<span>07</span></a></nav><p><a href="https://github.com/agentscope-ai/AgentTeams/blob/192d1b8215bebdbb2b741c95d63a0631a41eb482/README.md">AgentTeams</a> · 192d1b82<br><a href="https://github.com/agentscope-ai/agentscope/blob/d1ad690f6285a94640c45546442d723d15b535f4/README.md">AgentScope</a> · d1ad690f</p><p><a href="https://github.com/teavamc/engineering-notes/blob/54810177ffeef6d7720d2565a4b6d33104170fdd/.github/workflows/research-harness.yml">Reproduce ↗</a></p></aside><main><div class="meta"><span>AGENTTEAMS × AGENTSCOPE</span><span>GO / PYTHON</span></div><h1>Who wakes the next worker?<small>Choosing between AgentTeams and AgentScope</small></h1>
+<p class="lead">One assertion in AgentTeams stopped me. Worker A had finished and its dependent C had an assignment. The test required A’s <code>task_review</code> to be empty. A recorded Leader review would actually fail the test.</p>
+<p>I looked for the same handoff in AgentScope and found two answers. With <code>TeamPipeline</code>, A’s final reply becomes a tool result for the leader. With the agent service’s <code>TeamSay</code>, A can message C directly. All three paths move work forward. Each leaves different evidence.</p>
+<p class="outlook"><strong>If the process making decisions exits now, what can its replacement rely on?</strong> I would start with AgentTeams for a handoff recorded against a task graph. I would start with AgentScope to change the reasoning loop, assemble context or run tools in a cloud workspace. Both can form teams. I wanted to find the last step each system guarantees.</p>
+<p class="scope">I pinned <a href="https://github.com/agentscope-ai/AgentTeams/blob/192d1b8215bebdbb2b741c95d63a0631a41eb482/README.md">AgentTeams 192d1b82</a> and <a href="https://github.com/agentscope-ai/agentscope/blob/d1ad690f6285a94640c45546442d723d15b535f4/README.md">Python AgentScope d1ad690f</a>, which identifies itself as <a href="https://github.com/agentscope-ai/agentscope/blob/d1ad690f6285a94640c45546442d723d15b535f4/src/agentscope/_version.py">2.0.14dev</a>. I also checked <a href="https://github.com/agentscope-ai/AgentTeams/blob/v1.3.0/agentteams-controller/internal/app/app.go">the AgentTeams v1.3.0 bootstrap</a> and <a href="https://github.com/agentscope-ai/agentscope/blob/v2.0.13/src/agentscope/agent/_a2a_agent.py">the AgentScope v2.0.13 A2A type</a>. Those two boundaries appear in the release tags too. The experiments use the pinned commits and cover the open source implementations in these two repositories.</p>
+<section id="architecture"><div class="label">01 / ARCHITECTURE</div><h2>Where the two architectures put control</h2>
+<figure><svg xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="f1-title f1-desc" width="960" height="694" viewBox="0 0 960 694">
+<title id="f1-title">AgentTeams and AgentScope service boundaries</title>
+<desc id="f1-desc">The Controller manages Workers and keeps task state separate from Matrix history. The agent service manages sessions, messages and workspaces.</desc>
+<defs><marker id="f1-tip" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#252525"/></marker></defs>
+<rect width="960" height="694" fill="white"/>
+<g font-family="Arial, Helvetica, sans-serif">
+<rect x="26" y="22" width="38" height="32" fill="#191919" stroke="#222" stroke-width="1.6" />
+<text x="45" y="45" font-size="19" font-weight="700" fill="white" text-anchor="middle">A</text>
+<text x="80" y="46" font-size="23" font-weight="700" fill="#171717" text-anchor="start">AgentTeams</text>
+<rect x="26" y="86" width="215" height="76" fill="#fff" stroke="#252525" stroke-width="1.6" />
+<text x="133.5" y="120" font-size="22" font-weight="700" fill="#151515" text-anchor="middle">Matrix</text>
+<text x="133.5" y="146" font-size="18" font-weight="400" fill="#484848" text-anchor="middle">room / event</text>
+<rect x="340" y="86" width="265" height="76" fill="#191919" stroke="#252525" stroke-width="1.6" />
+<text x="472.5" y="120" font-size="22" font-weight="700" fill="white" text-anchor="middle">Worker</text>
+<text x="472.5" y="146" font-size="18" font-weight="400" fill="#eee" text-anchor="middle">Harness + adapter</text>
+<rect x="698" y="86" width="236" height="76" fill="#fff" stroke="#252525" stroke-width="1.6" />
+<text x="816" y="120" font-size="22" font-weight="700" fill="#151515" text-anchor="middle">Go Controller</text>
+<text x="816" y="146" font-size="18" font-weight="400" fill="#484848" text-anchor="middle">Task API + operator</text>
+<path d="M241 124H340" stroke="#252525" stroke-width="2" fill="none" marker-end="url(#f1-tip)"/>
+<text x="290" y="113" font-size="17" font-weight="400" fill="#181818" text-anchor="middle">event</text>
+<path d="M605 124H698" stroke="#252525" stroke-width="2" fill="none" marker-end="url(#f1-tip)"/>
+<text x="651" y="113" font-size="17" font-weight="400" fill="#181818" text-anchor="middle">submit</text>
+<rect x="26" y="225" width="215" height="72" fill="#fff" stroke="#252525" stroke-width="1.6" />
+<text x="133.5" y="257" font-size="22" font-weight="700" fill="#151515" text-anchor="middle">Homeserver</text>
+<text x="133.5" y="283" font-size="18" font-weight="400" fill="#484848" text-anchor="middle">room history</text>
+<rect x="340" y="225" width="265" height="72" fill="#fff" stroke="#252525" stroke-width="1.6" />
+<text x="472.5" y="257" font-size="22" font-weight="700" fill="#151515" text-anchor="middle">Object storage</text>
+<text x="472.5" y="283" font-size="18" font-weight="400" fill="#484848" text-anchor="middle">task state / artifacts</text>
+<rect x="698" y="225" width="236" height="72" fill="#fff" stroke="#252525" stroke-width="1.6" />
+<text x="816" y="257" font-size="22" font-weight="700" fill="#151515" text-anchor="middle">Resource API</text>
+<text x="816" y="283" font-size="18" font-weight="400" fill="#484848" text-anchor="middle">Worker / Team</text>
+<path d="M134 162V225" stroke="#252525" stroke-width="2" fill="none" marker-end="url(#f1-tip)"/>
+<path d="M816 162V225" stroke="#252525" stroke-width="2" fill="none" marker-end="url(#f1-tip)"/>
+<path d="M749 162V193H473V225" stroke="#252525" stroke-width="2" fill="none" marker-end="url(#f1-tip)"/>
+<text x="620" y="185" font-size="17" font-weight="400" fill="#181818" text-anchor="middle">commit</text>
+<text x="866" y="199" font-size="16" font-weight="400" fill="#181818" text-anchor="middle">reconcile</text>
+<path d="M26 337H934" stroke="#a9a9a9" stroke-width="2" fill="none"/>
+<rect x="26" y="364" width="38" height="32" fill="#191919" stroke="#222" stroke-width="1.6" />
+<text x="45" y="387" font-size="19" font-weight="700" fill="white" text-anchor="middle">B</text>
+<text x="80" y="388" font-size="23" font-weight="700" fill="#171717" text-anchor="start">AgentScope 2  /  Agent Service</text>
+<rect x="26" y="425" width="215" height="76" fill="#fff" stroke="#252525" stroke-width="1.6" />
+<text x="133.5" y="459" font-size="22" font-weight="700" fill="#151515" text-anchor="middle">FastAPI</text>
+<text x="133.5" y="485" font-size="18" font-weight="400" fill="#484848" text-anchor="middle">chat / session</text>
+<rect x="340" y="425" width="265" height="76" fill="#191919" stroke="#252525" stroke-width="1.6" />
+<text x="472.5" y="459" font-size="22" font-weight="700" fill="white" text-anchor="middle">Agent</text>
+<text x="472.5" y="485" font-size="18" font-weight="400" fill="#eee" text-anchor="middle">model + tool loop</text>
+<rect x="698" y="425" width="236" height="76" fill="#fff" stroke="#252525" stroke-width="1.6" />
+<text x="816" y="459" font-size="22" font-weight="700" fill="#151515" text-anchor="middle">Workspace</text>
+<text x="816" y="485" font-size="18" font-weight="400" fill="#484848" text-anchor="middle">tool execution</text>
+<path d="M241 463H340" stroke="#252525" stroke-width="2" fill="none" marker-end="url(#f1-tip)"/>
+<text x="290" y="451" font-size="17" font-weight="400" fill="#181818" text-anchor="middle">reply</text>
+<path d="M605 463H698" stroke="#252525" stroke-width="2" fill="none" marker-end="url(#f1-tip)"/>
+<text x="651" y="451" font-size="17" font-weight="400" fill="#181818" text-anchor="middle">tool</text>
+<rect x="26" y="582" width="215" height="72" fill="#fff" stroke="#252525" stroke-width="1.6" />
+<text x="133.5" y="614" font-size="22" font-weight="700" fill="#151515" text-anchor="middle">Storage</text>
+<text x="133.5" y="640" font-size="18" font-weight="400" fill="#484848" text-anchor="middle">agent / session</text>
+<rect x="340" y="582" width="265" height="72" fill="#fff" stroke="#252525" stroke-width="1.6" />
+<text x="472.5" y="614" font-size="22" font-weight="700" fill="#151515" text-anchor="middle">Message bus</text>
+<text x="472.5" y="640" font-size="18" font-weight="400" fill="#484848" text-anchor="middle">inbox / wakeup</text>
+<rect x="698" y="582" width="236" height="72" fill="#fff" stroke="#252525" stroke-width="1.6" />
+<text x="816" y="614" font-size="22" font-weight="700" fill="#151515" text-anchor="middle">Backend</text>
+<text x="816" y="640" font-size="18" font-weight="400" fill="#484848" text-anchor="middle">local / K8s / cloud</text>
+<path d="M134 501V582" stroke="#252525" stroke-width="2" fill="none" marker-end="url(#f1-tip)"/>
+<path d="M473 501V582" stroke="#252525" stroke-width="2" fill="none" marker-end="url(#f1-tip)"/>
+<path d="M816 501V582" stroke="#252525" stroke-width="2" fill="none" marker-end="url(#f1-tip)"/>
+<text x="194" y="546" font-size="17" font-weight="400" fill="#181818" text-anchor="middle">save</text>
+<text x="545" y="546" font-size="17" font-weight="400" fill="#181818" text-anchor="middle">TeamSay</text>
+<text x="863" y="546" font-size="17" font-weight="400" fill="#181818" text-anchor="middle">exec</text>
+</g>
+</svg>
+<figcaption>Figure 1. Arrows show selected calls and writes. Return paths are omitted. The dark boxes show a separately running Worker above and an Agent inside the application below. The lower view shows the full service. A Python caller can run an Agent without it.</figcaption></figure>
+<h3>Three identities behind one AgentTeams member</h3>
+<p>I started with what outlives a turn. The <a href="https://github.com/agentscope-ai/AgentTeams/blob/192d1b8215bebdbb2b741c95d63a0631a41eb482/docs/design/architecture.md#L7-L15">Go Controller</a> manages Human, Manager, Team and Worker resources. A human can ask through Matrix, a manager can hand off to a leader, and the leader plans work for workers. Leader is a responsibility in this workflow. A model change alone does not replace the Worker resource or its task record.</p>
+<p>Next I looked at the process. A Worker is a managed member. Its <code>spec.runtime</code> selects the harness that runs it. Here a harness owns the model loop, tool registration and native session lifecycle. OpenClaw, Hermes and Codex implement those differently. The <a href="https://github.com/agentscope-ai/AgentTeams/blob/192d1b8215bebdbb2b741c95d63a0631a41eb482/docs/design/harness-integration-guide.md#L32-L58">native adapter</a> connects those tools, room events and identities to the common task protocol.</p>
+<p>Finally I checked who can submit this result. The same Worker can restart in a new process. The <a href="https://github.com/agentscope-ai/AgentTeams/blob/192d1b8215bebdbb2b741c95d63a0631a41eb482/agentteams-controller/internal/server/task_submit.go#L183-L211">submission path</a> derives the submission identity from team, task, execution generation, process, instance and content digest. The <a href="https://github.com/agentscope-ai/AgentTeams/blob/192d1b8215bebdbb2b741c95d63a0631a41eb482/agentteams-controller/internal/server/task_submit.go#L77-L118">retry branch</a> compares the stored submission to the current execution identity. Deduplication by Worker name alone would conflate different executions.</p>
+<p>That gives me <a href="https://github.com/agentscope-ai/AgentTeams/blob/192d1b8215bebdbb2b741c95d63a0631a41eb482/docs/design/state-and-storage-layers.md#L9-L50">three records to inspect</a>. Matrix holds the room timeline. Object storage holds task metadata, artifacts and delivery records. The Controller resource layer holds desired configuration and status. Seeing a reply in the room establishes that a reply appeared. To decide whether C should start, I have to read the graph.</p>
+<h3>AgentScope starts with a reply</h3>
+<p>I can construct an <a href="https://github.com/agentscope-ai/agentscope/blob/d1ad690f6285a94640c45546442d723d15b535f4/src/agentscope/agent/_agent.py#L137-L253">Agent</a> with a model, toolkit, ReAct configuration and middleware. A <code>reply_stream</code> call exposes reasoning, actions and replies as events. Confirmation before a tool call, context compaction and model-call policy can live inside that loop. In AgentTeams I would first check the hooks provided by each harness. The Controller does not execute every reasoning turn.</p>
+<p>To turn that into a product, <a href="https://github.com/agentscope-ai/agentscope/blob/d1ad690f6285a94640c45546442d723d15b535f4/src/agentscope/app/_app.py#L119-L140">create_app</a> takes three separate dependencies. Storage holds agent and session records. MessageBus transports cross-session messages. WorkspaceManager places tool execution. The choices include <a href="https://github.com/agentscope-ai/agentscope/blob/d1ad690f6285a94640c45546442d723d15b535f4/src/agentscope/app/storage/__init__.py">Redis or SQL storage</a> and <a href="https://github.com/agentscope-ai/agentscope/blob/d1ad690f6285a94640c45546442d723d15b535f4/src/agentscope/app/message_bus/__init__.py">an in-memory or Redis message bus</a>. Persisting sessions in SQL still leaves cross-process wakeups to solve when adding application replicas.</p>
+<p>Kubernetes, storage and messaging show up on both sides. AgentTeams manages a member as a running resource. AgentScope lets me configure session state, message routing and a workspace separately. A file handoff makes the distinction visible.</p>
+</section><section id="handoff"><div class="label">02 / HANDOFF</div><h2>Three ways to finish a handoff</h2>
+<figure><svg xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="f2-title f2-desc" width="960" height="658" viewBox="0 0 960 658">
+<title id="f2-title">Three meanings of a completed delegation</title>
+<desc id="f2-desc">After A finishes, AgentTeams can dispatch C, TeamPipeline returns a result to the leader, and TeamSay addresses a session inbox.</desc>
+<defs><marker id="f2-tip" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#252525"/></marker></defs>
+<rect width="960" height="658" fill="white"/>
+<g font-family="Arial, Helvetica, sans-serif">
+<rect x="26" y="25" width="38" height="32" fill="#191919" stroke="#222" stroke-width="1.6" />
+<text x="45" y="48" font-size="19" font-weight="700" fill="white" text-anchor="middle">1</text>
+<text x="80" y="49" font-size="23" font-weight="700" fill="#171717" text-anchor="start">AgentTeams  /  A → C</text>
+<rect x="26" y="91" width="209" height="74" fill="#fff" stroke="#252525" stroke-width="1.6" />
+<text x="130.5" y="124" font-size="22" font-weight="700" fill="#151515" text-anchor="middle">Worker A</text>
+<text x="130.5" y="150" font-size="18" font-weight="400" fill="#484848" text-anchor="middle">submit</text>
+<rect x="337" y="91" width="286" height="74" fill="#191919" stroke="#252525" stroke-width="1.6" />
+<text x="480" y="124" font-size="22" font-weight="700" fill="white" text-anchor="middle">Controller</text>
+<text x="480" y="150" font-size="18" font-weight="400" fill="#eee" text-anchor="middle">task_handoff</text>
+<rect x="725" y="91" width="209" height="74" fill="#fff" stroke="#252525" stroke-width="1.6" />
+<text x="829.5" y="124" font-size="22" font-weight="700" fill="#151515" text-anchor="middle">Worker C</text>
+<text x="829.5" y="150" font-size="18" font-weight="400" fill="#484848" text-anchor="middle">assigned</text>
+<path d="M235 128H337" stroke="#252525" stroke-width="2" fill="none" marker-end="url(#f2-tip)"/>
+<path d="M623 128H725" stroke="#252525" stroke-width="2" fill="none" marker-end="url(#f2-tip)"/>
+<text x="286" y="117" font-size="17" font-weight="400" fill="#181818" text-anchor="middle">result</text>
+<text x="674" y="117" font-size="17" font-weight="400" fill="#181818" text-anchor="middle">notify</text>
+<text x="480" y="197" font-size="19" font-weight="700" fill="#181818" text-anchor="middle">submission_id  ·  notifyTxn</text>
+<path d="M26 220H934" stroke="#aaa" stroke-width="2" fill="none"/>
+<rect x="26" y="246" width="38" height="32" fill="#191919" stroke="#222" stroke-width="1.6" />
+<text x="45" y="269" font-size="19" font-weight="700" fill="white" text-anchor="middle">2</text>
+<text x="80" y="270" font-size="23" font-weight="700" fill="#171717" text-anchor="start">AgentScope  /  TeamPipeline</text>
+<rect x="26" y="309" width="209" height="74" fill="#fff" stroke="#252525" stroke-width="1.6" />
+<text x="130.5" y="342" font-size="22" font-weight="700" fill="#151515" text-anchor="middle">Leader</text>
+<text x="130.5" y="368" font-size="18" font-weight="400" fill="#484848" text-anchor="middle">TeamAssign</text>
+<rect x="337" y="309" width="286" height="74" fill="#fff" stroke="#252525" stroke-width="1.6" />
+<text x="480" y="342" font-size="22" font-weight="700" fill="#151515" text-anchor="middle">Member</text>
+<text x="480" y="368" font-size="18" font-weight="400" fill="#484848" text-anchor="middle">reply_stream</text>
+<rect x="725" y="309" width="209" height="74" fill="#191919" stroke="#252525" stroke-width="1.6" />
+<text x="829.5" y="342" font-size="22" font-weight="700" fill="white" text-anchor="middle">Leader</text>
+<text x="829.5" y="368" font-size="18" font-weight="400" fill="#eee" text-anchor="middle">ToolResultBlock</text>
+<path d="M235 346H337" stroke="#252525" stroke-width="2" fill="none" marker-end="url(#f2-tip)"/>
+<path d="M623 346H725" stroke="#252525" stroke-width="2" fill="none" marker-end="url(#f2-tip)"/>
+<text x="286" y="335" font-size="17" font-weight="400" fill="#181818" text-anchor="middle">prompt</text>
+<text x="674" y="335" font-size="17" font-weight="400" fill="#181818" text-anchor="middle">reply</text>
+<text x="480" y="415" font-size="19" font-weight="700" fill="#181818" text-anchor="middle">member context  →  final reply  →  leader context</text>
+<path d="M26 439H934" stroke="#aaa" stroke-width="2" fill="none"/>
+<rect x="26" y="465" width="38" height="32" fill="#191919" stroke="#222" stroke-width="1.6" />
+<text x="45" y="488" font-size="19" font-weight="700" fill="white" text-anchor="middle">3</text>
+<text x="80" y="489" font-size="23" font-weight="700" fill="#171717" text-anchor="start">AgentScope  /  Agent Service</text>
+<rect x="26" y="525" width="209" height="74" fill="#fff" stroke="#252525" stroke-width="1.6" />
+<text x="130.5" y="558" font-size="22" font-weight="700" fill="#151515" text-anchor="middle">Member</text>
+<text x="130.5" y="584" font-size="18" font-weight="400" fill="#484848" text-anchor="middle">TeamSay</text>
+<rect x="337" y="525" width="286" height="74" fill="#191919" stroke="#252525" stroke-width="1.6" />
+<text x="480" y="558" font-size="22" font-weight="700" fill="white" text-anchor="middle">Inbox</text>
+<text x="480" y="584" font-size="18" font-weight="400" fill="#eee" text-anchor="middle">HintBlock + wakeup</text>
+<rect x="725" y="525" width="209" height="74" fill="#fff" stroke="#252525" stroke-width="1.6" />
+<text x="829.5" y="558" font-size="22" font-weight="700" fill="#151515" text-anchor="middle">Recipient</text>
+<text x="829.5" y="584" font-size="18" font-weight="400" fill="#484848" text-anchor="middle">on_reasoning</text>
+<path d="M235 562H337" stroke="#252525" stroke-width="2" fill="none" marker-end="url(#f2-tip)"/>
+<path d="M623 562H725" stroke="#252525" stroke-width="2" fill="none" marker-end="url(#f2-tip)"/>
+<text x="286" y="551" font-size="17" font-weight="400" fill="#181818" text-anchor="middle">route</text>
+<text x="674" y="551" font-size="17" font-weight="400" fill="#181818" text-anchor="middle">drain</text>
+<text x="480" y="635" font-size="19" font-weight="700" fill="#181818" text-anchor="middle">agent_id  ·  session_id</text>
+</g>
+</svg>
+<figcaption>Figure 2. The black boxes mark evidence at each boundary. I used <a href="https://github.com/agentscope-ai/AgentTeams/blob/192d1b8215bebdbb2b741c95d63a0631a41eb482/agentteams-controller/internal/server/task_handoff_test.go#L125-L170">the existing A and C fixture in AgentTeams</a> for the first path and traced the other two in their own implementations. These are separate contract checks with no shared model workload.</figcaption></figure>
+<h3>01　A handoff can skip a round trip to the leader</h3>
+<p>Ordinary work within one team uses <a href="https://github.com/agentscope-ai/AgentTeams/blob/192d1b8215bebdbb2b741c95d63a0631a41eb482/docs/design/task-api-coordination.md#L1-L14">a main task and execution tasks</a>. The main task owns the request and plan. The <code>depends_on</code> edges order the work. C’s assignment in the fixture is to verify A independently. Verification only starts after A delivers. Recording a Leader review now would preempt the very question C was asked to answer.</p>
+<p>The <a href="https://github.com/agentscope-ai/AgentTeams/blob/192d1b8215bebdbb2b741c95d63a0631a41eb482/agentteams-controller/internal/server/task_handoff.go#L43-L87">handoff guard</a> checks membership in an active plan. Legacy tasks and explicit human approval gates marked <code>r1</code> keep their review path. On an eligible successful submission, <a href="https://github.com/agentscope-ai/AgentTeams/blob/192d1b8215bebdbb2b741c95d63a0631a41eb482/agentteams-controller/internal/server/task_submit.go#L183-L211">SubmitTask</a> freezes the submission, sets the node to <code>completed</code>, records <code>task_handoff</code>, and projects the result into the main task to dispatch ready nodes.</p>
+<p>The Go test I ran also checks that C’s assignment notice names A’s worker as sender, that the main task records the same <code>submission_id</code>, and that two notification recovery passes leave C’s <code>notifyTxn</code> unchanged. This covers dispatch records and replay. It cannot establish receipt by a live Matrix client or a successful verification by C.</p>
+<p>Where a review is required, the <a href="https://github.com/agentscope-ai/AgentTeams/blob/192d1b8215bebdbb2b741c95d63a0631a41eb482/agentteams-controller/internal/server/task_review.go#L135-L159">review handler</a> checks the exact <code>submissionId</code>. The leader completes the main task. Node handoff, a decision on a submission and delivery of the entire request are distinct. A single success rate can obscure the failing step.</p>
+<h3>02　TeamPipeline treats delegation as a tool call</h3>
+<p>In <a href="https://github.com/agentscope-ai/agentscope/blob/d1ad690f6285a94640c45546442d723d15b535f4/src/agentscope/pipeline/_team_pipeline.py#L113-L150">TeamPipeline</a> the leader calls <code>TeamAssign</code>. A member runs in its own context. Its final reply returns to the leader while its intermediate tool trace stays with the member. For C to check A, the leader must include A’s conclusion or a readable artifact reference in the next assignment. This pipeline has no direct member-to-member handoff.</p>
+<p>The <a href="https://github.com/agentscope-ai/agentscope/blob/d1ad690f6285a94640c45546442d723d15b535f4/src/agentscope/pipeline/_team_pipeline.py#L303-L432">scheduler</a> groups calls by member. Different members can run concurrently in one round, calls to one member run in sequence, and results enter the leader’s context in call order. Dispatch dependent A and C together and C can run first even if their outputs look neatly ordered. <strong>Result order does not enforce a dependency.</strong></p>
+<p>One default changes follow-up behavior. With <code>reset_members=True</code>, member contexts clear when the leader’s reply ends. The leader can follow up within a reply. If the next reply depends on A’s earlier judgment, save it explicitly. For repeated execution and verification of one goal I would also consider <a href="https://github.com/agentscope-ai/agentscope/blob/d1ad690f6285a94640c45546442d723d15b535f4/src/agentscope/pipeline/_goal_pipeline.py#L65-L93">GoalPipeline</a>.</p>
+<h3>03　The agent service can send directly</h3>
+<p><a href="https://github.com/agentscope-ai/agentscope/blob/d1ad690f6285a94640c45546442d723d15b535f4/src/agentscope/app/_tool/_team_say.py#L221-L302">TeamSay</a> resolves a member name to an agent and session, then delivers a <code>HintBlock</code> to the inbox with a wakeup. A targeted message goes to one member. A broadcast excludes the sender. <a href="https://github.com/agentscope-ai/agentscope/blob/d1ad690f6285a94640c45546442d723d15b535f4/src/agentscope/app/middleware/_inbox_middleware.py#L1-L60">InboxMiddleware</a> drains hints into the recipient’s context before reasoning. The sender gets a recipient count.</p>
+<p>I would use this for findings and progress questions. For a handoff requiring acceptance, I would also persist a task ID, artifact version and explicit decision. A delivery count of one is consistent both with a recipient who has yet to reason and one who has read the message and disagrees.</p>
+</section><section id="harness"><div class="label">03 / HARNESS</div><h2>How far can different harnesses cooperate?</h2>
+<p><strong>Yes, with different contracts for changing a model, a member or a runtime.</strong> Two agents using different models can share a Python reasoning loop. Two workers running different harnesses may even disagree on session files, tool events and interruption semantics.</p>
+<table class="matrix"><caption>01 / Roles, runtimes and tools</caption><thead><tr><th scope="col">Boundary</th><th scope="col">AgentTeams</th><th scope="col">AgentScope 2.x</th></tr></thead><tbody><tr><th scope="row">Who participates</th><td data-label="AgentTeams">Human, Manager, Leader and Worker. Remote members have their own role constraints.</td><td data-label="AgentScope 2.x">Local Agent, realtime voice RealtimeAgent and remote client A2AAgent have different interfaces.</td></tr>
+<tr><th scope="row">Who runs the loop</th><td data-label="AgentTeams">The member runs its native harness. An adapter exposes shared task tools.</td><td data-label="AgentScope 2.x">The local Agent runs ReAct with configurable models, tools and middleware. A remote service owns its loop.</td></tr>
+<tr><th scope="row">How to join</th><td data-label="AgentTeams">Register a Worker and bind team identity, room routing and task tools.</td><td data-label="AgentScope 2.x">The pipeline takes local Agents. The service creates members or invites existing agents.</td></tr>
+<tr><th scope="row">External capabilities</th><td data-label="AgentTeams">Members can use MCP tools or delegate to coding CLIs under policy.</td><td data-label="AgentScope 2.x">Use Toolkit or MCP for tools. An A2A client can bridge remote agents with explicit task mapping.</td></tr></tbody></table>
+<p>I compared the AgentTeams <a href="https://github.com/agentscope-ai/AgentTeams/blob/192d1b8215bebdbb2b741c95d63a0631a41eb482/agentteams-controller/internal/backend/interface.go#L35-L80">runtime validator</a> with the <a href="https://github.com/agentscope-ai/AgentTeams/blob/192d1b8215bebdbb2b741c95d63a0631a41eb482/helm/agentteams/values.yaml#L335-L365">image settings</a>. Core recognizes ten names including QwenPaw, CoPaw, OpenClaw, Hermes, OpenHuman, DeepSeek Harness, Codex, Claude Code, OpenCode and Qoder. This establishes name validation only. <a href="https://github.com/agentscope-ai/AgentTeams/blob/192d1b8215bebdbb2b741c95d63a0631a41eb482/docs/development/opencode-harness.md#L1-L10">OpenCode</a> is a candidate and <a href="https://github.com/agentscope-ai/AgentTeams/blob/192d1b8215bebdbb2b741c95d63a0631a41eb482/docs/design/qoder-harness.md#L1-L11">Qoder</a> is experimental. The autonomous-check predicate lists only six runtimes.</p>
+<p>Codex and Claude Code are therefore candidates for a mixed team. To work as independent members each needs its own implementation of the <a href="https://github.com/agentscope-ai/AgentTeams/blob/192d1b8215bebdbb2b741c95d63a0631a41eb482/docs/design/harness-integration-guide.md#L148-L175">native task tool contract</a>. The leader assigns nodes. A worker uses <code>begin</code>, works in the assigned directory and registers a result with <code>submit</code>. <a href="https://github.com/agentscope-ai/AgentTeams/blob/192d1b8215bebdbb2b741c95d63a0631a41eb482/docs/design/harness-integration-guide.md#L285-L300">Downstream context</a> carries task and submission identities, a short conclusion and verifiable file references. The recipient need not parse another vendor’s chat history.</p>
+<p>For a single Claude Code invocation, <a href="https://github.com/agentscope-ai/AgentTeams/blob/192d1b8215bebdbb2b741c95d63a0631a41eb482/manager/agent/worker-skills/coding-cli/SKILL.md#L1-L23">coding CLI delegation</a> has a smaller integration surface. The original member remains responsible. I found no built-in entry for Pi or CFuse as managed Workers with their own identity and recovery. A <a href="https://github.com/agentscope-ai/AgentTeams/blob/192d1b8215bebdbb2b741c95d63a0631a41eb482/plugins/teamharness/prompts/agent/remote-member.md">remote member</a> or new adapter warrants a separate check of claiming, file delivery and cancellation.</p>
+<p>I hit a concrete type boundary in AgentScope. <a href="https://github.com/agentscope-ai/agentscope/blob/d1ad690f6285a94640c45546442d723d15b535f4/src/agentscope/agent/_a2a_agent.py#L200-L216">A2AAgent</a> can delegate remotely and retain a <code>context_id</code> and unfinished <code>task_id</code>. But <a href="https://github.com/agentscope-ai/agentscope/blob/d1ad690f6285a94640c45546442d723d15b535f4/src/agentscope/pipeline/_team_pipeline.py#L39-L49">TeamMember.agent</a> declares a local <code>Agent</code>. I bypassed initialization and passed bare instances of each class to the same validator. The local type passed. The remote type failed with <code>is_instance_of</code>. No network requests were needed to establish direct member compatibility.</p>
+<p>I would give a local Agent a tool that calls the remote adapter and explicitly handle continuation, cancellation and artifacts. The <a href="https://github.com/agentscope-ai/agentscope/blob/d1ad690f6285a94640c45546442d723d15b535f4/tests/a2a_agent_test.py#L706-L765">waiting-for-input test</a> checks A2A continuation. It cannot establish A2A support for an arbitrary CLI or bidirectional interoperability between Codex and Claude Code.</p>
+</section><section id="sandbox"><div class="label">04 / SANDBOX</div><h2>What actually runs inside the cloud sandbox?</h2>
+<figure><svg xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="f3-title f3-desc" width="960" height="660" viewBox="0 0 960 660">
+<title id="f3-title">Worker provisioning and tool workspaces</title>
+<desc id="f3-desc">The open source AgentTeams bootstrap skips the sandbox backend. AgentScope checks reuse by workspace ID before looking up or creating a remote sandbox.</desc>
+<defs><marker id="f3-tip" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#252525"/></marker></defs>
+<rect width="960" height="660" fill="white"/>
+<g font-family="Arial, Helvetica, sans-serif">
+<rect x="26" y="21" width="38" height="32" fill="#191919" stroke="#222" stroke-width="1.6" />
+<text x="45" y="44" font-size="19" font-weight="700" fill="white" text-anchor="middle">A</text>
+<text x="80" y="45" font-size="23" font-weight="700" fill="#171717" text-anchor="start">AgentTeams  /  buildWorkerBackends</text>
+<rect x="26" y="119" width="246" height="78" fill="#fff" stroke="#252525" stroke-width="1.6" />
+<text x="149" y="154" font-size="22" font-weight="700" fill="#151515" text-anchor="middle">Worker</text>
+<text x="149" y="180" font-size="18" font-weight="400" fill="#484848" text-anchor="middle">spec.runtime / image</text>
+<rect x="363" y="83" width="213" height="56" fill="#fff" stroke="#252525" stroke-width="1.6" />
+<text x="469.5" y="118" font-size="22" font-weight="700" fill="#151515" text-anchor="middle">embedded</text>
+<rect x="363" y="154" width="213" height="56" fill="#fff" stroke="#252525" stroke-width="1.6" />
+<text x="469.5" y="189" font-size="22" font-weight="700" fill="#151515" text-anchor="middle">incluster + k8s</text>
+<rect x="363" y="225" width="213" height="56" fill="#fff" stroke="#252525" stroke-width="1.6" />
+<text x="469.5" y="260" font-size="22" font-weight="700" fill="#151515" text-anchor="middle">sandbox</text>
+<path d="M272 158H310V111H363" stroke="#252525" stroke-width="2" fill="none" marker-end="url(#f3-tip)"/>
+<path d="M310 158V182H363" stroke="#252525" stroke-width="2" fill="none" marker-end="url(#f3-tip)"/>
+<path d="M310 182V253H363" stroke="#252525" stroke-width="2" fill="none" marker-end="url(#f3-tip)"/>
+<rect x="694" y="83" width="240" height="56" fill="#fff" stroke="#252525" stroke-width="1.6" />
+<text x="814" y="118" font-size="22" font-weight="700" fill="#151515" text-anchor="middle">Docker</text>
+<rect x="694" y="154" width="240" height="56" fill="#fff" stroke="#252525" stroke-width="1.6" />
+<text x="814" y="189" font-size="22" font-weight="700" fill="#151515" text-anchor="middle">Kubernetes Pod</text>
+<path d="M576 111H694" stroke="#252525" stroke-width="2" fill="none" marker-end="url(#f3-tip)"/>
+<path d="M576 182H694" stroke="#252525" stroke-width="2" fill="none" marker-end="url(#f3-tip)"/>
+<path d="M576 253H655M655 239V267" stroke="#252525" stroke-width="2" fill="none"/>
+<rect x="694" y="225" width="240" height="56" fill="#fff" stroke="#252525" stroke-width="1.6" stroke-dasharray="7 5"/>
+<text x="814" y="260" font-size="22" font-weight="700" fill="#151515" text-anchor="middle">SandboxClaim</text>
+<text x="502" y="311" font-size="18" font-weight="700" fill="#181818" text-anchor="middle">WARN  /  0 registered</text>
+<path d="M26 334H934" stroke="#aaa" stroke-width="2" fill="none"/>
+<rect x="26" y="357" width="38" height="32" fill="#191919" stroke="#222" stroke-width="1.6" />
+<text x="45" y="380" font-size="19" font-weight="700" fill="white" text-anchor="middle">B</text>
+<text x="80" y="381" font-size="23" font-weight="700" fill="#171717" text-anchor="start">AgentScope  /  OpenSandboxWorkspaceManager</text>
+<rect x="26" y="430" width="246" height="74" fill="#fff" stroke="#252525" stroke-width="1.6" />
+<text x="149" y="463" font-size="22" font-weight="700" fill="#151515" text-anchor="middle">workspace_id</text>
+<text x="149" y="489" font-size="18" font-weight="400" fill="#484848" text-anchor="middle">get_workspace</text>
+<rect x="363" y="430" width="213" height="74" fill="#fff" stroke="#252525" stroke-width="1.6" />
+<text x="469.5" y="463" font-size="22" font-weight="700" fill="#151515" text-anchor="middle">Cache</text>
+<text x="469.5" y="489" font-size="18" font-weight="400" fill="#484848" text-anchor="middle">prepare_for_reuse</text>
+<rect x="694" y="430" width="240" height="74" fill="#191919" stroke="#252525" stroke-width="1.6" />
+<text x="814" y="463" font-size="22" font-weight="700" fill="white" text-anchor="middle">Workspace</text>
+<text x="814" y="489" font-size="18" font-weight="400" fill="#eee" text-anchor="middle">commands.run</text>
+<path d="M272 467H363" stroke="#252525" stroke-width="2" fill="none" marker-end="url(#f3-tip)"/>
+<path d="M576 467H694" stroke="#252525" stroke-width="2" fill="none" marker-end="url(#f3-tip)"/>
+<text x="635" y="455" font-size="18" font-weight="400" fill="#181818" text-anchor="middle">valid</text>
+<rect x="363" y="555" width="213" height="74" fill="#fff" stroke="#252525" stroke-width="1.6" />
+<text x="469.5" y="588" font-size="22" font-weight="700" fill="#151515" text-anchor="middle">Metadata</text>
+<text x="469.5" y="614" font-size="18" font-weight="400" fill="#484848" text-anchor="middle">workspace.id</text>
+<rect x="694" y="555" width="240" height="74" fill="#fff" stroke="#252525" stroke-width="1.6" />
+<text x="814" y="588" font-size="22" font-weight="700" fill="#151515" text-anchor="middle">OpenSandbox</text>
+<text x="814" y="614" font-size="18" font-weight="400" fill="#484848" text-anchor="middle">connect / resume / create</text>
+<path d="M469 504V555" stroke="#252525" stroke-width="2" fill="none" marker-end="url(#f3-tip)"/>
+<text x="485" y="535" font-size="17" font-weight="400" fill="#333" text-anchor="start">miss / lost</text>
+<path d="M576 592H694" stroke="#252525" stroke-width="2" fill="none" marker-end="url(#f3-tip)"/>
+<path d="M814 555V504" stroke="#252525" stroke-width="2" fill="none" marker-end="url(#f3-tip)"/>
+<text x="635" y="580" font-size="17" font-weight="400" fill="#181818" text-anchor="middle">lookup</text>
+</g>
+</svg>
+<figcaption>Figure 3. The stop bar marks the end of registration. The dashed box is an implementation elsewhere in the repository. The lower arrows follow a workspace request. The two paths allocate different units.</figcaption></figure>
+<h3>Placing a whole Worker</h3>
+<p>AgentTeams registers Docker in embedded mode. In a cluster it defaults to Kubernetes when no backend is specified. <a href="https://github.com/agentscope-ai/AgentTeams/blob/192d1b8215bebdbb2b741c95d63a0631a41eb482/agentteams-controller/internal/backend/kubernetes.go#L222-L408">K8sBackend.Create</a> selects an image and creates a Pod for the member. The scheduling unit carries its native runtime. Running several tools as one Worker does not provision a new sandbox per call.</p>
+<p>I also found a substantial <a href="https://github.com/agentscope-ai/AgentTeams/blob/192d1b8215bebdbb2b741c95d63a0631a41eb482/agentteams-controller/internal/backend/sandbox.go#L221-L248">sandbox creation path</a>. It prepares a SandboxSet and passes a SandboxClaim with image update and volume information to a plugin. Reading that alone would put the provider on my shortlist. I tried two ways of reaching it.</p>
+<table class="matrix"><caption>02 / Two entry points on one revision</caption><thead><tr><th scope="col">Entry point</th><th scope="col">Same revision</th><th scope="col">Observation</th></tr></thead><tbody><tr><th scope="row">Construct SandboxBackend with a fake plugin</th><td data-label="Same revision">192d1b82</td><td data-label="Observation">The creation test passes and the plugin receives a SandboxClaim.</td></tr>
+<tr><th scope="row">Call buildWorkerBackends with incluster and sandbox</th><td data-label="Same revision">192d1b82</td><td data-label="Observation">The factory warns that this option is unsupported and returns zero backends.</td></tr></tbody></table>
+<p>Both tests passed. <a href="https://github.com/agentscope-ai/AgentTeams/blob/192d1b8215bebdbb2b741c95d63a0631a41eb482/agentteams-controller/internal/backend/sandbox_test.go#L410-L447">The first</a> asks whether a supplied instance can assemble a claim. <a href="https://github.com/agentscope-ai/AgentTeams/blob/192d1b8215bebdbb2b741c95d63a0631a41eb482/agentteams-controller/internal/app/app.go#L1034-L1063">The second</a> asks who gives the Controller that instance at startup. I would budget for Docker or Kubernetes when adopting this distribution. Per-task cloud sandboxes require a separate decision about provisioning, integration and reclamation.</p>
+<h3>Placing tools and keeping their files</h3>
+<p>AgentScope offers <a href="https://github.com/agentscope-ai/agentscope/blob/d1ad690f6285a94640c45546442d723d15b535f4/src/agentscope/workspace/__init__.py">workspace implementations</a> for local directories, Docker, Bubblewrap, Apple Container, Kubernetes, E2B, Daytona and OpenSandbox. Isolation depends on the backend and how the tool is wired. With OpenSandbox the application still runs the model loop. Commands routed through this backend execute remotely via <a href="https://github.com/agentscope-ai/agentscope/blob/d1ad690f6285a94640c45546442d723d15b535f4/src/agentscope/workspace/_opensandbox/_opensandbox_backend.py#L94-L154">commands.run</a>. A custom Python function does not move there automatically.</p>
+<p><a href="https://github.com/agentscope-ai/agentscope/blob/d1ad690f6285a94640c45546442d723d15b535f4/src/agentscope/app/workspace_manager/_opensandbox_workspace_manager.py#L53-L81">OpenSandboxWorkspaceManager</a> defaults to per-agent allocation. An <a href="https://github.com/agentscope-ai/agentscope/blob/d1ad690f6285a94640c45546442d723d15b535f4/src/agentscope/app/workspace_manager/_base.py#L121-L186">isolation policy</a> or an explicit binding supplies the ID. The manager locks by <code>workspace_id</code>, checks the cache and verifies reuse. On a miss, <a href="https://github.com/agentscope-ai/agentscope/blob/d1ad690f6285a94640c45546442d723d15b535f4/src/agentscope/workspace/_opensandbox/_opensandbox_workspace.py#L320-L403">remote discovery</a> uses metadata to locate a running or paused sandbox and connects or resumes respectively. An absent sandbox triggers creation.</p>
+<p>I held the user and agent fixed and varied the session, workspace and reuse result. I kept the real <a href="https://github.com/agentscope-ai/agentscope/blob/d1ad690f6285a94640c45546442d723d15b535f4/src/agentscope/app/workspace_manager/_opensandbox_workspace_manager.py#L247-L330">cache and eviction logic</a> and replaced remote construction with numbered test doubles. The numbers start at zero and identify in-process objects only.</p>
+<table class="probe"><caption>03 / Four workspace requests</caption><thead><tr><th scope="col">Session</th><th scope="col">Workspace</th><th scope="col">Condition</th><th scope="col">Object</th><th scope="col">Build calls</th></tr></thead><tbody><tr><th scope="row">s1</th><td data-label="Workspace">w1</td><td data-label="Condition">First request</td><td data-label="Object">0</td><td data-label="Build calls">1</td></tr>
+<tr><th scope="row">s2</th><td data-label="Workspace">w1</td><td data-label="Condition">Reuse succeeds</td><td data-label="Object">0</td><td data-label="Build calls">1</td></tr>
+<tr><th scope="row">s2</th><td data-label="Workspace">w2</td><td data-label="Condition">Change workspace only</td><td data-label="Object">1</td><td data-label="Build calls">2</td></tr>
+<tr><th scope="row">s1</th><td data-label="Workspace">w1</td><td data-label="Condition">Reuse fails</td><td data-label="Object">2</td><td data-label="Build calls">3</td></tr></tbody></table>
+<p>Read rows two and four together. A different session received the same object. Returning to the original session and workspace produced a different one. This establishes the manager’s branch choice only. A rebuild can still reattach to the same remote instance. Sandbox identity and file contents are separate checks.</p>
+<p>During normal teardown <a href="https://github.com/agentscope-ai/agentscope/blob/d1ad690f6285a94640c45546442d723d15b535f4/src/agentscope/workspace/_opensandbox/_opensandbox_workspace.py#L209-L227">OpenSandbox attempts to pause</a>. <a href="https://github.com/agentscope-ai/agentscope/blob/d1ad690f6285a94640c45546442d723d15b535f4/src/agentscope/workspace/_k8s/_k8s_workspace.py#L1-L25">K8sWorkspace</a> deletes its Pod and retains its PVC by default. Failed initialization has separate <a href="https://github.com/agentscope-ai/agentscope/blob/d1ad690f6285a94640c45546442d723d15b535f4/tests/workspace_manager_opensandbox_test.py#L80-L192">cleanup rules</a> for newly created and pre-existing instances. For cost estimates I would separate active compute, paused retention and persistent volumes. Counting online agents misses the last two.</p>
+<h3>Can a teammate open the same path?</h3>
+<p>This is the first thing I would verify before choosing. <a href="https://github.com/agentscope-ai/agentscope/blob/d1ad690f6285a94640c45546442d723d15b535f4/src/agentscope/app/_tool/_agent_create.py#L436-L451">AgentCreate</a> makes a distinct worker session and writes the leader’s workspace ID into it. Sharing a file is easy. Two members may also write to the same path. Counting sessions tells me little about isolation.</p>
+<p><a href="https://github.com/agentscope-ai/agentscope/blob/d1ad690f6285a94640c45546442d723d15b535f4/src/agentscope/app/_tool/_agent_invite.py#L346-L377">AgentInvite</a> looks up the caller’s sessions for the invited agent. In the <a href="https://github.com/agentscope-ai/agentscope/blob/d1ad690f6285a94640c45546442d723d15b535f4/tests/service_team_tools_test.py#L1479-L1496">same-owner test</a> a distinct borrowed session retains the invited agent’s workspace. The <a href="https://github.com/agentscope-ai/agentscope/blob/d1ad690f6285a94640c45546442d723d15b535f4/tests/service_team_tools_test.py#L1583-L1602">cross-owner test</a> checks that the owner’s private workspace is never borrowed. Both members may receive a filename. Whether they can open it depends on the actual binding.</p>
+<p>Across harnesses or tenants I would hand over a versioned artifact reference, digest and scoped read access, then verify it under the recipient’s identity. Shared directories suit co-editing. Frozen artifacts suit independent review. If A can overwrite the bytes while C reviews them, which version did C approve?</p>
+</section><section id="recovery"><div class="label">05 / RECOVERY</div><h2>Changing harnesses halfway through a task</h2>
+<p>Running two different workers concurrently and switching a single Worker from Codex to Hermes need separate acceptance tests. The former can rely on agreed handoffs. The latter also needs evidence that the previous process stopped, whether its last side effect happened and who may submit next.</p>
+<p>The AgentTeams <a href="https://github.com/agentscope-ai/AgentTeams/blob/192d1b8215bebdbb2b741c95d63a0631a41eb482/docs/design/harness-recovery-boundaries.md#L10-L32">recovery contract</a> preserves Worker identity and task ID. The target harness reads common configuration, completed steps, remaining work and artifacts. Its private conversation is a conditional cache. <a href="https://github.com/agentscope-ai/AgentTeams/blob/192d1b8215bebdbb2b741c95d63a0631a41eb482/docs/design/member-runtime-config-contract.md#L119-L132">Configuration generation, execution generation and delivery leases</a> serve separate purposes. Late results, notification retries and configuration refreshes need different checks.</p>
+<p>The same recovery document records unfinished work around Matrix receipt evidence and native SDK cursors. Copying one harness’s session files into another cannot establish recovery. AgentScope’s A2A context identifies a remote conversation. It cannot resume a half-executed external command on behalf of the local process.</p>
+</section><section id="selection"><div class="label">06 / SELECTION</div><h2>How I would choose</h2>
+<table class="cost"><caption>04 / Ten selection criteria</caption><thead><tr><th scope="col">Decision</th><th scope="col">When I lean toward AgentTeams</th><th scope="col">When I lean toward AgentScope</th></tr></thead><tbody><tr><th scope="row">Product entry</th><td data-label="When I lean toward AgentTeams">Humans request, follow up and receive results in Matrix.</td><td data-label="When I lean toward AgentScope">An existing product needs streaming chat, a Web UI or realtime voice.</td></tr>
+<tr><th scope="row">Frequent changes</th><td data-label="When I lean toward AgentTeams">Membership, roles, dispatch and review policy.</td><td data-label="When I lean toward AgentScope">Reasoning, memory, tool scheduling and structured output.</td></tr>
+<tr><th scope="row">Execution boundary</th><td data-label="When I lean toward AgentTeams">Members need distinct processes, images and native tools.</td><td data-label="When I lean toward AgentScope">An app hosts sessions and moves selected tools to remote execution.</td></tr>
+<tr><th scope="row">Dependencies</th><td data-label="When I lean toward AgentTeams">The next step consumes a precise predecessor submission.</td><td data-label="When I lean toward AgentScope">The leader chooses follow-ups or the application owns dependencies.</td></tr>
+<tr><th scope="row">Concurrency</th><td data-label="When I lean toward AgentTeams">Plan around ready nodes, available workers and resource quotas.</td><td data-label="When I lean toward AgentScope">Parallelize across members and budget service, model and tool capacity separately.</td></tr>
+<tr><th scope="row">Files</th><td data-label="When I lean toward AgentTeams">Hand off immutable versions with verifiable evidence.</td><td data-label="When I lean toward AgentScope">New teammates should edit a shared working directory.</td></tr>
+<tr><th scope="row">Recovery</th><td data-label="When I lean toward AgentTeams">Inspect execution generations, checkpoints, delivery and final reporting.</td><td data-label="When I lean toward AgentScope">The application already owns business state and needs session and workspace recovery.</td></tr>
+<tr><th scope="row">Human input</th><td data-label="When I lean toward AgentTeams">Intervene at approvals, rework and overall acceptance.</td><td data-label="When I lean toward AgentScope">Pause before a tool call and resume the right member through events.</td></tr>
+<tr><th scope="row">Operations</th><td data-label="When I lean toward AgentTeams">Operate a controller, Matrix, object storage and member images.</td><td data-label="When I lean toward AgentScope">Embed an SDK first, then add storage, messaging and workspace services.</td></tr>
+<tr><th scope="row">Cloud sandbox</th><td data-label="When I lean toward AgentTeams">Existing member containers and capacity to validate a separate provider integration.</td><td data-label="When I lean toward AgentScope">Use existing OpenSandbox, E2B or similar environments for tool execution.</td></tr></tbody></table>
+<p>The hidden cost here is operational ownership. With AgentTeams I would track <a href="https://github.com/agentscope-ai/AgentTeams/blob/192d1b8215bebdbb2b741c95d63a0631a41eb482/docs/design/model-grant-enforcement.md#L7-L24">model grants</a>, <a href="https://github.com/agentscope-ai/AgentTeams/blob/192d1b8215bebdbb2b741c95d63a0631a41eb482/docs/design/runtime-approvals.md">native approvals</a> and the image matrix. AgentScope gives me direct control over <a href="https://github.com/agentscope-ai/agentscope/blob/d1ad690f6285a94640c45546442d723d15b535f4/README.md#L122-L136">the loop and middleware</a> plus optional <a href="https://github.com/agentscope-ai/agentscope/blob/d1ad690f6285a94640c45546442d723d15b535f4/README.md#L179-L193">session and scheduling services</a>. If I need auditable cross-process deliveries, I still have to define submission, acceptance and retry semantics for the application.</p>
+<h3>My design for several coding harnesses and a cloud sandbox</h3>
+<p>Given Codex, Claude Code and cloud sandboxes, I would first choose who owns terminal task state. For long-lived members with distinct identities I would validate both directions in AgentTeams. To embed a capability in an existing business workflow with its own scheduler, I would start with AgentScope tools and workspaces. For one command I would keep the existing scheduler.</p>
+<p><strong>This integration is a design proposal. I have not run it end to end.</strong> AgentTeams would own the graph across members. A managed Worker would call an AgentScope service through an adapter. That service would own reasoning, tools and workspace and return a candidate artifact. The Worker would verify the bytes and submit under the current execution identity. The outer layer would own final acceptance and the reply to the original room.</p>
+<p>The adapter needs an identity map. The outer task ID and execution generation identify an attempt. The inner session identifies conversation, the workspace locates files and the artifact version identifies bytes. Side effects need a separate business key stable across retries. On timeout, look up the original operation. Record a confirmed success and stop for reconciliation when the outcome is unknown. A late artifact after cancellation can inform diagnosis without reopening a completed decision.</p>
+</section><section id="verification"><div class="label">07 / VERIFICATION</div><h2>What I would test before adoption</h2>
+<p>I would swap leader and worker roles on the candidate harnesses, following the <a href="https://github.com/agentscope-ai/AgentTeams/blob/192d1b8215bebdbb2b741c95d63a0631a41eb482/docs/design/harness-integration-guide.md#L217-L234">upstream cross-runtime criteria</a> for simple and dependent work. I would then isolate four failure points. These are proposed deployment checks.</p>
+<table class="matrix"><caption>05 / Failure drills before deployment</caption><thead><tr><th scope="col">Interruption</th><th scope="col">Evidence to read independently after recovery</th></tr></thead><tbody><tr><th scope="row">A submitted before C received its notice</th><td data-label="Evidence to read independently after recovery">Check the frozen submission ID, C’s assignment and the notification transaction. Replaying a notice must not duplicate work.</td></tr>
+<tr><th scope="row">The tool wrote a file and lost its reply</th><td data-label="Evidence to read independently after recovery">Look up the operation key and verify the digest before reusing the result.</td></tr>
+<tr><th scope="row">A Worker switches harnesses and the old process returns late</th><td data-label="Evidence to read independently after recovery">Inspect the active generation, completed steps and decision for a stale overwrite.</td></tr>
+<tr><th scope="row">The cloud workspace expired but the session survived</th><td data-label="Evidence to read independently after recovery">Read the versioned file and verify its contents. Distinguish reattachment, reconstruction and data loss.</td></tr></tbody></table>
+<p>I ran <a href="https://github.com/teavamc/engineering-notes/actions/runs/50797171195/job/156761871689">three Go checks</a> for direct handoff, plugin construction and open source registration. <a href="https://github.com/teavamc/engineering-notes/actions/runs/50797171195/job/156761871124">The other run</a> covers four AgentTeams protocol verdict tests, 31 AgentScope Python tests and two probes for member types and workspace reuse. The <a href="https://github.com/teavamc/engineering-notes/blob/54810177ffeef6d7720d2565a4b6d33104170fdd/.github/workflows/research-harness.yml">reproduction workflow</a> pins both source commits and records the commands, assertions and doubles. Transitive packages are not fully locked.</p>
+<p>These checks used no live cloud sandbox, model or Matrix cluster. They measure neither latency nor cost nor model task success. The AgentTeams <a href="https://github.com/agentscope-ai/AgentTeams/blob/192d1b8215bebdbb2b741c95d63a0631a41eb482/tests/task-protocol/test_protocol_verdict.py#L6-L37">verdict tests</a> preserve a useful counterexample. A wrong business answer can still satisfy every handoff requirement.</p>
+<p>That brings me back to the empty review record. It convinced me to keep delivery and judgment as separate steps. If I could retain only one piece of evidence for the next investigation, I would keep the exact artifact C read, together with who accepted it and on what grounds.</p>
+</section></main></div><footer><span>TEAVAMC / RESEARCH NOTES</span><a href="#top">Back to top ↑</a></footer></body></html>

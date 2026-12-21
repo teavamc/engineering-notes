@@ -1,0 +1,63 @@
+name: Check the standalone engineering note
+on:
+  push:
+    branches: [notes/agentteams-agentscope-harness]
+    paths: ['_preview/agentteams-agentscope-harness/*.html', '.github/workflows/check-harness-reader.yml']
+permissions:
+  contents: read
+jobs:
+  reader:
+    runs-on: ubuntu-latest
+    timeout-minutes: 7
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: zakelfassi/htmlify
+          ref: 3a8543b3ed651e583f052e96e81e017d7ad9c883
+          path: .upstream/htmlify
+          persist-credentials: false
+      - name: Check HTML, diagrams, links and layout
+        run: |
+          node .upstream/htmlify/bin/htmlify-answer.js --validate _preview/agentteams-agentscope-harness/zh.html _preview/agentteams-agentscope-harness/en.html --profile rich
+          python -m pip install -q playwright
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq fonts-noto-cjk
+          python - <<'PY'
+          from playwright.sync_api import sync_playwright
+          from pathlib import Path
+          import base64,shutil,xml.etree.ElementTree as ET
+          def emit(label,data):
+              data=base64.b64encode(data).decode()
+              for i in range(0,len(data),3700):
+                  print('RENDER',label,data[i:i+3700])
+          for f in Path('docs/figures').glob('agentteams-agentscope*.svg'): ET.parse(f)
+          with sync_playwright() as pw:
+              b=pw.chromium.launch(executable_path=shutil.which("google-chrome"))
+              for lang in ['zh','en']:
+                  src=Path('_preview/agentteams-agentscope-harness/')/(lang+'.html')
+                  for w in [1260,390,820,320]:
+                      p=b.new_page(viewport={'width':w,'height':940},color_scheme='light' if w>400 else 'dark',offline=True)
+                      errors=[]
+                      p.on('request',lambda req: errors.append(req.url) if not req.url.startswith('file:') else None)
+                      p.goto(src.resolve().as_uri())
+                      p.evaluate('document.fonts.ready')
+                      assert p.evaluate("document.documentElement.scrollWidth") <= w
+                      assert p.locator("svg").count()==3 and p.locator("table").count()==5
+                      assert p.evaluate("""[...document.querySelectorAll('a[href^="#"]')].every(a=>document.getElementById(a.hash.slice(1)))""")
+                      for svg in p.locator('svg').all():
+                          assert svg.evaluate("""s=>[...s.querySelectorAll('text')].every(t=>{let b=t.getBBox();return b.x>=0 && b.width+b.x<=960 && b.y>=0 && b.y+b.height<=s.viewBox.baseVal.height})""")
+                      assert not errors,errors
+                      if lang=='zh' and w in [1260,390]:
+                          emit(w,p.screenshot(type='jpeg',quality=82,clip={'x':0,'y':0,'width':w,'height':1560},full_page=True))
+                      if lang=='zh' and w==1260:
+                          emit(100,p.locator('#sandbox figure').screenshot(type='jpeg',quality=85))
+                      p.locator('nav a[href="#selection"]').click()
+                      assert p.url.endswith('#selection')
+                      if w==1260: assert len(p.pdf(format="A4"))>30000
+                      print("Checked",lang,w)
+                      p.close()
+              b.close()
+          PY

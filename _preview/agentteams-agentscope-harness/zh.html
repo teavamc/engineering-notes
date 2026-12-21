@@ -1,0 +1,331 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Worker 交卷后，谁叫醒下一个？AgentTeams 与 AgentScope 的架构取舍 · Teavamc</title>
+<style>*{box-sizing:border-box}
+:root{--bg:#fafaf8;--fg:#171717;--dim:#565656;--rule:#ccc;--wash:#efefec;--mono:ui-monospace,"SFMono-Regular",Consolas,monospace;--sans:system-ui,"PingFang SC","Noto Sans CJK SC",sans-serif;color-scheme:light dark}
+@media(prefers-color-scheme:dark){:root{--bg:#151515;--fg:#efefef;--dim:#bcbcbc;--rule:#505050;--wash:#262626}}
+html{scroll-padding-top:22px}
+body{margin:0 auto;max-width:1220px;padding:26px 44px 84px;color:var(--fg);background:var(--bg);font:17px/1.92 var(--sans);overflow-wrap:anywhere}
+a{color:inherit;text-decoration-color:var(--dim);text-decoration-thickness:1px;text-underline-offset:.24em}
+a:hover{background:var(--wash);text-decoration-thickness:2px}
+a:focus-visible,summary:focus-visible{outline:2px solid;outline-offset:4px}
+header,footer,.meta,nav a{display:flex;gap:15px;align-items:baseline;justify-content:space-between}
+header{border-block:3px solid var(--fg);border-bottom-width:1px;padding:11px 0 13px}
+header b{font-style:italic;font-size:22px;letter-spacing:-1.5px;font-weight:950}
+header span,.meta,nav,footer,.label,caption,figcaption{font:13px/1.65 var(--mono);letter-spacing:.035em}
+.layout{display:grid;grid-template-columns:minmax(150px,190px) minmax(0,850px);gap:clamp(36px,6vw,86px);align-items:start}
+aside{position:sticky;top:20px;margin-top:48px}
+aside b,footer,.meta,.label,figcaption{color:var(--dim)}
+nav{margin:10px 0 22px}nav a{padding:9px 0;border-top:1px solid var(--rule);text-decoration:none;font:15px/1.6 var(--sans)}
+nav span{color:var(--dim);font:12px var(--mono)}
+aside p{font:13px/1.7 var(--mono);margin:8px 0}
+main{min-width:0}
+h1{font-size:clamp(32px,4.6vw,55px);line-height:1.24;letter-spacing:-.05em;margin:20px 0 32px;text-wrap:balance}
+h1 small{display:block;letter-spacing:-.035em;font-size:.615em;font-weight:570;color:var(--dim);margin-top:14px}
+.meta{margin-top:47px;flex-wrap:wrap;gap:4px 12px}
+p{margin:0 0 1.02em;max-width:46em}
+p.lead{font-family:Georgia,"Songti SC","Noto Serif CJK SC",serif;font-size:1.21em;line-height:1.8}
+p.outlook{padding:15px 0 15px 22px;border-left:3px solid}
+p.scope{font-size:14px;color:var(--dim)}
+section{margin-top:58px;border-top:2px solid;padding-top:12px}
+h2{line-height:1.38;font-size:clamp(25px,3.1vw,34px);letter-spacing:-.035em;margin:12px 0 23px}
+h3{font-size:1.24em;line-height:1.45;letter-spacing:-.018em;margin:36px 0 14px}
+code{font: .9em var(--mono);padding:.06em .23em;background:var(--wash)}
+figure{margin:12px 0 26px}
+svg{width:100%;height:auto;display:block;border:1px solid var(--rule)}
+figcaption{margin-top:9px}
+table{border-collapse:collapse;width:100%;margin:27px 0;font-size:15px;line-height:1.72}
+caption{padding-bottom:10px;text-align:left;font-weight:600}
+th,td{text-align:left;vertical-align:top;padding:11px 13px;border-bottom:1px solid var(--rule)}
+thead th{background:var(--wash);border-top:1px solid}
+tbody th{width:24%}
+table.cost tbody th{width:19%}table.probe td,table.probe th{font-variant-numeric:tabular-nums;text-align:center;padding-inline:4px}
+footer{padding-top:14px;border-top:1px solid;margin-top:48px}
+:target>.label{font-weight:bold;color:var(--fg)}
+@media(prefers-color-scheme:dark){svg{filter:invert(.91)}}
+@media(max-width:900px){body{padding:17px 22px 52px}.layout{display:flex;flex-direction:column;gap:8px}aside{position:static;width:100%;margin-top:12px}aside b,aside p{display:none}nav{display:flex;flex-wrap:wrap;gap:2px 17px;margin:0}nav a{font-size:14px;border:0;padding:4px 0}nav span{display:none}.meta{margin-top:16px}}
+@media(max-width:620px){body{font-size:16px;padding-inline:16px}header span{font-size:10px;letter-spacing:0}header b{font-size:18px}h1{font-size:30px}h1 small{font-size:20px}p.lead{font-size:18px}section{margin-top:36px}table:not(.probe),table:not(.probe) tbody,table:not(.probe) tr,table:not(.probe) td,table:not(.probe) th{display:block;width:100%!important}table:not(.probe) thead{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}table:not(.probe) tbody th{padding:10px 0;border-block:1px solid var(--rule)}table:not(.probe) td{border:0;padding:7px 0}table:not(.probe) tr{margin-bottom:17px}table:not(.probe) td::before{display:block;content:attr(data-label);font-size:13px;color:var(--dim)}table.probe{font-size:13px}table.probe td,table.probe th{padding:7px 2px}table.probe tbody th{width:auto}footer{flex-wrap:wrap}}
+@media print{ :root{--bg:white;--fg:black;--dim:#444;--rule:#aaa;--wash:#eee}body{font-size:10pt;padding:0}.layout{display:block}aside{display:none}figure,tr{break-inside:avoid}svg{filter:none}h2,h3,.label{break-after:avoid}table{font-size:9pt}section{margin-top:25px}h1{font-size:24pt}}</style></head>
+<body><header id="top"><b>TEAVAMC</b><span>RESEARCH NOTES / AGENT INFRA</span></header><div class="layout"><aside><b class="label">INDEX</b><nav aria-label="文章目录"><a href="#architecture">架构对照<span>01</span></a><a href="#handoff">任务交接<span>02</span></a><a href="#harness">异构协作<span>03</span></a><a href="#sandbox">云沙箱<span>04</span></a><a href="#recovery">故障恢复<span>05</span></a><a href="#selection">技术选型<span>06</span></a><a href="#verification">验证边界<span>07</span></a></nav><p><a href="https://github.com/agentscope-ai/AgentTeams/blob/192d1b8215bebdbb2b741c95d63a0631a41eb482/README.md">AgentTeams</a> · 192d1b82<br><a href="https://github.com/agentscope-ai/agentscope/blob/d1ad690f6285a94640c45546442d723d15b535f4/README.md">AgentScope</a> · d1ad690f</p><p><a href="https://github.com/teavamc/engineering-notes/blob/54810177ffeef6d7720d2565a4b6d33104170fdd/.github/workflows/research-harness.yml">复现实验 ↗</a></p></aside><main><div class="meta"><span>AGENTTEAMS × AGENTSCOPE</span><span>GO / PYTHON</span></div><h1>Worker 交卷后，谁叫醒下一个？<small>AgentTeams 与 AgentScope 的架构取舍</small></h1>
+<p class="lead">我在 AgentTeams 里读到一条看起来很奇怪的断言。Worker A 已经完成，依赖它的 C 也接到了指派，测试却要求 A 的 <code>task_review</code> 必须为空。要是 Leader 留下了评审记录，测试反而会失败。</p>
+<p>我去 AgentScope 里找同一个交接点，找到了两个答案。用 <code>TeamPipeline</code>，A 的最终回复变成 Leader 的工具结果。用 Agent Service 的 <code>TeamSay</code>，A 可以直接给 C 发消息。三条路径都能让工作继续，留下来的证据完全不同。</p>
+<p class="outlook"><strong>我会先问，负责做决定的进程现在退出，接班的人凭什么继续？</strong> 如果答案是任务图里已经登记的交付物，我会优先看 AgentTeams。如果我要改推理循环、组织上下文，或者把工具放到云端执行，我会先看 AgentScope。两者都能组队。这篇文章追的是两边各自承诺到哪一步。</p>
+<p class="scope">我固定了 <a href="https://github.com/agentscope-ai/AgentTeams/blob/192d1b8215bebdbb2b741c95d63a0631a41eb482/README.md">AgentTeams 192d1b82</a> 和 <a href="https://github.com/agentscope-ai/agentscope/blob/d1ad690f6285a94640c45546442d723d15b535f4/README.md">Python AgentScope d1ad690f</a>，后者标为 <a href="https://github.com/agentscope-ai/agentscope/blob/d1ad690f6285a94640c45546442d723d15b535f4/src/agentscope/_version.py">2.0.14dev</a>。另查了 <a href="https://github.com/agentscope-ai/AgentTeams/blob/v1.3.0/agentteams-controller/internal/app/app.go">AgentTeams v1.3.0 的启动代码</a> 和 <a href="https://github.com/agentscope-ai/agentscope/blob/v2.0.13/src/agentscope/agent/_a2a_agent.py">AgentScope v2.0.13 的 A2A 类型</a>，这两个关键边界在对应发布标签也能看到。下文的实验跑在固定提交上，范围限于这两个仓库的开源实现。</p>
+<section id="architecture"><div class="label">01 / ARCHITECTURE</div><h2>先把两套架构放在同一张纸上</h2>
+<figure><svg xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="f1-title f1-desc" width="960" height="694" viewBox="0 0 960 694">
+<title id="f1-title">AgentTeams and AgentScope service boundaries</title>
+<desc id="f1-desc">上图的 Controller 管理 Worker，任务状态与 Matrix 历史分开保存。下图的 Agent 服务管理会话、消息和工具工作区。</desc>
+<defs><marker id="f1-tip" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#252525"/></marker></defs>
+<rect width="960" height="694" fill="white"/>
+<g font-family="Arial, Helvetica, sans-serif">
+<rect x="26" y="22" width="38" height="32" fill="#191919" stroke="#222" stroke-width="1.6" />
+<text x="45" y="45" font-size="19" font-weight="700" fill="white" text-anchor="middle">A</text>
+<text x="80" y="46" font-size="23" font-weight="700" fill="#171717" text-anchor="start">AgentTeams</text>
+<rect x="26" y="86" width="215" height="76" fill="#fff" stroke="#252525" stroke-width="1.6" />
+<text x="133.5" y="120" font-size="22" font-weight="700" fill="#151515" text-anchor="middle">Matrix</text>
+<text x="133.5" y="146" font-size="18" font-weight="400" fill="#484848" text-anchor="middle">room / event</text>
+<rect x="340" y="86" width="265" height="76" fill="#191919" stroke="#252525" stroke-width="1.6" />
+<text x="472.5" y="120" font-size="22" font-weight="700" fill="white" text-anchor="middle">Worker</text>
+<text x="472.5" y="146" font-size="18" font-weight="400" fill="#eee" text-anchor="middle">Harness + adapter</text>
+<rect x="698" y="86" width="236" height="76" fill="#fff" stroke="#252525" stroke-width="1.6" />
+<text x="816" y="120" font-size="22" font-weight="700" fill="#151515" text-anchor="middle">Go Controller</text>
+<text x="816" y="146" font-size="18" font-weight="400" fill="#484848" text-anchor="middle">Task API + operator</text>
+<path d="M241 124H340" stroke="#252525" stroke-width="2" fill="none" marker-end="url(#f1-tip)"/>
+<text x="290" y="113" font-size="17" font-weight="400" fill="#181818" text-anchor="middle">event</text>
+<path d="M605 124H698" stroke="#252525" stroke-width="2" fill="none" marker-end="url(#f1-tip)"/>
+<text x="651" y="113" font-size="17" font-weight="400" fill="#181818" text-anchor="middle">submit</text>
+<rect x="26" y="225" width="215" height="72" fill="#fff" stroke="#252525" stroke-width="1.6" />
+<text x="133.5" y="257" font-size="22" font-weight="700" fill="#151515" text-anchor="middle">Homeserver</text>
+<text x="133.5" y="283" font-size="18" font-weight="400" fill="#484848" text-anchor="middle">room history</text>
+<rect x="340" y="225" width="265" height="72" fill="#fff" stroke="#252525" stroke-width="1.6" />
+<text x="472.5" y="257" font-size="22" font-weight="700" fill="#151515" text-anchor="middle">Object storage</text>
+<text x="472.5" y="283" font-size="18" font-weight="400" fill="#484848" text-anchor="middle">task state / artifacts</text>
+<rect x="698" y="225" width="236" height="72" fill="#fff" stroke="#252525" stroke-width="1.6" />
+<text x="816" y="257" font-size="22" font-weight="700" fill="#151515" text-anchor="middle">Resource API</text>
+<text x="816" y="283" font-size="18" font-weight="400" fill="#484848" text-anchor="middle">Worker / Team</text>
+<path d="M134 162V225" stroke="#252525" stroke-width="2" fill="none" marker-end="url(#f1-tip)"/>
+<path d="M816 162V225" stroke="#252525" stroke-width="2" fill="none" marker-end="url(#f1-tip)"/>
+<path d="M749 162V193H473V225" stroke="#252525" stroke-width="2" fill="none" marker-end="url(#f1-tip)"/>
+<text x="620" y="185" font-size="17" font-weight="400" fill="#181818" text-anchor="middle">commit</text>
+<text x="866" y="199" font-size="16" font-weight="400" fill="#181818" text-anchor="middle">reconcile</text>
+<path d="M26 337H934" stroke="#a9a9a9" stroke-width="2" fill="none"/>
+<rect x="26" y="364" width="38" height="32" fill="#191919" stroke="#222" stroke-width="1.6" />
+<text x="45" y="387" font-size="19" font-weight="700" fill="white" text-anchor="middle">B</text>
+<text x="80" y="388" font-size="23" font-weight="700" fill="#171717" text-anchor="start">AgentScope 2  /  Agent Service</text>
+<rect x="26" y="425" width="215" height="76" fill="#fff" stroke="#252525" stroke-width="1.6" />
+<text x="133.5" y="459" font-size="22" font-weight="700" fill="#151515" text-anchor="middle">FastAPI</text>
+<text x="133.5" y="485" font-size="18" font-weight="400" fill="#484848" text-anchor="middle">chat / session</text>
+<rect x="340" y="425" width="265" height="76" fill="#191919" stroke="#252525" stroke-width="1.6" />
+<text x="472.5" y="459" font-size="22" font-weight="700" fill="white" text-anchor="middle">Agent</text>
+<text x="472.5" y="485" font-size="18" font-weight="400" fill="#eee" text-anchor="middle">model + tool loop</text>
+<rect x="698" y="425" width="236" height="76" fill="#fff" stroke="#252525" stroke-width="1.6" />
+<text x="816" y="459" font-size="22" font-weight="700" fill="#151515" text-anchor="middle">Workspace</text>
+<text x="816" y="485" font-size="18" font-weight="400" fill="#484848" text-anchor="middle">tool execution</text>
+<path d="M241 463H340" stroke="#252525" stroke-width="2" fill="none" marker-end="url(#f1-tip)"/>
+<text x="290" y="451" font-size="17" font-weight="400" fill="#181818" text-anchor="middle">reply</text>
+<path d="M605 463H698" stroke="#252525" stroke-width="2" fill="none" marker-end="url(#f1-tip)"/>
+<text x="651" y="451" font-size="17" font-weight="400" fill="#181818" text-anchor="middle">tool</text>
+<rect x="26" y="582" width="215" height="72" fill="#fff" stroke="#252525" stroke-width="1.6" />
+<text x="133.5" y="614" font-size="22" font-weight="700" fill="#151515" text-anchor="middle">Storage</text>
+<text x="133.5" y="640" font-size="18" font-weight="400" fill="#484848" text-anchor="middle">agent / session</text>
+<rect x="340" y="582" width="265" height="72" fill="#fff" stroke="#252525" stroke-width="1.6" />
+<text x="472.5" y="614" font-size="22" font-weight="700" fill="#151515" text-anchor="middle">Message bus</text>
+<text x="472.5" y="640" font-size="18" font-weight="400" fill="#484848" text-anchor="middle">inbox / wakeup</text>
+<rect x="698" y="582" width="236" height="72" fill="#fff" stroke="#252525" stroke-width="1.6" />
+<text x="816" y="614" font-size="22" font-weight="700" fill="#151515" text-anchor="middle">Backend</text>
+<text x="816" y="640" font-size="18" font-weight="400" fill="#484848" text-anchor="middle">local / K8s / cloud</text>
+<path d="M134 501V582" stroke="#252525" stroke-width="2" fill="none" marker-end="url(#f1-tip)"/>
+<path d="M473 501V582" stroke="#252525" stroke-width="2" fill="none" marker-end="url(#f1-tip)"/>
+<path d="M816 501V582" stroke="#252525" stroke-width="2" fill="none" marker-end="url(#f1-tip)"/>
+<text x="194" y="546" font-size="17" font-weight="400" fill="#181818" text-anchor="middle">save</text>
+<text x="545" y="546" font-size="17" font-weight="400" fill="#181818" text-anchor="middle">TeamSay</text>
+<text x="863" y="546" font-size="17" font-weight="400" fill="#181818" text-anchor="middle">exec</text>
+</g>
+</svg>
+<figcaption>图 1　箭头标出关键调用和写入，省略返回路径。上半张图的深色块是独立运行的 Worker，下半张是应用里的 Agent。下半张画的是完整服务，直接在 Python 里调用一个 Agent 可以省掉服务层。</figcaption></figure>
+<h3>AgentTeams 把一个成员拆成三种身份</h3>
+<p>先看谁长期存在。<a href="https://github.com/agentscope-ai/AgentTeams/blob/192d1b8215bebdbb2b741c95d63a0631a41eb482/docs/design/architecture.md#L7-L15">Go Controller</a> 维护 Human、Manager、Team、Worker 等资源。Human 经 Matrix 提出需求，Manager 可以把需求交给 Leader，Leader 规划节点，Worker 接单执行。这里的 Leader 是任务里的职责。把它换成另一个模型，既不会自动换掉 Worker 的资源身份，也不会替换任务记录。</p>
+<p>再看谁在运行。Worker 是受管成员，<code>spec.runtime</code> 选择运行它的 harness。这里说的 harness 包括模型调用循环、工具注册、会话保存和恢复。OpenClaw、Hermes 或 Codex 可以用不同办法完成这些事。<a href="https://github.com/agentscope-ai/AgentTeams/blob/192d1b8215bebdbb2b741c95d63a0631a41eb482/docs/design/harness-integration-guide.md#L32-L58">原生适配层</a> 负责把各自的工具、房间事件和身份接到公共任务协议上。</p>
+<p>最后看谁有权提交这次结果。同一 Worker 重启后可能换了进程。<a href="https://github.com/agentscope-ai/AgentTeams/blob/192d1b8215bebdbb2b741c95d63a0631a41eb482/agentteams-controller/internal/server/task_submit.go#L183-L211">提交代码</a> 把团队、任务、执行代次、进程、实例和内容摘要一起用于生成提交标识。<a href="https://github.com/agentscope-ai/AgentTeams/blob/192d1b8215bebdbb2b741c95d63a0631a41eb482/agentteams-controller/internal/server/task_submit.go#L77-L118">重试分支</a> 还会核对已有提交与当前执行身份。只拿一个 Worker 名字去重，会把前后两次执行混在一起。</p>
+<p>这解释了为什么排障要分开读<a href="https://github.com/agentscope-ai/AgentTeams/blob/192d1b8215bebdbb2b741c95d63a0631a41eb482/docs/design/state-and-storage-layers.md#L9-L50">三份记录</a>。Matrix 保存房间时间线。对象存储里有任务元数据、产物和投递记录。Controller 的资源层保存期望配置与状态。房间里能看到回复，只能证明这条回复出现过。要回答“C 到底该不该开工”，我得读任务图。</p>
+<h3>AgentScope 从一次回复往外长</h3>
+<p>我可以直接构造 <a href="https://github.com/agentscope-ai/agentscope/blob/d1ad690f6285a94640c45546442d723d15b535f4/src/agentscope/agent/_agent.py#L137-L253">Agent</a>，传入模型、Toolkit、ReAct 配置和中间件。一次 <code>reply_stream</code> 把推理、行动和回复暴露为事件。要在调用工具前加确认、控制上下文压缩或改变模型调用策略，改动可以落在这次循环里。把同样的需求放到 AgentTeams，我得先确认具体 harness 提供哪个钩子，Controller 并不替它执行每一轮推理。</p>
+<p>如果要把它做成产品，<a href="https://github.com/agentscope-ai/agentscope/blob/d1ad690f6285a94640c45546442d723d15b535f4/src/agentscope/app/_app.py#L119-L140">create_app</a> 显式接收三个独立依赖。Storage 读写 Agent 和会话，MessageBus 负责跨会话送信，WorkspaceManager 决定工具在哪儿运行。可以用 <a href="https://github.com/agentscope-ai/agentscope/blob/d1ad690f6285a94640c45546442d723d15b535f4/src/agentscope/app/storage/__init__.py">Redis 或 SQL 存储</a>，搭配<a href="https://github.com/agentscope-ai/agentscope/blob/d1ad690f6285a94640c45546442d723d15b535f4/src/agentscope/app/message_bus/__init__.py">进程内或 Redis 消息总线</a>。把会话存进 SQL 后再横向扩容，仍要单独解决不同进程怎样唤醒对方。</p>
+<p>因此，两边都出现了 Kubernetes、存储和消息系统，落点却不同。AgentTeams 把成员当作要持续管理的运行实体。AgentScope 允许我把一个会话、一条消息和一个工作区拆开配置。这个区别到了文件交接时最明显。</p>
+</section><section id="handoff"><div class="label">02 / HANDOFF</div><h2>一次交接，三种完成条件</h2>
+<figure><svg xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="f2-title f2-desc" width="960" height="658" viewBox="0 0 960 658">
+<title id="f2-title">Three meanings of a completed delegation</title>
+<desc id="f2-desc">A 完成后，AgentTeams 可以派发 C，TeamPipeline 把结果交还 Leader，TeamSay 把提示送入指定会话。</desc>
+<defs><marker id="f2-tip" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#252525"/></marker></defs>
+<rect width="960" height="658" fill="white"/>
+<g font-family="Arial, Helvetica, sans-serif">
+<rect x="26" y="25" width="38" height="32" fill="#191919" stroke="#222" stroke-width="1.6" />
+<text x="45" y="48" font-size="19" font-weight="700" fill="white" text-anchor="middle">1</text>
+<text x="80" y="49" font-size="23" font-weight="700" fill="#171717" text-anchor="start">AgentTeams  /  A → C</text>
+<rect x="26" y="91" width="209" height="74" fill="#fff" stroke="#252525" stroke-width="1.6" />
+<text x="130.5" y="124" font-size="22" font-weight="700" fill="#151515" text-anchor="middle">Worker A</text>
+<text x="130.5" y="150" font-size="18" font-weight="400" fill="#484848" text-anchor="middle">submit</text>
+<rect x="337" y="91" width="286" height="74" fill="#191919" stroke="#252525" stroke-width="1.6" />
+<text x="480" y="124" font-size="22" font-weight="700" fill="white" text-anchor="middle">Controller</text>
+<text x="480" y="150" font-size="18" font-weight="400" fill="#eee" text-anchor="middle">task_handoff</text>
+<rect x="725" y="91" width="209" height="74" fill="#fff" stroke="#252525" stroke-width="1.6" />
+<text x="829.5" y="124" font-size="22" font-weight="700" fill="#151515" text-anchor="middle">Worker C</text>
+<text x="829.5" y="150" font-size="18" font-weight="400" fill="#484848" text-anchor="middle">assigned</text>
+<path d="M235 128H337" stroke="#252525" stroke-width="2" fill="none" marker-end="url(#f2-tip)"/>
+<path d="M623 128H725" stroke="#252525" stroke-width="2" fill="none" marker-end="url(#f2-tip)"/>
+<text x="286" y="117" font-size="17" font-weight="400" fill="#181818" text-anchor="middle">result</text>
+<text x="674" y="117" font-size="17" font-weight="400" fill="#181818" text-anchor="middle">notify</text>
+<text x="480" y="197" font-size="19" font-weight="700" fill="#181818" text-anchor="middle">submission_id  ·  notifyTxn</text>
+<path d="M26 220H934" stroke="#aaa" stroke-width="2" fill="none"/>
+<rect x="26" y="246" width="38" height="32" fill="#191919" stroke="#222" stroke-width="1.6" />
+<text x="45" y="269" font-size="19" font-weight="700" fill="white" text-anchor="middle">2</text>
+<text x="80" y="270" font-size="23" font-weight="700" fill="#171717" text-anchor="start">AgentScope  /  TeamPipeline</text>
+<rect x="26" y="309" width="209" height="74" fill="#fff" stroke="#252525" stroke-width="1.6" />
+<text x="130.5" y="342" font-size="22" font-weight="700" fill="#151515" text-anchor="middle">Leader</text>
+<text x="130.5" y="368" font-size="18" font-weight="400" fill="#484848" text-anchor="middle">TeamAssign</text>
+<rect x="337" y="309" width="286" height="74" fill="#fff" stroke="#252525" stroke-width="1.6" />
+<text x="480" y="342" font-size="22" font-weight="700" fill="#151515" text-anchor="middle">Member</text>
+<text x="480" y="368" font-size="18" font-weight="400" fill="#484848" text-anchor="middle">reply_stream</text>
+<rect x="725" y="309" width="209" height="74" fill="#191919" stroke="#252525" stroke-width="1.6" />
+<text x="829.5" y="342" font-size="22" font-weight="700" fill="white" text-anchor="middle">Leader</text>
+<text x="829.5" y="368" font-size="18" font-weight="400" fill="#eee" text-anchor="middle">ToolResultBlock</text>
+<path d="M235 346H337" stroke="#252525" stroke-width="2" fill="none" marker-end="url(#f2-tip)"/>
+<path d="M623 346H725" stroke="#252525" stroke-width="2" fill="none" marker-end="url(#f2-tip)"/>
+<text x="286" y="335" font-size="17" font-weight="400" fill="#181818" text-anchor="middle">prompt</text>
+<text x="674" y="335" font-size="17" font-weight="400" fill="#181818" text-anchor="middle">reply</text>
+<text x="480" y="415" font-size="19" font-weight="700" fill="#181818" text-anchor="middle">member context  →  final reply  →  leader context</text>
+<path d="M26 439H934" stroke="#aaa" stroke-width="2" fill="none"/>
+<rect x="26" y="465" width="38" height="32" fill="#191919" stroke="#222" stroke-width="1.6" />
+<text x="45" y="488" font-size="19" font-weight="700" fill="white" text-anchor="middle">3</text>
+<text x="80" y="489" font-size="23" font-weight="700" fill="#171717" text-anchor="start">AgentScope  /  Agent Service</text>
+<rect x="26" y="525" width="209" height="74" fill="#fff" stroke="#252525" stroke-width="1.6" />
+<text x="130.5" y="558" font-size="22" font-weight="700" fill="#151515" text-anchor="middle">Member</text>
+<text x="130.5" y="584" font-size="18" font-weight="400" fill="#484848" text-anchor="middle">TeamSay</text>
+<rect x="337" y="525" width="286" height="74" fill="#191919" stroke="#252525" stroke-width="1.6" />
+<text x="480" y="558" font-size="22" font-weight="700" fill="white" text-anchor="middle">Inbox</text>
+<text x="480" y="584" font-size="18" font-weight="400" fill="#eee" text-anchor="middle">HintBlock + wakeup</text>
+<rect x="725" y="525" width="209" height="74" fill="#fff" stroke="#252525" stroke-width="1.6" />
+<text x="829.5" y="558" font-size="22" font-weight="700" fill="#151515" text-anchor="middle">Recipient</text>
+<text x="829.5" y="584" font-size="18" font-weight="400" fill="#484848" text-anchor="middle">on_reasoning</text>
+<path d="M235 562H337" stroke="#252525" stroke-width="2" fill="none" marker-end="url(#f2-tip)"/>
+<path d="M623 562H725" stroke="#252525" stroke-width="2" fill="none" marker-end="url(#f2-tip)"/>
+<text x="286" y="551" font-size="17" font-weight="400" fill="#181818" text-anchor="middle">route</text>
+<text x="674" y="551" font-size="17" font-weight="400" fill="#181818" text-anchor="middle">drain</text>
+<text x="480" y="635" font-size="19" font-weight="700" fill="#181818" text-anchor="middle">agent_id  ·  session_id</text>
+</g>
+</svg>
+<figcaption>图 2　黑框标出这一跳可以查到的事实。我用 <a href="https://github.com/agentscope-ai/AgentTeams/blob/192d1b8215bebdbb2b741c95d63a0631a41eb482/agentteams-controller/internal/server/task_handoff_test.go#L125-L170">AgentTeams 测试里现成的 A 和 C</a> 追第一条路径，另外两条按各自的实现对照。三者没有跑同一个模型负载。</figcaption></figure>
+<h3>01　AgentTeams 支持跳过一次 Leader 往返</h3>
+<p>普通单团队需求用<a href="https://github.com/agentscope-ai/AgentTeams/blob/192d1b8215bebdbb2b741c95d63a0631a41eb482/docs/design/task-api-coordination.md#L1-L14">主任务和执行任务</a>表达。主任务保存原始请求和计划，<code>depends_on</code> 控制执行顺序。测试给 C 的要求是独立验证 A。A 交完实现，C 的验证才刚开始。如果系统在这里替 Leader 写一个“已验收”，就提前回答了本来要交给 C 的问题。</p>
+<p><a href="https://github.com/agentscope-ai/AgentTeams/blob/192d1b8215bebdbb2b741c95d63a0631a41eb482/agentteams-controller/internal/server/task_handoff.go#L43-L87">准入判断</a> 先查任务是否属于仍在执行的计划。旧任务和需要显式人工审批的 <code>r1</code> 节点不走直交。符合条件且提交成功时，<a href="https://github.com/agentscope-ai/AgentTeams/blob/192d1b8215bebdbb2b741c95d63a0631a41eb482/agentteams-controller/internal/server/task_submit.go#L183-L211">SubmitTask</a> 固定这一次提交，把节点标为 <code>completed</code>，写入 <code>task_handoff</code>，再把结果投影回主任务并触发就绪节点的派发。</p>
+<p>我跑的 Go 测试又检查了三件事。C 的指派通知以 A 的 Worker 身份发出。主任务记下的是同一个 <code>submission_id</code>。恢复通知连续执行两次，C 的 <code>notifyTxn</code> 没变。这些断言覆盖了派发记录和重放，无法证明远端 Matrix 客户端已经收到消息，更不能证明 C 验证通过。</p>
+<p>需要人工或 Leader 作决定时，<a href="https://github.com/agentscope-ai/AgentTeams/blob/192d1b8215bebdbb2b741c95d63a0631a41eb482/agentteams-controller/internal/server/task_review.go#L135-L159">评审接口</a> 要核对具体的 <code>submissionId</code>。最后由 Leader 完成主任务。这里要区分节点交付、某次提交的评审和整个请求的最终交付。把三者汇总成一个成功率，会掩盖最值得排查的那一段。</p>
+<h3>02　TeamPipeline 把委派当成一次工具调用</h3>
+<p>在 <a href="https://github.com/agentscope-ai/agentscope/blob/d1ad690f6285a94640c45546442d723d15b535f4/src/agentscope/pipeline/_team_pipeline.py#L113-L150">TeamPipeline</a> 中，Leader 调用 <code>TeamAssign</code>，成员在自己的上下文里运行。Leader 收到最终回复，成员的中间工具轨迹留在成员侧。若想让 C 接着核查 A，Leader 要把 A 的结论或可读的产物位置带进下一次指派。这个 Pipeline 没有成员间的直接交接通道。</p>
+<p><a href="https://github.com/agentscope-ai/agentscope/blob/d1ad690f6285a94640c45546442d723d15b535f4/src/agentscope/pipeline/_team_pipeline.py#L303-L432">调度器</a> 按成员分组。不同成员同轮可并发，同一成员的多次调用依次执行，结果按调用顺序回填。把相互依赖的 A 和 C 一次性发给两个成员，即使输出排得整整齐齐，C 也可能先跑。<strong>结果顺序不能充当执行依赖。</strong></p>
+<p>还有一个容易漏掉的默认值。<code>reset_members=True</code> 在 Leader 这次回复结束后清空成员上下文。同一轮可以追问，下一轮若要引用 A 的上一次判断，就要主动保存它。需要的是反复执行和验证同一目标时，也可以直接看 <a href="https://github.com/agentscope-ai/agentscope/blob/d1ad690f6285a94640c45546442d723d15b535f4/src/agentscope/pipeline/_goal_pipeline.py#L65-L93">GoalPipeline</a>。</p>
+<h3>03　Agent Service 允许直接送信</h3>
+<p><a href="https://github.com/agentscope-ai/agentscope/blob/d1ad690f6285a94640c45546442d723d15b535f4/src/agentscope/app/_tool/_team_say.py#L221-L302">TeamSay</a> 先把成员名解析成 Agent 和会话，再把 <code>HintBlock</code> 写入收件箱并发出唤醒。定向发送只找目标，广播排除自己。<a href="https://github.com/agentscope-ai/agentscope/blob/d1ad690f6285a94640c45546442d723d15b535f4/src/agentscope/app/middleware/_inbox_middleware.py#L1-L60">InboxMiddleware</a> 在推理开始前取出提示，放进接收方的上下文。发送方拿到的是收件人数。</p>
+<p>我会用它交换线索、询问进度。要把它用于必须验收的交付，我还会保存任务 ID、产物版本和接收方的明确决定。否则“已送达一人”既可能意味着对方还没开始推理，也可能意味着对方已经看过但不同意。</p>
+</section><section id="harness"><div class="label">03 / HARNESS</div><h2>异构 harness 能协作到哪一步？</h2>
+<p><strong>能，但先分清换模型、换成员、换运行时三件事。</strong> 两个 Agent 使用不同模型，仍可能共享同一套 Python 推理循环。两个 Worker 使用不同 harness，就连会话文件、工具事件和中断方式都可能不同。</p>
+<table class="matrix"><caption>01 / 角色、运行时与工具</caption><thead><tr><th scope="col">选择层次</th><th scope="col">AgentTeams</th><th scope="col">AgentScope 2.x</th></tr></thead><tbody><tr><th scope="row">谁在协作</th><td data-label="AgentTeams">Human、Manager、Leader、Worker。外部成员也有单独的角色约束。</td><td data-label="AgentScope 2.x">本地 Agent、实时语音 RealtimeAgent、远端客户端 A2AAgent。三者接口能力不同。</td></tr>
+<tr><th scope="row">谁执行循环</th><td data-label="AgentTeams">为受管成员选原生 harness，适配器接公共任务工具。</td><td data-label="AgentScope 2.x">本地 Agent 执行 ReAct，应用可定制模型、工具和中间件。远端循环由对方服务负责。</td></tr>
+<tr><th scope="row">怎么加入团队</th><td data-label="AgentTeams">注册 Worker，绑定团队身份、房间路由和任务工具。</td><td data-label="AgentScope 2.x">Pipeline 接受本地 Agent。服务可以创建成员或邀请已有 Agent。</td></tr>
+<tr><th scope="row">怎么调用外部能力</th><td data-label="AgentTeams">成员可以调用 MCP 工具，也可以按策略委托编码 CLI。</td><td data-label="AgentScope 2.x">工具用 Toolkit 或 MCP 接入。远程 Agent 可经 A2A 适配，仍要定义任务映射。</td></tr></tbody></table>
+<p>我把 AgentTeams 的<a href="https://github.com/agentscope-ai/AgentTeams/blob/192d1b8215bebdbb2b741c95d63a0631a41eb482/agentteams-controller/internal/backend/interface.go#L35-L80">运行时校验</a>和<a href="https://github.com/agentscope-ai/AgentTeams/blob/192d1b8215bebdbb2b741c95d63a0631a41eb482/helm/agentteams/values.yaml#L335-L365">镜像配置</a>放在一起看。Core 识别 QwenPaw、CoPaw、OpenClaw、Hermes、OpenHuman、DeepSeek Harness、Codex、Claude Code、OpenCode 和 Qoder 十个名字。这个集合只说明配置能通过名字检查。<a href="https://github.com/agentscope-ai/AgentTeams/blob/192d1b8215bebdbb2b741c95d63a0631a41eb482/docs/development/opencode-harness.md#L1-L10">OpenCode</a> 标为候选，<a href="https://github.com/agentscope-ai/AgentTeams/blob/192d1b8215bebdbb2b741c95d63a0631a41eb482/docs/design/qoder-harness.md#L1-L11">Qoder</a> 标为实验性。自主巡检函数也只列出其中六种。</p>
+<p>因此，Codex 和 Claude Code 可以作为异构组合的候选。要让它们以独立成员协作，双方要分别实现<a href="https://github.com/agentscope-ai/AgentTeams/blob/192d1b8215bebdbb2b741c95d63a0631a41eb482/docs/design/harness-integration-guide.md#L148-L175">原生任务工具契约</a>。Leader 按节点委派，Worker 用 <code>begin</code> 接单，在指定工作区交付，再用 <code>submit</code> 登记结果。<a href="https://github.com/agentscope-ai/AgentTeams/blob/192d1b8215bebdbb2b741c95d63a0631a41eb482/docs/design/harness-integration-guide.md#L285-L300">下游拿到</a>的是任务与提交标识、简短结论、可验证的文件引用。它不需要解析上一家的完整对话。</p>
+<p>只要调用一次 Claude Code，还有成本更低的<a href="https://github.com/agentscope-ai/AgentTeams/blob/192d1b8215bebdbb2b741c95d63a0631a41eb482/manager/agent/worker-skills/coding-cli/SKILL.md#L1-L23">编码 CLI 委托</a>。这种模式下任务责任仍在原成员。要把 Pi 或 CFuse 变成有独立身份、能领任务和恢复的 Worker，我在这个版本的内置名单里没找到对应项。可以评估<a href="https://github.com/agentscope-ai/AgentTeams/blob/192d1b8215bebdbb2b741c95d63a0631a41eb482/plugins/teamharness/prompts/agent/remote-member.md">外部成员</a>或新适配器，但要单独验证接单、文件交付和取消。</p>
+<p>AgentScope 还有一道我实际碰到的类型边界。<a href="https://github.com/agentscope-ai/agentscope/blob/d1ad690f6285a94640c45546442d723d15b535f4/src/agentscope/agent/_a2a_agent.py#L200-L216">A2AAgent</a> 能调用远端，保存 <code>context_id</code> 和待续的 <code>task_id</code>。但 <a href="https://github.com/agentscope-ai/agentscope/blob/d1ad690f6285a94640c45546442d723d15b535f4/src/agentscope/pipeline/_team_pipeline.py#L39-L49">TeamMember.agent</a> 声明的是本地 <code>Agent</code>。我跳过构造函数，分别把两种类型的空实例交给同一个校验器。本地类型通过，远端类型报 <code>is_instance_of</code>。这一步没有发网络请求，验证的只是能否直接放进成员槽位。</p>
+<p>我会让本地 Agent 用工具调用远端适配器，自己处理任务续接、取消和产物回传。<a href="https://github.com/agentscope-ai/agentscope/blob/d1ad690f6285a94640c45546442d723d15b535f4/tests/a2a_agent_test.py#L706-L765">远程任务等待输入的测试</a> 能验证 A2A 会话继续。它无法替我证明一个任意 CLI 已经支持 A2A，也没有验证 Codex 和 Claude Code 双向跑通。</p>
+</section><section id="sandbox"><div class="label">04 / SANDBOX</div><h2>Cloud Sandbox 到底包住了什么？</h2>
+<figure><svg xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="f3-title f3-desc" width="960" height="660" viewBox="0 0 960 660">
+<title id="f3-title">Worker provisioning and tool workspaces</title>
+<desc id="f3-desc">AgentTeams 的开源启动入口没有登记 sandbox 后端。AgentScope 先检查 workspace_id 对应的实例能否复用，再查找或创建远端沙箱。</desc>
+<defs><marker id="f3-tip" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#252525"/></marker></defs>
+<rect width="960" height="660" fill="white"/>
+<g font-family="Arial, Helvetica, sans-serif">
+<rect x="26" y="21" width="38" height="32" fill="#191919" stroke="#222" stroke-width="1.6" />
+<text x="45" y="44" font-size="19" font-weight="700" fill="white" text-anchor="middle">A</text>
+<text x="80" y="45" font-size="23" font-weight="700" fill="#171717" text-anchor="start">AgentTeams  /  buildWorkerBackends</text>
+<rect x="26" y="119" width="246" height="78" fill="#fff" stroke="#252525" stroke-width="1.6" />
+<text x="149" y="154" font-size="22" font-weight="700" fill="#151515" text-anchor="middle">Worker</text>
+<text x="149" y="180" font-size="18" font-weight="400" fill="#484848" text-anchor="middle">spec.runtime / image</text>
+<rect x="363" y="83" width="213" height="56" fill="#fff" stroke="#252525" stroke-width="1.6" />
+<text x="469.5" y="118" font-size="22" font-weight="700" fill="#151515" text-anchor="middle">embedded</text>
+<rect x="363" y="154" width="213" height="56" fill="#fff" stroke="#252525" stroke-width="1.6" />
+<text x="469.5" y="189" font-size="22" font-weight="700" fill="#151515" text-anchor="middle">incluster + k8s</text>
+<rect x="363" y="225" width="213" height="56" fill="#fff" stroke="#252525" stroke-width="1.6" />
+<text x="469.5" y="260" font-size="22" font-weight="700" fill="#151515" text-anchor="middle">sandbox</text>
+<path d="M272 158H310V111H363" stroke="#252525" stroke-width="2" fill="none" marker-end="url(#f3-tip)"/>
+<path d="M310 158V182H363" stroke="#252525" stroke-width="2" fill="none" marker-end="url(#f3-tip)"/>
+<path d="M310 182V253H363" stroke="#252525" stroke-width="2" fill="none" marker-end="url(#f3-tip)"/>
+<rect x="694" y="83" width="240" height="56" fill="#fff" stroke="#252525" stroke-width="1.6" />
+<text x="814" y="118" font-size="22" font-weight="700" fill="#151515" text-anchor="middle">Docker</text>
+<rect x="694" y="154" width="240" height="56" fill="#fff" stroke="#252525" stroke-width="1.6" />
+<text x="814" y="189" font-size="22" font-weight="700" fill="#151515" text-anchor="middle">Kubernetes Pod</text>
+<path d="M576 111H694" stroke="#252525" stroke-width="2" fill="none" marker-end="url(#f3-tip)"/>
+<path d="M576 182H694" stroke="#252525" stroke-width="2" fill="none" marker-end="url(#f3-tip)"/>
+<path d="M576 253H655M655 239V267" stroke="#252525" stroke-width="2" fill="none"/>
+<rect x="694" y="225" width="240" height="56" fill="#fff" stroke="#252525" stroke-width="1.6" stroke-dasharray="7 5"/>
+<text x="814" y="260" font-size="22" font-weight="700" fill="#151515" text-anchor="middle">SandboxClaim</text>
+<text x="502" y="311" font-size="18" font-weight="700" fill="#181818" text-anchor="middle">WARN  /  0 registered</text>
+<path d="M26 334H934" stroke="#aaa" stroke-width="2" fill="none"/>
+<rect x="26" y="357" width="38" height="32" fill="#191919" stroke="#222" stroke-width="1.6" />
+<text x="45" y="380" font-size="19" font-weight="700" fill="white" text-anchor="middle">B</text>
+<text x="80" y="381" font-size="23" font-weight="700" fill="#171717" text-anchor="start">AgentScope  /  OpenSandboxWorkspaceManager</text>
+<rect x="26" y="430" width="246" height="74" fill="#fff" stroke="#252525" stroke-width="1.6" />
+<text x="149" y="463" font-size="22" font-weight="700" fill="#151515" text-anchor="middle">workspace_id</text>
+<text x="149" y="489" font-size="18" font-weight="400" fill="#484848" text-anchor="middle">get_workspace</text>
+<rect x="363" y="430" width="213" height="74" fill="#fff" stroke="#252525" stroke-width="1.6" />
+<text x="469.5" y="463" font-size="22" font-weight="700" fill="#151515" text-anchor="middle">Cache</text>
+<text x="469.5" y="489" font-size="18" font-weight="400" fill="#484848" text-anchor="middle">prepare_for_reuse</text>
+<rect x="694" y="430" width="240" height="74" fill="#191919" stroke="#252525" stroke-width="1.6" />
+<text x="814" y="463" font-size="22" font-weight="700" fill="white" text-anchor="middle">Workspace</text>
+<text x="814" y="489" font-size="18" font-weight="400" fill="#eee" text-anchor="middle">commands.run</text>
+<path d="M272 467H363" stroke="#252525" stroke-width="2" fill="none" marker-end="url(#f3-tip)"/>
+<path d="M576 467H694" stroke="#252525" stroke-width="2" fill="none" marker-end="url(#f3-tip)"/>
+<text x="635" y="455" font-size="18" font-weight="400" fill="#181818" text-anchor="middle">valid</text>
+<rect x="363" y="555" width="213" height="74" fill="#fff" stroke="#252525" stroke-width="1.6" />
+<text x="469.5" y="588" font-size="22" font-weight="700" fill="#151515" text-anchor="middle">Metadata</text>
+<text x="469.5" y="614" font-size="18" font-weight="400" fill="#484848" text-anchor="middle">workspace.id</text>
+<rect x="694" y="555" width="240" height="74" fill="#fff" stroke="#252525" stroke-width="1.6" />
+<text x="814" y="588" font-size="22" font-weight="700" fill="#151515" text-anchor="middle">OpenSandbox</text>
+<text x="814" y="614" font-size="18" font-weight="400" fill="#484848" text-anchor="middle">connect / resume / create</text>
+<path d="M469 504V555" stroke="#252525" stroke-width="2" fill="none" marker-end="url(#f3-tip)"/>
+<text x="485" y="535" font-size="17" font-weight="400" fill="#333" text-anchor="start">miss / lost</text>
+<path d="M576 592H694" stroke="#252525" stroke-width="2" fill="none" marker-end="url(#f3-tip)"/>
+<path d="M814 555V504" stroke="#252525" stroke-width="2" fill="none" marker-end="url(#f3-tip)"/>
+<text x="635" y="580" font-size="17" font-weight="400" fill="#181818" text-anchor="middle">lookup</text>
+</g>
+</svg>
+<figcaption>图 3　上面的竖杠表示注册到此为止，虚线框是仓库里另有实现的能力。下面的箭头表示一次工作区请求。两条路径里的 sandbox 连资源单位都不相同。</figcaption></figure>
+<h3>把一整个 Worker 放在哪里</h3>
+<p>AgentTeams 的开源入口在 embedded 模式下登记 Docker。集群内没有显式配置时，默认走 Kubernetes。<a href="https://github.com/agentscope-ai/AgentTeams/blob/192d1b8215bebdbb2b741c95d63a0631a41eb482/agentteams-controller/internal/backend/kubernetes.go#L222-L408">K8sBackend.Create</a> 为成员准备镜像并创建 Pod。此时被调度的是带着原生运行时的成员。一个 Worker 执行多次工具调用，不等于每次调用都会拿到一台新沙箱。</p>
+<p>仓库里还有一条很完整的<a href="https://github.com/agentscope-ai/AgentTeams/blob/192d1b8215bebdbb2b741c95d63a0631a41eb482/agentteams-controller/internal/backend/sandbox.go#L221-L248">沙箱创建路径</a>。它准备 SandboxSet，把镜像和动态卷信息放进 SandboxClaim，再交给插件。只读到这里，我会把它列进可选后端。于是我用两种方式拿这个后端。</p>
+<table class="matrix"><caption>02 / 同一提交的两条入口</caption><thead><tr><th scope="col">入口</th><th scope="col">保持不变的代码版本</th><th scope="col">观察结果</th></tr></thead><tbody><tr><th scope="row">直接构造 SandboxBackend，接入 fake 插件</th><td data-label="保持不变的代码版本">192d1b82</td><td data-label="观察结果">创建路径通过，插件收到 SandboxClaim。</td></tr>
+<tr><th scope="row">调用 buildWorkerBackends，指定 incluster 和 sandbox</th><td data-label="保持不变的代码版本">192d1b82</td><td data-label="观察结果">打印不支持的警告，注册后端数为 0。</td></tr></tbody></table>
+<p>两个测试同时通过。<a href="https://github.com/agentscope-ai/AgentTeams/blob/192d1b8215bebdbb2b741c95d63a0631a41eb482/agentteams-controller/internal/backend/sandbox_test.go#L410-L447">第一个</a>回答给定一个实例，它能否组织出 claim。<a href="https://github.com/agentscope-ai/AgentTeams/blob/192d1b8215bebdbb2b741c95d63a0631a41eb482/agentteams-controller/internal/app/app.go#L1034-L1063">第二个</a>回答用这份开源程序启动时，谁会把实例交给 Controller。因此我会按 Docker 或 Kubernetes 的部署方式估算 AgentTeams 成本。需要按任务分配云沙箱，必须另外核验提供方、接线方式和回收策略。</p>
+<h3>把工具放在哪里，文件又跟着谁走</h3>
+<p>AgentScope 提供的 <a href="https://github.com/agentscope-ai/agentscope/blob/d1ad690f6285a94640c45546442d723d15b535f4/src/agentscope/workspace/__init__.py">Workspace 实现</a> 包括本地目录、Docker、Bubblewrap、Apple Container、Kubernetes、E2B、Daytona 和 OpenSandbox。这里的隔离范围取决于具体后端和工具接线。以 OpenSandbox 为例，应用仍运行模型循环，走这个后端的命令通过 <a href="https://github.com/agentscope-ai/agentscope/blob/d1ad690f6285a94640c45546442d723d15b535f4/src/agentscope/workspace/_opensandbox/_opensandbox_backend.py#L94-L154">commands.run</a> 到远端执行。自己注册的任意 Python 函数不会因此自动搬进远端。</p>
+<p><a href="https://github.com/agentscope-ai/agentscope/blob/d1ad690f6285a94640c45546442d723d15b535f4/src/agentscope/app/workspace_manager/_opensandbox_workspace_manager.py#L53-L81">OpenSandboxWorkspaceManager</a> 默认按 Agent 分配工作区，具体 ID 由<a href="https://github.com/agentscope-ai/agentscope/blob/d1ad690f6285a94640c45546442d723d15b535f4/src/agentscope/app/workspace_manager/_base.py#L121-L186">隔离策略</a>或显式绑定决定。进入管理器后先按 <code>workspace_id</code> 加锁、查缓存并检查能否复用。未命中时，<a href="https://github.com/agentscope-ai/agentscope/blob/d1ad690f6285a94640c45546442d723d15b535f4/src/agentscope/workspace/_opensandbox/_opensandbox_workspace.py#L320-L403">远端查找</a> 用元数据找到运行中或暂停的沙箱，分别连接或恢复。找不到就新建。</p>
+<p>我把用户和 Agent 固定，只换会话、工作区和复用检查结果。测试保留真实的<a href="https://github.com/agentscope-ai/agentscope/blob/d1ad690f6285a94640c45546442d723d15b535f4/src/agentscope/app/workspace_manager/_opensandbox_workspace_manager.py#L247-L330">缓存与淘汰逻辑</a>，把远端构建函数换成返回带编号对象的替身。下面的编号从 0 开始，只代表进程里的对象。</p>
+<table class="probe"><caption>03 / 四次工作区请求</caption><thead><tr><th scope="col">会话</th><th scope="col">工作区</th><th scope="col">条件</th><th scope="col">返回对象</th><th scope="col">累计构建</th></tr></thead><tbody><tr><th scope="row">s1</th><td data-label="工作区">w1</td><td data-label="条件">首次请求</td><td data-label="返回对象">0</td><td data-label="累计构建">1</td></tr>
+<tr><th scope="row">s2</th><td data-label="工作区">w1</td><td data-label="条件">复用检查通过</td><td data-label="返回对象">0</td><td data-label="累计构建">1</td></tr>
+<tr><th scope="row">s2</th><td data-label="工作区">w2</td><td data-label="条件">只换工作区</td><td data-label="返回对象">1</td><td data-label="累计构建">2</td></tr>
+<tr><th scope="row">s1</th><td data-label="工作区">w1</td><td data-label="条件">复用检查失败</td><td data-label="返回对象">2</td><td data-label="累计构建">3</td></tr></tbody></table>
+<p>第二行和第四行值得一起看。换了会话，拿到的还是原对象。回到原会话和原工作区，旧对象却已经不能用了。这组数据只证明管理器选择了哪条分支。重新构建时仍可能接回同一个远端实例，必须再查沙箱 ID 和文件内容才能判定数据是否保留。</p>
+<p>正常关闭时，<a href="https://github.com/agentscope-ai/agentscope/blob/d1ad690f6285a94640c45546442d723d15b535f4/src/agentscope/workspace/_opensandbox/_opensandbox_workspace.py#L209-L227">OpenSandbox 尝试暂停</a>。<a href="https://github.com/agentscope-ai/agentscope/blob/d1ad690f6285a94640c45546442d723d15b535f4/src/agentscope/workspace/_k8s/_k8s_workspace.py#L1-L25">K8sWorkspace</a> 默认删除 Pod、保留 PVC。初始化失败还有单独的<a href="https://github.com/agentscope-ai/agentscope/blob/d1ad690f6285a94640c45546442d723d15b535f4/tests/workspace_manager_opensandbox_test.py#L80-L192">清理规则</a>，要区分刚创建的实例和原本就存在的实例。做成本估算时，我会分开记活跃计算、暂停保留和持久卷。只数在线 Agent 会漏掉后两项。</p>
+<h3>同一个团队里，一个文件路径有几种含义</h3>
+<p>这是我选型时最想先验证的一点。<a href="https://github.com/agentscope-ai/agentscope/blob/d1ad690f6285a94640c45546442d723d15b535f4/src/agentscope/app/_tool/_agent_create.py#L436-L451">AgentCreate</a> 创建独立的 Worker 会话，却把 Leader 的工作区 ID 写进新会话。这样交接文件很方便，也意味着两个成员可能同时改写同一路径。想要隔离，就不能只数会话。</p>
+<p><a href="https://github.com/agentscope-ai/agentscope/blob/d1ad690f6285a94640c45546442d723d15b535f4/src/agentscope/app/_tool/_agent_invite.py#L346-L377">AgentInvite</a> 则先查调用者名下该 Agent 的会话。<a href="https://github.com/agentscope-ai/agentscope/blob/d1ad690f6285a94640c45546442d723d15b535f4/tests/service_team_tools_test.py#L1479-L1496">同一所有者的测试</a>里，借来的会话不同，仍沿用被邀请者的工作区。<a href="https://github.com/agentscope-ai/agentscope/blob/d1ad690f6285a94640c45546442d723d15b535f4/tests/service_team_tools_test.py#L1583-L1602">跨所有者的测试</a>还专门确认没有借用对方的私有工作区。两个成员都收到了文件名，谁能打开它，取决于实际绑定。</p>
+<p>跨 harness 或跨租户时，我会交付带版本的产物引用、摘要和读取权限，让接收方按自己的身份读取并核验。共享工作目录适合一起编辑，冻结产物适合独立复核。要是 C 复核时 A 仍能改写原文件，就连“验收的是哪一版”都答不上来。</p>
+</section><section id="recovery"><div class="label">05 / RECOVERY</div><h2>如果运行到一半要换 harness</h2>
+<p>让两个不同的 Worker 同时工作，与让同一个 Worker 从 Codex 切到 Hermes，是两项验收。前者只需要约定交付物。后者还要回答旧进程是否停止、上一次副作用是否发生、谁有权继续提交。</p>
+<p>AgentTeams 的<a href="https://github.com/agentscope-ai/AgentTeams/blob/192d1b8215bebdbb2b741c95d63a0631a41eb482/docs/design/harness-recovery-boundaries.md#L10-L32">恢复契约</a>保留 Worker 身份与任务 ID。目标 harness 读取公共配置、已完成步骤、剩余工作和产物。私有对话只是有条件复用的缓存。<a href="https://github.com/agentscope-ai/AgentTeams/blob/192d1b8215bebdbb2b741c95d63a0631a41eb482/docs/design/member-runtime-config-contract.md#L119-L132">配置代次、执行代次和投递租约</a>各有职责。旧进程迟到的结果、同一通知重发和配置刷新，需要三种判断。</p>
+<p>这里仍有未完成的工作。恢复文档明确提到，Matrix 的接收、已读证据和原生 SDK 游标还没有完全统一。把一种 harness 的会话文件拷给另一种，不能代替恢复测试。AgentScope 的 A2A 上下文也只描述与远端的对话关系。它不能替本地进程恢复一条已经执行到一半的外部命令。</p>
+</section><section id="selection"><div class="label">06 / SELECTION</div><h2>我会怎样做技术选型</h2>
+<table class="cost"><caption>04 / 十个选型问题</caption><thead><tr><th scope="col">决定因素</th><th scope="col">优先看 AgentTeams 的条件</th><th scope="col">优先看 AgentScope 的条件</th></tr></thead><tbody><tr><th scope="row">产品入口</th><td data-label="优先看 AgentTeams 的条件">人从 Matrix 发起、追问并收取结果。</td><td data-label="优先看 AgentScope 的条件">已有产品要嵌入流式对话、Web UI 或实时语音。</td></tr>
+<tr><th scope="row">核心改动</th><td data-label="优先看 AgentTeams 的条件">变更成员、角色、派单和验收规则。</td><td data-label="优先看 AgentScope 的条件">改变推理、记忆、工具调度和结构化输出。</td></tr>
+<tr><th scope="row">执行边界</th><td data-label="优先看 AgentTeams 的条件">成员需要独立进程、镜像与原生工具。</td><td data-label="优先看 AgentScope 的条件">希望多个会话由应用服务托管，按需把工具放到远端。</td></tr>
+<tr><th scope="row">依赖顺序</th><td data-label="优先看 AgentTeams 的条件">下一步必须绑定前一步的确切交付。</td><td data-label="优先看 AgentScope 的条件">Leader 按回复临时决定下一步，或应用自己管理依赖。</td></tr>
+<tr><th scope="row">并行度</th><td data-label="优先看 AgentTeams 的条件">按就绪节点、可用 Worker 和资源配额规划。</td><td data-label="优先看 AgentScope 的条件">按同轮不同成员并行，另算服务进程、模型和工具容量。</td></tr>
+<tr><th scope="row">文件语义</th><td data-label="优先看 AgentTeams 的条件">跨成员交付固定版本，保留可复核证据。</td><td data-label="优先看 AgentScope 的条件">希望新成员在同一工作区内协同编辑。</td></tr>
+<tr><th scope="row">失败恢复</th><td data-label="优先看 AgentTeams 的条件">要追查任务代次、检查点、投递和最终回告。</td><td data-label="优先看 AgentScope 的条件">应用已掌握业务状态，主要恢复会话和工具工作区。</td></tr>
+<tr><th scope="row">人工介入</th><td data-label="优先看 AgentTeams 的条件">在团队的审批、返工和整体验收处介入。</td><td data-label="优先看 AgentScope 的条件">在一次工具调用前暂停，通过事件定位要恢复的成员。</td></tr>
+<tr><th scope="row">平台投入</th><td data-label="优先看 AgentTeams 的条件">愿意运营 Controller、Matrix、对象存储和成员镜像。</td><td data-label="优先看 AgentScope 的条件">希望先嵌入 SDK，产品变大后再接存储、消息总线与工作区。</td></tr>
+<tr><th scope="row">云沙箱</th><td data-label="优先看 AgentTeams 的条件">已有成员容器编排能力，能单独验证沙箱接入。</td><td data-label="优先看 AgentScope 的条件">现成 OpenSandbox、E2B 等环境要作为工具后端。</td></tr></tbody></table>
+<p>这张表里最容易被低估的是运维责任。用 AgentTeams，我要同时跟踪<a href="https://github.com/agentscope-ai/AgentTeams/blob/192d1b8215bebdbb2b741c95d63a0631a41eb482/docs/design/model-grant-enforcement.md#L7-L24">模型授权</a>、<a href="https://github.com/agentscope-ai/AgentTeams/blob/192d1b8215bebdbb2b741c95d63a0631a41eb482/docs/design/runtime-approvals.md">原生审批</a>和不同镜像的版本。用 AgentScope，我能直接修改<a href="https://github.com/agentscope-ai/agentscope/blob/d1ad690f6285a94640c45546442d723d15b535f4/README.md#L122-L136">循环与中间件</a>，也可以启用<a href="https://github.com/agentscope-ai/agentscope/blob/d1ad690f6285a94640c45546442d723d15b535f4/README.md#L179-L193">会话和调度服务</a>。如果业务需要可审计的跨进程交付，我仍得定义什么叫一次提交、一次验收和一次重试。</p>
+<h3>已有多套编码 harness 和云沙箱，我会怎么接</h3>
+<p>如果已有 Codex、Claude Code 和云沙箱，我会先决定谁拥有任务终态。需要有原生身份的长期成员互相交付时，我会先验证 AgentTeams 的两种角色组合。要把一个能力嵌进已有业务流程，特别是自己的应用已经负责任务调度时，我会先接 AgentScope 的工具和工作区。只需要跑一次命令，我会保留现有调度器。</p>
+<p><strong>下面是我的组合方案，尚未做联调。</strong> 让 AgentTeams 管跨成员的任务图。一个受管 Worker 通过适配器调用 AgentScope 服务。服务管理推理、工具和工作区，只返回候选产物。Worker 核对内容，按当前执行身份提交。外层负责最终验收和向原会话回告。</p>
+<p>适配器需要保存两侧标识的映射。外层任务 ID 加执行代次定位一次执行，内层会话 ID 定位对话，工作区 ID 定位文件，产物版本定位交付字节。另给会产生副作用的操作一个跨重试稳定的业务键。请求超时时先查原操作；确认已经成功就补记结果，状态未知就停下来核对。外层取消后，迟到的产物仍可留作诊断，不能据此把任务改回成功。</p>
+</section><section id="verification"><div class="label">07 / VERIFICATION</div><h2>我会怎样验收这套选型</h2>
+<p>我会先让候选 harness 交换 Leader 和 Worker 角色，按<a href="https://github.com/agentscope-ai/AgentTeams/blob/192d1b8215bebdbb2b741c95d63a0631a41eb482/docs/design/harness-integration-guide.md#L217-L234">上游交叉验收规则</a>分别做简单任务和带依赖的交付，再把下面四个断点逐个拉开。这是上线前的验证计划。</p>
+<table class="matrix"><caption>05 / 上线前的故障演练</caption><thead><tr><th scope="col">切断位置</th><th scope="col">恢复后要独立读回的证据</th></tr></thead><tbody><tr><th scope="row">A 已提交，C 尚未收到通知</th><td data-label="恢复后要独立读回的证据">检查冻结的提交 ID、C 的指派和通知事务。重放通知不能重复派单。</td></tr>
+<tr><th scope="row">工具已写文件，回包丢失</th><td data-label="恢复后要独立读回的证据">按操作键查询结果并核对产物摘要，复用已完成结果。</td></tr>
+<tr><th scope="row">同一 Worker 切换 harness，旧进程迟到</th><td data-label="恢复后要独立读回的证据">核对当前执行代次、已完成步骤和最终决定，确认旧结果没有覆盖新结果。</td></tr>
+<tr><th scope="row">云工作区过期，只有会话记录还在</th><td data-label="恢复后要独立读回的证据">重新接入后按版本读取文件并校验内容。必须能分辨恢复、重建和文件遗失。</td></tr></tbody></table>
+<p>我这次实际跑了<a href="https://github.com/teavamc/engineering-notes/actions/runs/50797171195/job/156761871689">三个 Go 检查</a>，包括直接交接、插件构造和开源注册入口。<a href="https://github.com/teavamc/engineering-notes/actions/runs/50797171195/job/156761871124">另一组检查</a>包含 AgentTeams 的 4 个协议判定测试、AgentScope 的 31 个 Python 测试，以及成员类型和工作区复用两个探针。<a href="https://github.com/teavamc/engineering-notes/blob/54810177ffeef6d7720d2565a4b6d33104170fdd/.github/workflows/research-harness.yml">复现脚本</a>固定了两个源码提交，保留了命令、断言和替身。依赖安装没有全量锁版。</p>
+<p>这些检查没有连接真实的云沙箱、模型或 Matrix 集群，也没有测延迟、费用或模型任务成功率。AgentTeams 的<a href="https://github.com/agentscope-ai/AgentTeams/blob/192d1b8215bebdbb2b741c95d63a0631a41eb482/tests/task-protocol/test_protocol_verdict.py#L6-L37">判定器测试</a>就保留了一个很好的反例。业务答案可以是错的，交接协议仍然可以全部通过。</p>
+<p>回到开头那条空评审记录。它让我愿意把“交付”和“判断交付物是否正确”写成两个独立步骤。如果明天只能留下一份排障证据，我想拿到的是 C 实际读取的那一版产物，以及谁依据什么接受了它。</p>
+</section></main></div><footer><span>TEAVAMC / RESEARCH NOTES</span><a href="#top">回到开头 ↑</a></footer></body></html>
