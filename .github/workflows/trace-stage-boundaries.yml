@@ -57,3 +57,36 @@ jobs:
             python -m unittest -v note_trace.HandoffTrace.test_{idle,active,resend,wake,broadcast,finish,release}
             python workspace_trace.py
           done
+
+  adapters:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          repository: agentscope-ai/AgentTeams
+          ref: 192d1b8215bebdbb2b741c95d63a0631a41eb482
+          path: core
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: agentteams-group/agentteams-harness-hermes
+          ref: ac50686c89c630f11f8f135d7e7c7e22501e3930
+          path: core/hermes
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: agentteams-group/agentteams-harness-deepseek
+          ref: 3db5fc6de3a841062856e123fecef27be3c658ee
+          path: core/deepseek-harness
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: |
+          python -m pip install -q pytest PyYAML requests
+          cd core
+          export AT_SOURCE="$PWD"
+          export PYTHONPATH="$PWD/hermes/src:$PWD/shared/lib"
+          python -m pytest -v hermes/tests/test_public_tasks.py -k 'verified_handoff or native_cwd or task_turn_skips or prepared_model_context'
+          python -m pytest -v deepseek-harness/tests/test_task_recovery.py -k 'saved_result_recovery or only_compatible or native_sandbox_uses or native_missing_session'
