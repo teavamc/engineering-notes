@@ -1,0 +1,53 @@
+name: Trace collaboration boundaries
+on:
+  push:
+    branches: [notes/agentteams-agentscope-harness]
+    paths: ['.github/workflows/research-harness.yml']
+permissions:
+  contents: read
+jobs:
+  contracts:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          repository: agentscope-ai/AgentTeams
+          ref: 192d1b8215bebdbb2b741c95d63a0631a41eb482
+          path: AgentTeams
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: agentscope-ai/agentscope
+          ref: d1ad690f6285a94640c45546442d723d15b535f4
+          path: agentscope
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Check AgentTeams protocol evidence
+        working-directory: AgentTeams/tests/task-protocol
+        run: |
+          python -m unittest -v test_protocol_verdict
+          grep -n -A 2 'case "sandbox":' ../../agentteams-controller/internal/app/app.go
+      - name: Check AgentScope with test doubles
+        working-directory: agentscope
+        run: |
+          python -m pip install -q ".[service,a2a,workspace-opensandbox]" pytest pytest-asyncio
+          python -m pytest -v --disable-warnings -o addopts="" tests/pipeline_team_test.py tests/service_team_tools_test.py::TestTeamSay tests/service_team_tools_test.py::TestAgentCreate::test_spawns_worker_and_delivers_initial_prompt tests/workspace_manager_opensandbox_test.py tests/a2a_agent_test.py::A2AAgentReplyTest::test_task_waiting_for_input_is_continued
+      - name: Test the boundary between the remote and local types
+        working-directory: agentscope
+        run: |
+          python - <<'PY'
+          from agentscope.agent import Agent, A2AAgent
+          from agentscope.pipeline._team_pipeline import TeamMember
+          from pydantic import ValidationError
+          assert not issubclass(A2AAgent, Agent)
+          try:
+              TeamMember(agent=object.__new__(A2AAgent), description="type check only")
+          except ValidationError as exc:
+              assert any(item['loc']==('agent',) and item['type']=='is_instance_of' for item in exc.errors())
+              print('Boundary verified: TeamMember rejected the bare A2AAgent instance')
+          else:
+              raise AssertionError("Unexpected direct compatibility")
+          PY
