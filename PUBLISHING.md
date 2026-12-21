@@ -58,3 +58,9 @@ Review and publish the generated pages, figures, social images, sitemap and RSS 
 ## Contribution coverage
 
 Keep the upstream PR link in the first metadata line. The generator places it directly below the Wiki title. A Wiki build also compares indexed reports with public upstream PRs by teavamc. Use `python check_coverage.py ../engineering-notes.wiki` for a standalone check that exits nonzero on missing coverage or unavailable data. A replacement PR keeps its original published page ID in build.py and maps the old submission to the new one in check_coverage.py. Wiki-only local investigations stay in the index and do not count as upstream PRs.
+
+## Publishing both languages
+
+The author supplies the article once. The [site-publisher skill](.agents/skills/site-publisher/SKILL.md) prepares both editions before publishing. Research Notes start in Simplified Chinese. PR reports start in English. Preserve an existing original. Keep English Markdown, page IDs and preview fields in the archive and GitHub Wiki. Store the corresponding Chinese text in the site's versioned `_build/zh/` files.
+
+Run the preparation pass and translate the pending units as specified in the skill. Check numeric units, source revisions, negative results and figure references side by side. The default site build blocks incomplete pairs. Publish the paired HTML, search, feed, sitemap and catalog changes together. Verify a clean visit in Chinese and the English switch on the same article after deployment. Browsers read prebuilt HTML and do not send article text to a translation service.

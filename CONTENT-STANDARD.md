@@ -7,7 +7,7 @@ The article explains the finding. The homepage preview gives a reader enough con
 | [PR report](reports/) | Exact upstream PR URL from the byline | [Contribution map](cards/contributions.json) · [schema](schemas/contribution.schema.json) |
 | [Research Notes](https://github.com/teavamc/engineering-notes/wiki/Research-Notes) | Stable Wiki page ID with original casing | [Research map](cards/research-notes.json) · [schema](schemas/research-note.schema.json) |
 
-Both maps contain one object per key. Use plain English text and unique keys. Derive titles of full articles, project context, dates, reading time and links from the article and its history. Preserve existing Wiki IDs and site routes. Never paste private review material into public Markdown, card data or logs.
+Both maps contain one object per key. Use plain English text and unique keys for these archive maps. Supply the matching Simplified Chinese preview in the site catalog during the same publication. Derive titles of full articles, project context, dates, reading time and links from the article and its history. Preserve existing Wiki IDs and site routes. Never paste private review material into public Markdown, card data or logs.
 
 ## PR reports
 
@@ -24,7 +24,7 @@ The preview data describes the report's experiment. Merge status comes from upst
 
 ## Research Notes
 
-Use the [research-notes skill](.agents/skills/research-notes/SKILL.md). Write a first-person English investigation around one question. Cite primary evidence, separate observation from inference and include what the experiment leaves open. The topic determines the section headings. Use a brief, standalone summary and the project name on the paper. The mark is a local SVG filename stem under the site's brands/notes directory. Use teavamc for a cross-project paper. For example, the page ID agent-infra-localmcp resolves to a different public slug. Never key a card by guessing from its URL.
+Use the [research-notes skill](.agents/skills/research-notes/SKILL.md). Write a first-person investigation around one question. Start in Simplified Chinese and prepare a faithful English companion for the archive and Wiki. Cite primary evidence, separate observation from inference and include what the experiment leaves open. The topic determines the section headings. Use a brief, standalone summary and the project name on the paper. The mark is a local SVG filename stem under the site's brands/notes directory. Use teavamc for a cross-project paper. For example, the page ID agent-infra-localmcp resolves to a different public slug. Never key a card by guessing from its URL.
 
 When an article ships through the archive before the Wiki, use the same stable ID for its card and `docs/<id>.md`. Set `archiveFirst` to true only for that publication path and prepare the corresponding site index entry. The source must exist with a title. Once the Wiki indexes the note, its Markdown and history take precedence and a missing Wiki page fails validation. Keep the same card and route through the transition.
 
