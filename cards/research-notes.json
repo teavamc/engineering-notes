@@ -25,6 +25,12 @@
     "mark": "multica",
     "summary": "I doubled the output of every agent run on an issue. The timeline came back byte for byte identical. The median Go allocation per request went up by 13.75 MB."
   },
+  "dubbo-first-merge": {
+    "project": "Dubbo",
+    "mark": "dubbo",
+    "summary": "My first Apache Dubbo merge fixed a missing reply. The provider finished every lookup, yet curl received zero of twenty results.",
+    "archiveFirst": true
+  },
   "dubbo-mcp-ack": {
     "project": "Dubbo",
     "mark": "dubbo",

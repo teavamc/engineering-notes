@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="660" height="334" viewBox="0 0 660 334" role="img" aria-labelledby="dm4bt dm4bd" font-family="Arial, 'PingFang SC', 'Microsoft YaHei', sans-serif">
+<title id="dm4bt">看值，还是看实际字段名？</title>
+<desc id="dm4bd">两种拼写都能查到 text/event-stream。遍历字段名才能发现旧版的两个大写字母 C 和 T。</desc>
+<rect width="660" height="334" fill="#ffffff"/>
+<text x="24" y="23" font-size="13" font-weight="700" fill="#585858" text-anchor="start" font-family="ui-monospace,Consolas,monospace">04</text>
+<path d="M50 11L50 25" fill="none" stroke="#bdbdbd" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="63" y="23" font-size="15" font-weight="650" fill="#181818" text-anchor="start">一个会放过错误的断言</text>
+<path d="M24 38L636 38" fill="none" stroke="#bdbdbd" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="188" y="66" font-size="16" font-weight="600" fill="#181818" text-anchor="middle">旧代码</text>
+<text x="472" y="66" font-size="16" font-weight="600" fill="#181818" text-anchor="middle">补丁</text>
+<path d="M330 60L330 98" fill="none" stroke="#bdbdbd" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="104.23124" y="71.22" width="14.978520000000001" height="26.45" rx="2" fill="#181818" stroke="none"/>
+<text x="111.7205" y="91" font-size="23" font-weight="600" fill="#ffffff" text-anchor="middle" font-family="ui-monospace,Consolas,monospace">C</text>
+<text x="125.5895" y="91" font-size="23" font-weight="600" fill="#181818" text-anchor="middle" font-family="ui-monospace,Consolas,monospace">o</text>
+<text x="139.45850000000002" y="91" font-size="23" font-weight="600" fill="#181818" text-anchor="middle" font-family="ui-monospace,Consolas,monospace">n</text>
+<text x="153.3275" y="91" font-size="23" font-weight="600" fill="#181818" text-anchor="middle" font-family="ui-monospace,Consolas,monospace">t</text>
+<text x="167.19650000000001" y="91" font-size="23" font-weight="600" fill="#181818" text-anchor="middle" font-family="ui-monospace,Consolas,monospace">e</text>
+<text x="181.0655" y="91" font-size="23" font-weight="600" fill="#181818" text-anchor="middle" font-family="ui-monospace,Consolas,monospace">n</text>
+<text x="194.9345" y="91" font-size="23" font-weight="600" fill="#181818" text-anchor="middle" font-family="ui-monospace,Consolas,monospace">t</text>
+<text x="208.80349999999999" y="91" font-size="23" font-weight="600" fill="#181818" text-anchor="middle" font-family="ui-monospace,Consolas,monospace">-</text>
+<rect x="215.18324" y="71.22" width="14.978520000000001" height="26.45" rx="2" fill="#181818" stroke="none"/>
+<text x="222.6725" y="91" font-size="23" font-weight="600" fill="#ffffff" text-anchor="middle" font-family="ui-monospace,Consolas,monospace">T</text>
+<text x="236.54149999999998" y="91" font-size="23" font-weight="600" fill="#181818" text-anchor="middle" font-family="ui-monospace,Consolas,monospace">y</text>
+<text x="250.4105" y="91" font-size="23" font-weight="600" fill="#181818" text-anchor="middle" font-family="ui-monospace,Consolas,monospace">p</text>
+<text x="264.2795" y="91" font-size="23" font-weight="600" fill="#181818" text-anchor="middle" font-family="ui-monospace,Consolas,monospace">e</text>
+<rect x="388.23124" y="71.22" width="14.978520000000001" height="26.45" rx="2" fill="#f0f0f0" stroke="none"/>
+<text x="395.7205" y="91" font-size="23" font-weight="600" fill="#181818" text-anchor="middle" font-family="ui-monospace,Consolas,monospace">c</text>
+<text x="409.5895" y="91" font-size="23" font-weight="600" fill="#181818" text-anchor="middle" font-family="ui-monospace,Consolas,monospace">o</text>
+<text x="423.4585" y="91" font-size="23" font-weight="600" fill="#181818" text-anchor="middle" font-family="ui-monospace,Consolas,monospace">n</text>
+<text x="437.3275" y="91" font-size="23" font-weight="600" fill="#181818" text-anchor="middle" font-family="ui-monospace,Consolas,monospace">t</text>
+<text x="451.1965" y="91" font-size="23" font-weight="600" fill="#181818" text-anchor="middle" font-family="ui-monospace,Consolas,monospace">e</text>
+<text x="465.0655" y="91" font-size="23" font-weight="600" fill="#181818" text-anchor="middle" font-family="ui-monospace,Consolas,monospace">n</text>
+<text x="478.9345" y="91" font-size="23" font-weight="600" fill="#181818" text-anchor="middle" font-family="ui-monospace,Consolas,monospace">t</text>
+<text x="492.8035" y="91" font-size="23" font-weight="600" fill="#181818" text-anchor="middle" font-family="ui-monospace,Consolas,monospace">-</text>
+<rect x="499.18324" y="71.22" width="14.978520000000001" height="26.45" rx="2" fill="#f0f0f0" stroke="none"/>
+<text x="506.6725" y="91" font-size="23" font-weight="600" fill="#181818" text-anchor="middle" font-family="ui-monospace,Consolas,monospace">t</text>
+<text x="520.5415" y="91" font-size="23" font-weight="600" fill="#181818" text-anchor="middle" font-family="ui-monospace,Consolas,monospace">y</text>
+<text x="534.4105" y="91" font-size="23" font-weight="600" fill="#181818" text-anchor="middle" font-family="ui-monospace,Consolas,monospace">p</text>
+<text x="548.2795" y="91" font-size="23" font-weight="600" fill="#181818" text-anchor="middle" font-family="ui-monospace,Consolas,monospace">e</text>
+<rect x="24" y="117" width="612" height="26" rx="2" fill="#f0f0f0" stroke="none"/>
+<text x="34" y="135" font-size="15" font-weight="600" fill="#181818" text-anchor="start" font-family="ui-monospace,Consolas,monospace">header("content-type")</text>
+<text x="626" y="135" font-size="14" font-weight="550" fill="#585858" text-anchor="end">按名查值</text>
+<text x="188" y="170" font-size="18" font-weight="500" fill="#181818" text-anchor="middle" font-family="ui-monospace,Consolas,monospace">text/event-stream</text>
+<circle cx="164" cy="196" r="9" fill="#ffffff" stroke="#181818" stroke-width="1.4"/>
+<path d="M160 196l2.88 2.8l5.28 -6.04" fill="none" stroke="#181818" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="180" y="201" font-size="16" font-weight="650" fill="#181818" text-anchor="start">通过</text>
+<text x="472" y="170" font-size="18" font-weight="500" fill="#181818" text-anchor="middle" font-family="ui-monospace,Consolas,monospace">text/event-stream</text>
+<circle cx="448" cy="196" r="9" fill="#ffffff" stroke="#181818" stroke-width="1.4"/>
+<path d="M444 196l2.88 2.8l5.28 -6.04" fill="none" stroke="#181818" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="464" y="201" font-size="16" font-weight="650" fill="#181818" text-anchor="start">通过</text>
+<rect x="24" y="231" width="612" height="26" rx="2" fill="#f0f0f0" stroke="none"/>
+<text x="34" y="249" font-size="15" font-weight="600" fill="#181818" text-anchor="start" font-family="ui-monospace,Consolas,monospace">headerNames()</text>
+<text x="626" y="249" font-size="14" font-weight="550" fill="#585858" text-anchor="end">看原名</text>
+<text x="188" y="284" font-size="18" font-weight="500" fill="#181818" text-anchor="middle" font-family="ui-monospace,Consolas,monospace">Content-Type</text>
+<circle cx="164" cy="310" r="9" fill="#181818" stroke="#181818" stroke-width="1.4"/>
+<path d="M161 307l6 6m0 -6l-6 6" fill="none" stroke="#ffffff" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="180" y="315" font-size="16" font-weight="650" fill="#181818" text-anchor="start">失败</text>
+<text x="472" y="284" font-size="18" font-weight="500" fill="#181818" text-anchor="middle" font-family="ui-monospace,Consolas,monospace">content-type</text>
+<circle cx="448" cy="310" r="9" fill="#ffffff" stroke="#181818" stroke-width="1.4"/>
+<path d="M444 310l2.88 2.8l5.28 -6.04" fill="none" stroke="#181818" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="464" y="315" font-size="16" font-weight="650" fill="#181818" text-anchor="start">通过</text>
+</svg>

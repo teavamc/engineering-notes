@@ -66,6 +66,8 @@ An RPC framework for building and running Java microservices.
 
 [Upstream repository](https://github.com/apache/dubbo)
 
+Research note · [My first Apache Dubbo merge fixed a reply that never arrived](docs/dubbo-first-merge.md)
+
 - 2026-12-17 · [#16757 — A forking read spun before the RPC timeout could start](https://github.com/teavamc/engineering-notes/wiki/dubbo-PR-16757)
 - 2026-12-17 · [#16752 — Two order IDs reached Dubbo but disappeared from the MCP reply](https://github.com/teavamc/engineering-notes/wiki/dubbo-PR-16752)
 - 2026-12-17 · [#16750 — Twenty completed tool calls lost their HTTP/2 replies](https://github.com/teavamc/engineering-notes/wiki/dubbo-PR-16750)
