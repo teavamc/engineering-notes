@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="660" height="370" viewBox="0 0 660 370" role="img" aria-labelledby="dm5bt dm5bd" font-family="Arial, 'PingFang SC', 'Microsoft YaHei', sans-serif">
+<title id="dm5bt">My first commit on 3.3</title>
+<desc id="dm5bd">The request went out at 07:30:54. Review at 08:51:53, merge at 08:52:03, issue closed two seconds later.</desc>
+<rect width="660" height="370" fill="#ffffff"/>
+<text x="24" y="23" font-size="13" font-weight="700" fill="#585858" text-anchor="start" font-family="ui-monospace,Consolas,monospace">05</text>
+<path d="M50 11L50 25" fill="none" stroke="#bdbdbd" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="63" y="23" font-size="15" font-weight="650" fill="#181818" text-anchor="start">22 Dec · Beijing time</text>
+<path d="M24 38L636 38" fill="none" stroke="#bdbdbd" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M173 77L173 323" fill="none" stroke="#585858" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="156" y="81" font-size="18" font-weight="600" fill="#181818" text-anchor="end" font-family="ui-monospace,Consolas,monospace">07:30:54</text>
+<circle cx="173" cy="76" r="9" fill="#ffffff" stroke="#181818" stroke-width="1.5"/>
+<circle cx="173" cy="76" r="3" fill="#181818" stroke="none" stroke-width="1"/>
+<text x="209" y="81" font-size="19" font-weight="650" fill="#181818" text-anchor="start">I asked kimmking for a review</text>
+<text x="209" y="101" font-size="14" font-weight="500" fill="#585858" text-anchor="start" font-family="ui-monospace,Consolas,monospace">teavamc  ·  #16750</text>
+<text x="156" y="163" font-size="18" font-weight="600" fill="#181818" text-anchor="end" font-family="ui-monospace,Consolas,monospace">08:51:53</text>
+<circle cx="173" cy="158" r="9" fill="#ffffff" stroke="#181818" stroke-width="1.5"/>
+<circle cx="173" cy="158" r="3" fill="#181818" stroke="none" stroke-width="1"/>
+<text x="209" y="163" font-size="19" font-weight="650" fill="#181818" text-anchor="start">kimmking posted the review</text>
+<text x="209" y="183" font-size="14" font-weight="500" fill="#585858" text-anchor="start" font-family="ui-monospace,Consolas,monospace">LGTM.</text>
+<rect x="24" y="224" width="612" height="60" rx="4" fill="#181818" stroke="none"/>
+<text x="156" y="253" font-size="18" font-weight="600" fill="#ffffff" text-anchor="end" font-family="ui-monospace,Consolas,monospace">08:52:03</text>
+<circle cx="173" cy="248" r="9" fill="#ffffff" stroke="#ffffff" stroke-width="1.5"/>
+<circle cx="170" cy="245" r="2" fill="#181818" stroke="none" stroke-width="1"/>
+<circle cx="176" cy="251" r="2" fill="#181818" stroke="none" stroke-width="1"/>
+<path d="M170 245q0 6 6 6" fill="none" stroke="#181818" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="209" y="253" font-size="19" font-weight="650" fill="#ffffff" text-anchor="start">Merged into Apache Dubbo 3.3</text>
+<text x="209" y="273" font-size="14" font-weight="500" fill="#ffffff" text-anchor="start" font-family="ui-monospace,Consolas,monospace">4b6531d  ·  teavamc</text>
+<text x="156" y="328" font-size="18" font-weight="600" fill="#181818" text-anchor="end" font-family="ui-monospace,Consolas,monospace">08:52:05</text>
+<circle cx="173" cy="323" r="9" fill="#ffffff" stroke="#181818" stroke-width="1.5"/>
+<path d="M168.5 323l3.2399999999999998 3.15l5.94 -6.795" fill="none" stroke="#181818" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="209" y="328" font-size="19" font-weight="650" fill="#181818" text-anchor="start">Issue #16751 closed</text>
+<text x="209" y="348" font-size="14" font-weight="500" fill="#585858" text-anchor="start" font-family="ui-monospace,Consolas,monospace">completed</text>
+<text x="209" y="123" font-size="14" font-weight="500" fill="#585858" text-anchor="start">1 h 20 min 59 s</text>
+<rect x="154" y="193" width="38" height="24" rx="0" fill="#ffffff" stroke="none"/>
+<text x="173" y="211" font-size="19" font-weight="700" fill="#181818" text-anchor="middle" font-family="ui-monospace,Consolas,monospace">10s</text>
+<text x="209" y="210" font-size="14" font-weight="550" fill="#585858" text-anchor="start">Review posted → merge</text>
+</svg>

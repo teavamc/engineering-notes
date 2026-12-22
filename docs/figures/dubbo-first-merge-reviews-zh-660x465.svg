@@ -1,0 +1,91 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="660" height="465" viewBox="0 0 660 465" role="img" aria-labelledby="dm3bt dm3bd" font-family="Arial, 'PingFang SC', 'Microsoft YaHei', sans-serif">
+<title id="dm3bt">昨晚，我又对了一遍提交记录</title>
+<desc id="dm3bd">曾获批八条，CI 全绿六条，最新提交获批四条。只有 16729、16747 和 16750 满足后两项。</desc>
+<rect width="660" height="465" fill="#ffffff"/>
+<text x="24" y="23" font-size="13" font-weight="700" fill="#585858" text-anchor="start" font-family="ui-monospace,Consolas,monospace">03</text>
+<path d="M50 11L50 25" fill="none" stroke="#bdbdbd" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="63" y="23" font-size="15" font-weight="650" fill="#181818" text-anchor="start">12 月 21 日 · 我的 12 条 PR</text>
+<path d="M24 38L636 38" fill="none" stroke="#bdbdbd" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="241" y="64" font-size="15" font-weight="600" fill="#585858" text-anchor="middle">曾获批准</text>
+<text x="393" y="64" font-size="15" font-weight="600" fill="#585858" text-anchor="middle">CI 全绿</text>
+<text x="554" y="64" font-size="15" font-weight="600" fill="#585858" text-anchor="middle">最新提交获批</text>
+<text x="30" y="64" font-size="14" font-weight="600" fill="#585858" text-anchor="start" font-family="ui-monospace,Consolas,monospace">PR</text>
+<text x="30" y="94" font-size="16" font-weight="500" fill="#181818" text-anchor="start" font-family="ui-monospace,Consolas,monospace">#16716</text>
+<circle cx="241" cy="89" r="5" fill="#ffffff" stroke="#bdbdbd" stroke-width="1.5"/>
+<circle cx="393" cy="89" r="5" fill="#ffffff" stroke="#bdbdbd" stroke-width="1.5"/>
+<circle cx="554" cy="89" r="5" fill="#ffffff" stroke="#bdbdbd" stroke-width="1.5"/>
+<text x="30" y="119" font-size="16" font-weight="500" fill="#181818" text-anchor="start" font-family="ui-monospace,Consolas,monospace">#16721</text>
+<circle cx="241" cy="114" r="7" fill="#181818" stroke="none" stroke-width="1"/>
+<path d="M237.3 114l2.664 2.59l4.884 -5.587000000000001" fill="none" stroke="#ffffff" stroke-width="1.45" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="393" cy="114" r="5" fill="#ffffff" stroke="#bdbdbd" stroke-width="1.5"/>
+<circle cx="554" cy="114" r="5" fill="#ffffff" stroke="#bdbdbd" stroke-width="1.5"/>
+<rect x="24" y="127" width="612" height="24" rx="3" fill="#f0f0f0" stroke="none"/>
+<text x="30" y="144" font-size="16" font-weight="700" fill="#181818" text-anchor="start" font-family="ui-monospace,Consolas,monospace">#16729</text>
+<circle cx="241" cy="139" r="7" fill="#181818" stroke="none" stroke-width="1"/>
+<path d="M237.3 139l2.664 2.59l4.884 -5.587000000000001" fill="none" stroke="#ffffff" stroke-width="1.45" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="393" cy="139" r="7" fill="#181818" stroke="none" stroke-width="1"/>
+<path d="M389.3 139l2.664 2.59l4.884 -5.587000000000001" fill="none" stroke="#ffffff" stroke-width="1.45" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="554" cy="139" r="7" fill="#181818" stroke="none" stroke-width="1"/>
+<path d="M550.3 139l2.664 2.59l4.884 -5.587000000000001" fill="none" stroke="#ffffff" stroke-width="1.45" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M618 135l5 4l-5 4" fill="none" stroke="#181818" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="30" y="169" font-size="16" font-weight="500" fill="#181818" text-anchor="start" font-family="ui-monospace,Consolas,monospace">#16730</text>
+<circle cx="241" cy="164" r="7" fill="#181818" stroke="none" stroke-width="1"/>
+<path d="M237.3 164l2.664 2.59l4.884 -5.587000000000001" fill="none" stroke="#ffffff" stroke-width="1.45" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="393" cy="164" r="5" fill="#ffffff" stroke="#bdbdbd" stroke-width="1.5"/>
+<circle cx="554" cy="164" r="5" fill="#ffffff" stroke="#bdbdbd" stroke-width="1.5"/>
+<text x="30" y="194" font-size="16" font-weight="500" fill="#181818" text-anchor="start" font-family="ui-monospace,Consolas,monospace">#16731</text>
+<circle cx="241" cy="189" r="5" fill="#ffffff" stroke="#bdbdbd" stroke-width="1.5"/>
+<circle cx="393" cy="189" r="7" fill="#181818" stroke="none" stroke-width="1"/>
+<path d="M389.3 189l2.664 2.59l4.884 -5.587000000000001" fill="none" stroke="#ffffff" stroke-width="1.45" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="554" cy="189" r="5" fill="#ffffff" stroke="#bdbdbd" stroke-width="1.5"/>
+<text x="30" y="219" font-size="16" font-weight="500" fill="#181818" text-anchor="start" font-family="ui-monospace,Consolas,monospace">#16733</text>
+<circle cx="241" cy="214" r="7" fill="#181818" stroke="none" stroke-width="1"/>
+<path d="M237.3 214l2.664 2.59l4.884 -5.587000000000001" fill="none" stroke="#ffffff" stroke-width="1.45" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="393" cy="214" r="5" fill="#ffffff" stroke="#bdbdbd" stroke-width="1.5"/>
+<circle cx="554" cy="214" r="7" fill="#181818" stroke="none" stroke-width="1"/>
+<path d="M550.3 214l2.664 2.59l4.884 -5.587000000000001" fill="none" stroke="#ffffff" stroke-width="1.45" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="30" y="244" font-size="16" font-weight="500" fill="#181818" text-anchor="start" font-family="ui-monospace,Consolas,monospace">#16735</text>
+<circle cx="241" cy="239" r="7" fill="#181818" stroke="none" stroke-width="1"/>
+<path d="M237.3 239l2.664 2.59l4.884 -5.587000000000001" fill="none" stroke="#ffffff" stroke-width="1.45" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="393" cy="239" r="7" fill="#181818" stroke="none" stroke-width="1"/>
+<path d="M389.3 239l2.664 2.59l4.884 -5.587000000000001" fill="none" stroke="#ffffff" stroke-width="1.45" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="554" cy="239" r="5" fill="#ffffff" stroke="#bdbdbd" stroke-width="1.5"/>
+<rect x="24" y="252" width="612" height="24" rx="3" fill="#f0f0f0" stroke="none"/>
+<text x="30" y="269" font-size="16" font-weight="700" fill="#181818" text-anchor="start" font-family="ui-monospace,Consolas,monospace">#16747</text>
+<circle cx="241" cy="264" r="7" fill="#181818" stroke="none" stroke-width="1"/>
+<path d="M237.3 264l2.664 2.59l4.884 -5.587000000000001" fill="none" stroke="#ffffff" stroke-width="1.45" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="393" cy="264" r="7" fill="#181818" stroke="none" stroke-width="1"/>
+<path d="M389.3 264l2.664 2.59l4.884 -5.587000000000001" fill="none" stroke="#ffffff" stroke-width="1.45" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="554" cy="264" r="7" fill="#181818" stroke="none" stroke-width="1"/>
+<path d="M550.3 264l2.664 2.59l4.884 -5.587000000000001" fill="none" stroke="#ffffff" stroke-width="1.45" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M618 260l5 4l-5 4" fill="none" stroke="#181818" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="30" y="294" font-size="16" font-weight="500" fill="#181818" text-anchor="start" font-family="ui-monospace,Consolas,monospace">#16748</text>
+<circle cx="241" cy="289" r="7" fill="#181818" stroke="none" stroke-width="1"/>
+<path d="M237.3 289l2.664 2.59l4.884 -5.587000000000001" fill="none" stroke="#ffffff" stroke-width="1.45" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="393" cy="289" r="5" fill="#ffffff" stroke="#bdbdbd" stroke-width="1.5"/>
+<circle cx="554" cy="289" r="5" fill="#ffffff" stroke="#bdbdbd" stroke-width="1.5"/>
+<rect x="24" y="302" width="612" height="24" rx="3" fill="#181818" stroke="none"/>
+<text x="30" y="319" font-size="16" font-weight="700" fill="#ffffff" text-anchor="start" font-family="ui-monospace,Consolas,monospace">#16750</text>
+<circle cx="241" cy="314" r="7" fill="#ffffff" stroke="none" stroke-width="1"/>
+<path d="M237.3 314l2.664 2.59l4.884 -5.587000000000001" fill="none" stroke="#181818" stroke-width="1.45" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="393" cy="314" r="7" fill="#ffffff" stroke="none" stroke-width="1"/>
+<path d="M389.3 314l2.664 2.59l4.884 -5.587000000000001" fill="none" stroke="#181818" stroke-width="1.45" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="554" cy="314" r="7" fill="#ffffff" stroke="none" stroke-width="1"/>
+<path d="M550.3 314l2.664 2.59l4.884 -5.587000000000001" fill="none" stroke="#181818" stroke-width="1.45" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M618 310l5 4l-5 4" fill="none" stroke="#ffffff" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="30" y="344" font-size="16" font-weight="500" fill="#181818" text-anchor="start" font-family="ui-monospace,Consolas,monospace">#16752</text>
+<circle cx="241" cy="339" r="5" fill="#ffffff" stroke="#bdbdbd" stroke-width="1.5"/>
+<circle cx="393" cy="339" r="7" fill="#181818" stroke="none" stroke-width="1"/>
+<path d="M389.3 339l2.664 2.59l4.884 -5.587000000000001" fill="none" stroke="#ffffff" stroke-width="1.45" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="554" cy="339" r="5" fill="#ffffff" stroke="#bdbdbd" stroke-width="1.5"/>
+<text x="30" y="369" font-size="16" font-weight="500" fill="#181818" text-anchor="start" font-family="ui-monospace,Consolas,monospace">#16757</text>
+<circle cx="241" cy="364" r="5" fill="#ffffff" stroke="#bdbdbd" stroke-width="1.5"/>
+<circle cx="393" cy="364" r="5" fill="#ffffff" stroke="#bdbdbd" stroke-width="1.5"/>
+<circle cx="554" cy="364" r="5" fill="#ffffff" stroke="#bdbdbd" stroke-width="1.5"/>
+<path d="M24 395L636 395" fill="none" stroke="#bdbdbd" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="30" y="418" font-size="14" font-weight="600" fill="#585858" text-anchor="start">合计</text>
+<text x="241" y="419" font-size="18" font-weight="650" fill="#181818" text-anchor="middle" font-family="ui-monospace,Consolas,monospace">8</text>
+<text x="393" y="419" font-size="18" font-weight="650" fill="#181818" text-anchor="middle" font-family="ui-monospace,Consolas,monospace">6</text>
+<text x="554" y="419" font-size="18" font-weight="650" fill="#181818" text-anchor="middle" font-family="ui-monospace,Consolas,monospace">4</text>
+<text x="330" y="450" font-size="16" font-weight="600" fill="#181818" text-anchor="middle">同时满足后两列的只有 3 条</text>
+</svg>

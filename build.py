@@ -80,6 +80,8 @@ for slug, entries in sorted(groups.items()):
     context = (desc + "\n\n" if desc else "") + f"[Upstream repository]({upstream})\n\n"
     home += header + context
     md += header + context
+    if slug == "dubbo":
+        md += "Research note · [My first Apache Dubbo merge fixed a reply that never arrived](docs/dubbo-first-merge.md)\n\n"
     if slug == "agent-teams":
         md += "Research note · [Keeping task decisions, reports and Matrix delivery consistent in AgentTeams](docs/agentteams-task-reliability.md)\n\n"
     project_md = f"# {project}\n\n[All reports]({wiki_url})\n\n" + context

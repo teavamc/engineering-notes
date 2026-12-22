@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="660" height="347" viewBox="0 0 660 347" role="img" aria-labelledby="dm1bt dm1bd" font-family="Arial, 'PingFang SC', 'Microsoft YaHei', sans-serif">
+<title id="dm1bt">同一次调用的两端</title>
+<desc id="dm1bd">请求从 curl 到达 Provider。只执行了一次，返回时在 HTTP/2 响应头处被拒绝。</desc>
+<rect width="660" height="347" fill="#ffffff"/>
+<text x="24" y="23" font-size="13" font-weight="700" fill="#585858" text-anchor="start" font-family="ui-monospace,Consolas,monospace">01</text>
+<path d="M50 11L50 25" fill="none" stroke="#bdbdbd" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="63" y="23" font-size="15" font-weight="650" fill="#181818" text-anchor="start">同一次请求，两份记录</text>
+<path d="M24 38L636 38" fill="none" stroke="#bdbdbd" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="73" y="53" width="44" height="28" rx="4" fill="#ffffff" stroke="#181818"/>
+<path d="M81 61l6 5l-6 5M92 72h11" fill="none" stroke="#181818" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M85 85L105 85" fill="none" stroke="#181818" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="543" y="53" width="44" height="14" rx="2" fill="#f0f0f0" stroke="#181818"/>
+<circle cx="551" cy="60" r="2" fill="#181818" stroke="none" stroke-width="1"/>
+<path d="M568 60L580 60" fill="none" stroke="#585858" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="543" y="70" width="44" height="14" rx="2" fill="#f0f0f0" stroke="#181818"/>
+<circle cx="551" cy="77" r="2" fill="#181818" stroke="none" stroke-width="1"/>
+<path d="M568 77L580 77" fill="none" stroke="#585858" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="95" y="105" font-size="16" font-weight="650" fill="#181818" text-anchor="middle" font-family="ui-monospace,Consolas,monospace">curl</text>
+<text x="565" y="105" font-size="16" font-weight="650" fill="#181818" text-anchor="middle" font-family="ui-monospace,Consolas,monospace">Provider</text>
+<path d="M95 117L95 279" fill="none" stroke="#bdbdbd" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="3 5"/>
+<path d="M565 117L565 279" fill="none" stroke="#bdbdbd" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="3 5"/>
+<text x="330" y="134" font-size="16" font-weight="600" fill="#181818" text-anchor="middle" font-family="ui-monospace,Consolas,monospace">tools/call</text>
+<path d="M95 145L562 145" fill="none" stroke="#181818" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M555 141L562 145L555 149" fill="none" stroke="#181818" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="95" cy="145" r="3.6" fill="#181818" stroke="none" stroke-width="1"/>
+<rect x="318" y="160" width="261" height="57" rx="5" fill="#f0f0f0" stroke="none"/>
+<text x="440" y="180" font-size="14" font-weight="500" fill="#585858" text-anchor="middle">方法执行完成 × 1</text>
+<text x="440" y="203" font-size="16" font-weight="650" fill="#181818" text-anchor="middle" font-family="ui-monospace,Consolas,monospace">found-h2-731</text>
+<circle cx="565" cy="189" r="11" fill="#181818" stroke="none" stroke-width="1"/>
+<path d="M560 189l3.5999999999999996 3.5l6.6000000000000005 -7.55" fill="none" stroke="#ffffff" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="330" y="238" font-size="14" font-weight="500" fill="#585858" text-anchor="middle" font-family="ui-monospace,Consolas,monospace">HEADERS</text>
+<path d="M565 250L117 250" fill="none" stroke="#181818" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M124 246L117 250L124 254" fill="none" stroke="#181818" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="95" cy="250" r="12" fill="#ffffff" stroke="#181818" stroke-width="2"/>
+<path d="M90 245l10 10m0 -10l-10 10" fill="none" stroke="#181818" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="565" cy="250" r="3.6" fill="#181818" stroke="none" stroke-width="1"/>
+<text x="330" y="271" font-size="16" font-weight="650" fill="#181818" text-anchor="middle" font-family="ui-monospace,Consolas,monospace">Content-Type</text>
+<rect x="24" y="286" width="612" height="46" rx="4" fill="#181818" stroke="none"/>
+<text x="38" y="315" font-size="16" font-weight="600" fill="#ffffff" text-anchor="start" font-family="ui-monospace,Consolas,monospace">curl (92)</text>
+<text x="622" y="315" font-size="16" font-weight="600" fill="#ffffff" text-anchor="end">未读到结果</text>
+</svg>
